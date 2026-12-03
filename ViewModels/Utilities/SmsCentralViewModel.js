@@ -177,43 +177,11 @@
 
         //#region Model Related
         function SaveSMS(type) {
-            var model = null;
-            switch(type) {
-                case "ACB":
-                    model = self.SMSAgentClientBroadcastModel;
-                    break;
-                case "PRB":
-                    model = self.SMSPaymentReminderBroadcastModel;
-                    break;
-                case "PAB":
-                    model = self.SMSPaymentAcknowledgementBroadcastModel;
-                    break;
+            // SMS DISABLED: Original file backed up in SMS_Backup_PreDisable/ViewModels/Utilities/SmsCentralViewModel.js
+            if (app && app.notification && typeof app.notification.set === 'function') {
+                app.notification.set('error', 'SMS Disabled', 'SMS operations are currently disabled.');
             }
-
-            if (model.isValid()) {
-
-                
-                app.utils.ajax({
-                    url: '../../api/Reference/CreateBatchSMS',
-                    type: 'POST',
-                    async: true,
-                    data: ko.toJSON(app.utils.cloneDataModel(model, model.ExceptionList)),
-                    dataType: 'json',
-                }, function (response) {
-                    if (app.utils.notNullOrUndefined(response)) {
-
-                        app.notification.set(response.IsSuccess ? 'success' : 'error', 'Saving SMS', response.Message);
-                        if (response.IsSuccess) {
-
-                            app.utils.clearDataModel(model, model.ExceptionList);
-                            model.errors.showAllMessages(false);
-                        }
-
-                    }
-                });
-            } else {
-                model.errors.showAllMessages();
-            }
+            return;
         }
 
         function ViewAgentClientBroadcast() {

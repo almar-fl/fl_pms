@@ -160,6 +160,11 @@
                                     {
                                         foreach (SubMenuModel subMenu in Model.SubMenuList.Where(t => t.ParentName == menu.Name).OrderBy(t => t.DisplayOrder))
                                         {
+                                            // SMS DISABLED: Hide SMS Central menu item (backup in SMS_Backup_PreDisable/Views/Shared/PrivateLayout.cshtml)
+                                            if (subMenu.Path != null && subMenu.Path.IndexOf("SMSCentral", StringComparison.OrdinalIgnoreCase) >= 0)
+                                            {
+                                                continue;
+                                            }
                                             if (subMenu.DisplayName.Contains("•"))
                                             {                                   
                                         <li class="navC @(subMenu.IsActive ? "active" : "")" >
