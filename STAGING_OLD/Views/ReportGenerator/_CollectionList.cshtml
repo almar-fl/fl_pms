@@ -1,0 +1,10 @@
+﻿@{
+    var dateFrom = ViewBag.DateFrom;
+    var dateTo = ViewBag.DateTo;
+    var paNo = ViewBag.PaNumber;
+    var prospect = ViewBag.Prospect;
+    var orNo = ViewBag.OrNumber;
+    var transactionType = ViewBag.TransactionType;
+}
+
+<iframe id="i_frame" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/CollectionList.aspx?dateFrom={0}&dateTo={1}&paNo={2}&prospect={3}&orNo={4}&transactionType={5}", dateFrom, dateTo, paNo, prospect, orNo, transactionType))"></iframe>

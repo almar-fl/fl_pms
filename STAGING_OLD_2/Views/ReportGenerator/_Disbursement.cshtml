@@ -1,0 +1,8 @@
+﻿@using ForestLake.PMS.Common.Extensions
+@{
+    var dateFrom = ViewBag.DateFrom;
+    var paNo = ViewBag.PaNumber;
+    var prospect = ViewBag.Prospect;
+    var dateTo = ViewBag.DateTo;
+}
+<iframe id="i_frame" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/Disbursement.aspx?dateFrom={0}&dateTo={1}&prospect={2}&paNo={3}", dateFrom, dateTo, prospect, paNo))"></iframe>

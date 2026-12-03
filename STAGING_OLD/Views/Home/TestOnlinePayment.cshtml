@@ -1,0 +1,20 @@
+﻿@model ForestLake.CoreLib.Helpers.PesoPayPaymentParam
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<form name="payFormCcard" method="post" action="https://test.pesopay.com/b2cDemo/eng/payment/payForm.jsp">
+    <input type="hidden" name="merchantId" value="@Model.MerchantId">  
+    <input type="hidden" name="amount" value="@Model.Amount"> 
+    <input type="hidden" name="orderRef" value="@Model.OrderRef"> 
+    <input type="hidden" name="currCode" value="@Model.CurrCode"> 
+    <input type="hidden" name="mpsMode" value="@Model.MPSMode"> 
+    <input type="hidden" name="successUrl" value="http://www.yourdomain.com/Success.html"> 
+    <input type="hidden" name="failUrl" value="http://www.yourdomain.com/Fail.html"> 
+    <input type="hidden" name="cancelUrl" value="http://www.yourdomain.com/Cancel.html"> 
+    <input type="hidden" name="payType" value="@Model.PayType"> 
+    <input type="hidden" name="lang" value="@Model.Language"> 
+    <input type="hidden" name="payMethod" value="@Model.PayMethod"> 
+    <input type="hidden" name="secureHash" value="@Model.SecureHash"> 
+    <input type="submit" name="submit">
+</form>

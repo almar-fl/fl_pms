@@ -1,0 +1,226 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_UTILITIES_SMSCENTRAL");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+   
+    <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 bgFiles leftMenu" data-model="SMSMenuModel">
+            <p class="textTitle textMasterTitle">@Html.RenderStringResource("TITLE_BAR_UTILITIES_SMSCENTRAL")</p>
+            <ul class="nav nav-sidebar">
+
+                @if (ViewBag.PageModel.ElementBindings.Contains("ACB"))
+                {
+                     
+                 
+                    <li class="navA">
+                        <p><a href="javascript:void(0);" data-name="AgentClientBroadcast" data-bind="click: AgentClientBroadcast">@Html.RenderStringResource("TITLE_BAR_UTILITIES_SMSCENTRAL_ACB")</a></p>
+                    </li>
+                }
+
+                @if (ViewBag.PageModel.ElementBindings.Contains("PRB"))
+                {
+                    <li class="navA">
+                        <p><a href="#" data-name="PaymentReminderBroadcast" data-bind="click: PaymentReminderBroadcast">@Html.RenderStringResource("TITLE_BAR_UTILITIES_SMSCENTRAL_PRB")</a></p>
+                    </li>
+                }
+
+                @if (ViewBag.PageModel.ElementBindings.Contains("PAB"))
+                {
+                    <li class="navA">
+                        <p><a href="#" data-name="PaymentAcknowledgementBroadcast" data-bind="click: PaymentAcknowledgementBroadcast">@Html.RenderStringResource("TITLE_BAR_UTILITIES_SMSCENTRAL_PAB")</a></p>
+                    </li>
+                }
+
+            </ul>
+        </div>
+        <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9 main rightColumn  text-left">
+            <div class="row" id="AgentClientBroadcastForm" style="display: none;" data-model="SMSAgentClientBroadcastModel">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title pageTitlePanel text-left">Agent & Client Broadcast</h4>
+                        </div>
+                        <div class="panel-body text-left" role="form">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <div class="form-group">
+                                        <label for="RecipientType">@Html.RenderStringResource("CAPTION_UTILITIES_SMSCENTRAL_RECIPIENTTYPE")</label>
+
+
+                                        <select class="form-control" name="PaymentPlan" data-bind="options: RecipientTypes, optionsText: 'Text', optionsValue: 'Value', value: RecipientType" required></select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        <label for="Message">@Html.RenderStringResource("CAPTION_UTILITIES_SMSCENTRAL_MESSAGE")</label>
+
+                                        
+                                        <textarea rows="3" name="Message" class="form-control" data-bind="value: Message, valueUpdate: 'afterkeydown', limitCharacters: 160"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    Remaining characters: <b data-bind="text: CountText"></b>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+
+                                <div class="col-sm-3  col-lg-3 col-md-3">
+                                    <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row" id="PaymentReminderBroadcastForm" style="display: none;" data-model="SMSPaymentReminderBroadcastModel">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title pageTitlePanel text-left">Payment Reminder Broadcast</h4>
+                        </div>
+                        <div class="panel-body text-left" role="form">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <div class="form-group">
+                                        <label for="RecipientType">@Html.RenderStringResource("CAPTION_UTILITIES_SMSCENTRAL_RECIPIENTTYPE")</label>
+
+
+                                        <select class="form-control" name="PaymentPlan" data-bind="options: RecipientTypes, optionsText: 'Text', optionsValue: 'Value', value: RecipientType" required></select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        <label for="Message">@Html.RenderStringResource("CAPTION_UTILITIES_SMSCENTRAL_MESSAGE")</label>
+
+
+                                        <textarea rows="3" name="Message" class="form-control" data-bind="value: Message, valueUpdate: 'afterkeydown', limitCharacters: 160"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    Remaining characters: <b data-bind="text: CountText"></b>
+                                </div>
+                            </div>
+
+
+
+                            <div class="row">
+
+                                <div class="col-sm-3  col-lg-3 col-md-3">
+                                    <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="PaymentAcknowledgementBroadcastForm" style="display: none;" data-model="SMSPaymentAcknowledgementBroadcastModel">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title pageTitlePanel text-left">Payment Acknowledgement Broadcast</h4>
+                        </div>
+                        <div class="panel-body text-left" role="form">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <div class="form-group">
+                                        <label for="RecipientType">@Html.RenderStringResource("CAPTION_UTILITIES_SMSCENTRAL_RECIPIENTTYPE")</label>
+
+
+                                        <select class="form-control" name="PaymentPlan" data-bind="options: RecipientTypes, optionsText: 'Text', optionsValue: 'Value', value: RecipientType" required></select>
+
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        <label for="Message">@Html.RenderStringResource("CAPTION_UTILITIES_SMSCENTRAL_MESSAGE")</label>
+
+
+                                        <textarea rows="3" name="Message" class="form-control" data-bind="value: Message, valueUpdate: 'afterkeydown', limitCharacters: 160"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    Remaining characters: <b data-bind="text: CountText"></b>
+                                </div>
+                            </div>
+
+
+
+                            <div class="row">
+
+                                <div class="col-sm-3  col-lg-3 col-md-3">
+                                    <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                if (WebConfigApplicationSetting.GoLive)
+                {
+    <script src="@Url.Content("~/ViewModels/Utilities/SmsCentralViewModel.min.js?v=" + WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+                }
+                else
+                {
+    <script src="@Url.Content("~/ViewModels/Utilities/SmsCentralViewModel.js?v=" + WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+                }
+    
+    
+    <script type="text/javascript">
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+            //$('.container').css('max-width', '100%').css('width', '100%');
+
+            $('a[data-toggled]').on('click', function () {
+                var aHref = $(this);
+                var toggledValue = aHref.attr('data-toggled');
+                if (toggledValue == 'false') {
+                    //aHref.text('Hide');
+                    aHref.attr('data-toggled', true);
+                    aHref.find("i.accord").switchClass("glyphicon-chevron-down", "glyphicon-chevron-up");
+
+                } else {
+                    //aHref.text('Show');
+                    aHref.attr('data-toggled', false);
+                    aHref.find("i.accord").switchClass("glyphicon-chevron-up", "glyphicon-chevron-down");
+                }
+
+            });
+        });
+    </script>
+}

@@ -1,0 +1,64 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Site Parks";
+    Layout = "~/Views/Shared/_PublicSiteDevMapLayout.cshtml";
+    String projectCode = ViewBag.ProjectCode;
+}
+
+<div id="siteParksModel">
+    <div class="card mb-4 public-sitedevmap-container center">
+        <div class="card-header">
+            <div class="breadcrumb-holder p-0 bg-transparent">
+                <div class="row">
+                    <div class="col-lg-10 mb-3">
+                        <ul class="angled-breadcrumbs ul-none p-0 m-0">
+                            <li class="mobile-view"><a href="@Url.Action("Index", "PublicSiteDevMap")" class="font-weight-bolder">MAP <i class="fa fa-arrow-circle-right"></i></a></li>
+                            <li class="mobile-view"><a v-bind:href="Breadcrumb.URL" class="font-weight-bolder">{{ Breadcrumb.SelectedPark }} PARKS <i class="fa fa-arrow-circle-right"></i></a></li>
+                            <li><a href="javascript:void(0);" class="font-weight-bolder">{{ Breadcrumb.SelectedData }} PARKS</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2">
+                        <a v-bind:href="Breadcrumb.URL" class="pull-right btn btn-primary font-weight-bolder p-1 w-100"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <label class="text-primary font-weight-bold"><i class="fa fa-info-circle"></i> Select your desired park below, then click the Purchase button.</label>
+            <div class="row">
+                <div class="col-md-4" v-for="item in LandOwners">
+                    <div class="card mb-4  lot-booking-container">
+                        <div class="card-body">
+                            <div class="hovereffect border border-primary">
+                                <img class="w-100" :src="item.ImagePath" />
+
+                                <div class="overlay">
+                                    <h2 class="font-weight-bolder small text-uppercase">{{ item.Description }}</h2>
+                                    <a class="info" v-bind:href="item.SiteDevURL"><i class="fas fa-shopping-cart"></i> PURCHASE</a>
+                                </div>
+                            </div>
+                            <h6 class="text-primary font-weight-bolder mb-0">{{ item.Description }}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var pc = '@projectCode';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/ViewModels/PublicSiteParksViewModel.min.js")" type="text/javascript"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/ViewModels/PublicSiteParksViewModel.js")" type="text/javascript"></script>
+
+        }
+    }
+}

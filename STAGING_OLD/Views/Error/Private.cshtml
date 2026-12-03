@@ -1,0 +1,13 @@
+﻿@model ForestLake.PMS.Web.Model.ErrorModel
+@{
+    ViewBag.Title = "Private";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+<div class="alert alert-info" role="alert">
+    <div class="panel panel-default">
+        <div class="panel-heading">@Model.ErrorType</div>
+        <div class="panel-body">
+            @Model.ErrorMessage
+        </div>
+    </div>
+</div>

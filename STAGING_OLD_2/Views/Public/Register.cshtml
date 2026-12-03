@@ -1,0 +1,163 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using System.Web.Script.Serialization
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Common.Web.Utilities
+
+@model ForestLake.PMS.Web.Model.AccountRegistrationModel
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_REGISTRATION");
+    Layout = "~/Views/Shared/PublicLayout.cshtml";
+}
+<script type="text/javascript">
+    $(function () {
+        $('#birthdate').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+65', maxDate: new Date() });
+    })
+
+    function checkPasswordStrength() {
+        $('#passwordStrengthResult').html(vE.checkPasswordStrength($('#txtPassword').val(), '#passwordStrengthResult', false));
+    }
+</script>
+<div class="well">
+    @using (Html.BeginForm("Register", "Public", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary()
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">@Html.RenderStringResource("CAPTION_REGISTRATION_ACCOUNT_INFO_HEADER")</div>
+            <div class="panel-body">
+                <div class="row-fluid">
+                    <div class="span12">
+                        <div class="span6">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.FirstName)
+                                </div>
+                                <div class="span4">
+                                    @Html.TextBoxFor(m => m.FirstName, new { @placeholder = @Html.RenderStringResource("CAPTION_REGISTRATION_FIRST_NAME"), @required = String.Empty, @autofocus = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.FirstName)
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.MiddleName)
+                                </div>
+                                <div class="span4">
+                                    @Html.TextBoxFor(m => m.MiddleName, new { @placeholder = @Html.RenderStringResource("CAPTION_REGISTRATION_MIDDLE_NAME"), @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.MiddleName)
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.LastName)
+                                </div>
+                                <div class="span4">
+                                    @Html.TextBoxFor(m => m.LastName, new { @placeholder = @Html.RenderStringResource("CAPTION_REGISTRATION_LAST_NAME"), @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.LastName)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="span6">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.EmailAddress)
+                                </div>
+                                <div class="span4">
+                                    @Html.TextBoxFor(m => m.EmailAddress, new { @placeholder = @Html.RenderStringResource("CAPTION_REGISTRATION_EMAIL_ADDRESS"), @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.EmailAddress)
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.BirthDate)
+                                </div>
+                                <div class="span4">
+                                    @Html.TextBoxFor(m => m.BirthDate, new { @placeholder = @Html.RenderStringResource("CAPTION_REGISTRATION_BIRTHDATE"), @required = String.Empty, @id = "birthdate" })
+                                    @Html.ValidationMessageFor(m => m.BirthDate)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-primary">
+            <div class="panel-heading">@Html.RenderStringResource("CAPTION_REGISTRATION_LOGIN_INFO_HEADER")</div>
+            <div class="panel-body">
+                <div class="row-fluid">
+                    <div class="span12">
+                        <div class="span6">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.UserName)
+                                </div>
+                                <div class="span4">
+                                    @Html.TextBoxFor(m => m.UserName, new { @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.UserName)
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.Password)
+                                </div>
+                                <div class="span4">
+                                    @Html.PasswordFor(m => m.Password, new { @required = String.Empty, @id = "txtPassword", @onchange = "checkPasswordStrength(this)" })
+                                    <span class="add-on" style="border: 0px" id="passwordStrengthResult"></span>
+                                    @Html.ValidationMessageFor(m => m.Password)
+
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.ConfirmPassword)
+                                </div>
+                                <div class="span4">
+                                    @Html.PasswordFor(m => m.ConfirmPassword, new { @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.ConfirmPassword)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="span6">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.SecurityQuestion)
+                                </div>
+                                <div class="span6">
+                                    @Html.TextBoxFor(m => m.SecurityQuestion, new { @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.SecurityQuestion)
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    @Html.LabelFor(m => m.SecurityAnswer)
+                                </div>
+                                <div class="span6">
+                                    @Html.TextBoxFor(m => m.SecurityAnswer, new { @required = String.Empty })
+                                    @Html.ValidationMessageFor(m => m.SecurityAnswer)
+                                </div>
+                            </div>
+                            @if (ResourceUtility.GetConfigByKey<Boolean>("CONFIG_SYSTEM_WITH_WITH_USER_DEFINED_SALT_KEY_SETTING"))
+                            {
+                                <div class="row-fluid">
+                                    <div class="span3">
+                                        @Html.LabelFor(m => m.BirthDateAsKey)
+                                    </div>
+                                    <div class="span6">
+                                        @Html.CheckBoxFor(m => m.BirthDateAsKey)
+                                        <span>Yes</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="panel-footer">
+                            <input type="submit" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_REGISTER_BUTTON")" title="@Html.RenderStringResource("TOOLTIP_REGISTER_BUTTON")" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+@Scripts.Render("~/Scripts/mvcValidation")
+

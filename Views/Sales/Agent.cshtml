@@ -1,0 +1,1294 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_AGENT");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    <style>
+        .my-read-only-class {
+            pointer-events: none;
+        }
+    </style>
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+    @Html.Partial("Private/Tools/AgentSelectionControl", new DialogSelectionModel
+   {
+       DialogId = "AgentSelectionDialog",
+       ModelName = "AgentSelectionModel"
+   });
+
+  @*@Html.Partial("Private/Tools/AgentSelectionControl", new DialogSelectionModel
+ {
+    DialogId = "AgentSelectionDialogImport",
+    ModelName = "AgentSelectionModelImport"
+ });*@
+    <div class="SearchBody">
+
+        <div class="row" style="margin-bottom: 10px;">
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+            </div>
+            <div class="col-lg-offset-4 col-md-offset-4 col-sm-offset-4 col-xs-offset-4 col-lg-2 col-md-2 col-sm-2 col-xs-2 text-right">
+                <p>
+                    <a class="btn btn-primary" data-toggle="collapse" href="#QueryForm2" aria-expanded="true" aria-controls="QueryForm2">Import</a>
+                    <a class="btn btn-primary" data-toggle="collapse" href="#QueryForm" aria-expanded="true" aria-controls="QueryForm">Filter</a>
+                </p>             @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+            </div>
+        </div>
+
+        <div id="QueryForm2" class="row collapseIn" data-model="QueryModelImport">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+                                <form role="form">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+                                                <label for="Surname">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_SURNAME")<span class="reqd">*</span></label>
+                                                <input type="text" class="form-control" placeholder="Surname" name="Surname" data-bind="value: Surname" required />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_FIRSTNAME")<span class="reqd">*</span></label>
+                                                <input type="text" class="form-control" placeholder="First Name" name="FirstName" data-bind="value: FirstName" required />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_MIDDLENAME")<span class="reqd">*</span></label>
+                                                <input type="text" class="form-control" placeholder="Middle Name" name="MiddleName" data-bind="value: MiddleName" required />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <div class="form-group">
+                                                <label for="DateOfBirth">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_DATEOFBIRTH") <span class="reqd">*</span></label>
+                                                <input type="text" class="form-control dateOfBirth" placeholder="MM/dd/yyyy" name="DateOfBirth" data-bind="value: DateOfBirth, valueUpdate: 'afterkeydown'" required />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="filter_body">
+                                    <div role="group" aria-label=".......">
+                                        <button class="btn btn-primary" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                           </div>
+                        </div>
+                    </div>
+            </div>
+                        <div class="row collapse in" data-model="QueryModel" id="QueryForm">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="panel panel-default">
+                                            <div class="panel-body">
+
+                                                <div class="row">
+
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                                        <div class="form-group">
+
+                                                            <label for="Surname">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_SURNAME")</label>
+                                                            <input type="text" class="form-control" placeholder="Surname" name="Surname" data-bind="value: Surname" />
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                                        <div class="form-group">
+
+                                                            <label for="FirstName">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_FIRSTNAME")</label>
+                                                            <input type="text" class="form-control" placeholder="First Name" name="FirstName" data-bind="value: FirstName" />
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                                        <div class="form-group">
+
+                                                            <label for="MiddleName">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_MIDDLENAME")</label>
+                                                            <input type="text" class="form-control" placeholder="Middle Name" name="MiddleName" data-bind="value: MiddleName" />
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                                        <div class="form-group">
+
+                                                            <label for="AgentId">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_PROSPECTID")</label>
+                                                            <input type="text" class="form-control" placeholder="Agent ID" name="AgentId" data-bind="value: QueryId" />
+                                                        </div>
+
+                                                    </div>
+                                                    @*        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                                <div class="form-group">
+
+                                                    <label for="Type">@Html.RenderStringResource("CAPTION_PROSPECT_QUERY_TYPE")</label>
+
+                                                    <select class="form-control" name="Type" data-bind="options: Types, optionsText: 'Text', optionsValue: 'Value', value: Type"></select>
+
+                                                </div>
+
+                                            </div>*@
+                                                </div>
+                                                <div class="filter_body">
+                                                    <div role="group" aria-label=".......">
+                                                        <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @Html.Partial("Private/TableTemplate", new TableTemplateModel
+                      {
+                          AddButtonAttributes = "click: Add",
+                          ContainerAttributes = "visible: true",
+                          DeleteButtonAttributes = "click: Delete, visible: IsActive",
+                          EditButtonAttributes = "click: Edit, visible: IsActive",
+                          HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+                          HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+                          HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+                          TableId = "AgentTable",
+                          TemplateId = "AgentTableTemplate",
+                          TableColumns = new
+                          {
+                              AgentId = "Agent ID",
+                              Surname = "Surname",
+                              FirstName = "First Name",
+                              MiddleName = "Middle Name",
+                              AgentLevelCode = "Level",
+                              DateRecruitedString = "Date Recruited",
+
+                          },
+                          CustomRowActions = ViewBag.PageModel.ElementBindings.Contains("Add as Prospect") ? new List<CustomActionModel>
+                               {
+                                   new CustomActionModel
+                                   {
+                                       Title = "Add as Prospect",
+                                       Icon = "addIcon",
+                                       DataBindAttributes = "click: AddAsProspect, visible: IsAgentProspect"
+                                   },
+                                   new CustomActionModel
+                                   {
+                                       Title = "Create UM",
+                                       Text = "Create UM",
+                                       //Icon = "addIcon",
+                                       DataBindAttributes = "click: CreateUM, visible: IsVisibleCreateUM && IsActive"
+                                       //DataBindAttributes = "click: AddAsProspect, visible: IsUM"
+                                   },
+                                   new CustomActionModel
+                                   {
+                                       Title = "Create SC",
+                                       Text = "Create SC",
+                                       DataBindAttributes = "click: CreateSC, visible: IsVisibleCreateSC && IsActive"
+                                   }
+                               } : new List<CustomActionModel>
+                               {
+                                   new CustomActionModel
+                                   {
+                                       Title = "Create UM",
+                                       Text = "Create UM",
+                                       //Icon = "addIcon",
+                                       DataBindAttributes = "click: CreateUM, visible: IsVisibleCreateUM && IsActive"
+                                       //DataBindAttributes = "click: AddAsProspect, visible: IsUM"
+                                   },
+                                   new CustomActionModel
+                                   {
+                                       Title = "Create SC",
+                                       Text = "Create SC",
+                                       //Icon = "addIcon",
+                                       DataBindAttributes = "click: CreateSC, visible: IsVisibleCreateSC && IsActive"
+                                   }
+
+                               }
+                       })
+
+                    </div>
+                    <div id="AgentMaintenance" style="display: none; /*min-width: 825px; width: 100%; */" class="text-left addNewData">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="width: 100%">
+                            <div class="row" data-model="MaintenanceModel">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+                                    <div class="row">
+                                        <div class="">
+                                            <h4>Agent Entry</h4>
+                                            <form role="form" class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                <div class="row">
+                                                    <div class="clearfix"></div>
+                                                    <div class="forFilter">
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="AgentLevel">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_AGENTLEVEL") <span class="reqd">*</span></label>
+                                                                <select name="AgentLevel" class="form-control" data-bind="css: { 'my-read-only-class' : IsAdding },readOnly: IsAdding,options: AgentLevels, optionsText: 'Text', optionsValue: 'Value', value: AgentLevel" required></select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="Surname">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_LASTNAME") <span class="reqd">*</span></label>
+                                                                <input type="text" class="form-control" name="Surname" data-bind="value: Surname" required />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_FIRSTNAME") <span class="reqd">*</span></label>
+                                                                <input type="text" class="form-control" name="FirstName" data-bind="value: FirstName" required />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_MIDDLENAME") <span class="reqd">*</span></label>
+                                                                <input type="text" class="form-control" name="MiddleName" data-bind="value: MiddleName" />
+                                                            </div>
+                                                        </div>
+
+
+
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                        <div class="form-group">
+                                                            <label for="PRCLicense">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_PRCLICENSE")</label>
+                                                            <input type="text" class="form-control" name="PRCLicense" data-bind="value: PRCLicenseNumber" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="">
+                                            <h4>Immediate Superior</h4>
+                                            <form role="form" class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                <div class="row">
+                                                    <div class="clearfix"></div>
+                                                    <div class="forFilter">
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="SuperiorName">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_SUPERIOR")</label>
+                                                                <input type="text" class="form-control" id="superiorName" name="SuperiorName" placeholder="Search Superior Name here..." data-bind="value: SuperiorName" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="SuperiorCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_SUPERIORID")</label>
+                                                                <input type="text" class="form-control input-sm" name="SuperiorCode" data-bind="value: SuperiorCode, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                            <div class="form-group">
+                                                                <label for="SuperiorLevelCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_SUPERIORLEVEL")</label>
+                                                                <input type="text" class="form-control" name="SuperiorLevelCode" data-bind="value: SuperiorLevelCode, enable: false" />
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="">
+                                            <fieldset>
+                                                <legend class="">Home Address</legend>
+                                                <form role="form">
+
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                                        <div class="row">
+
+                                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                <div class="form-group">
+                                                                    <label for="Province">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_PROVINCE") <span class="reqd">*</span></label>
+                                                                    <select class="form-control" name="Province" data-bind="options: Provinces, optionsText: 'Text', optionsValue: 'Value', value: Province" required></select>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                <div class="form-group">
+
+                                                                    <label for="TownOrCity">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_TOWNORCITY") <span class="reqd">*</span></label>
+                                                                    <select class="form-control" name="TownOrCity" data-bind="options: TownOrCities, optionsText: 'Text', optionsValue: 'Value', value: TownOrCity" required></select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                <div class="form-group">
+
+                                                                    <label for="District">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_DISTRICT")</label>
+                                                                    <select class="form-control" name="District" data-bind="options: Districts, optionsText: 'Text', optionsValue: 'Value', value: District"></select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                <div class="form-group">
+                                                                    <label for="Barangay">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_BARANGAY") <span class="reqd">*</span></label>
+                                                                    <select class="form-control" name="Barangay" data-bind="options: Barangays, optionsText: 'Text', optionsValue: 'Value', value: Barangay" required></select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                <div class="form-group">
+                                                                    <label for="PostalCode">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_POSTALCODE") <span class="reqd">*</span></label>
+                                                                    @*<select class="form-control" name="PostalCode" data-bind="options: PostalCodes, optionsText: 'Text', optionsValue: 'Value', value: PostalCode" required></select>*@
+
+                                                                    <input type="text" class="form-control" name="PostalCode" data-bind="value: PostalCode, enable: false" />
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                <div class="form-group">
+
+                                                                    <label for="Street">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_STREET")</label>
+
+                                                                    <input type="text" class="form-control" name="Street" data-bind="value: Street" />
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="">
+                                            <fieldset>
+                                                <legend class="">Basic Information</legend>
+                                                <form role="form" class="">
+                                                    <div class="forFilter">
+                                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="Nationality">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_NATIONALITY") <span class="reqd">*</span></label>
+                                                                        <select class="form-control" name="Nationality" data-bind="options: Nationalities, optionsText: 'Text', optionsValue: 'Value', value: Nationality" required></select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="DateOfBirth">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_DATEOFBIRTH") <span class="reqd">*</span></label>
+                                                                        <input type="text" class="form-control dateOfBirth" placeholder="MM/dd/yyyy" name="DateOfBirth" data-bind="value: DateOfBirth, valueUpdate: 'afterkeydown'" required />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="PlaceOfBirth">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_PLACEOFBIRTH") <span class="reqd">*</span></label>
+                                                                        <input type="text" class="form-control" name="PlaceOfBirth" data-bind="value: PlaceOfBirth" required />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="CivilStatus">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_CIVILSTATUS") <span class="reqd">*</span></label>
+                                                                        <select class="form-control" name="CivilStatus" data-bind="options: CivilStatuses, optionsText: 'Text', optionsValue: 'Value', value: CivilStatus" required></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="Gender">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_GENDER") <span class="reqd">*</span></label>
+                                                                        <select class="form-control" name="Gender" data-bind="options: Genders, optionsText: 'Text', optionsValue: 'Value', value: Gender" required></select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="TinNumber">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_TINNUMBER")</label>
+                                                                        <input type="text" class="form-control" name="TinNumber" data-bind="value: TinNumber" />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="TelephoneNumber">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_TELEPHONENUMBER")</label>
+                                                                        <input type="text" class="form-control" name="TelephoneNumber" data-bind="value: TelephoneNumber" />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="EmailAddress">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_EMAILADDRESS")</label>
+                                                                        <input type="text" class="form-control" name="EmailAddress" data-bind="value: EmailAddress" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="MobileNumber">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_MOBILENUMBER")</label>
+                                                                        @*<input type="text" class="form-control" placeholder="0XXX-XXX-XXXX" name="MobileNumber" data-bind="value: MobileNumber" />*@
+
+                                                                        <input type="tel" class="form-control" id="agentMobileNo" maxlength="10" data-bind="value: MobileNumber" />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="ReceiveSmsUpdate">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_RECEIVESMSUPDATE")</label>
+                                                                        <select class="form-control" name="ReceiveSmsUpdate" data-bind="options: ReceiveSmsUpdates, optionsText: 'Text', optionsValue: 'Value', value: ReceiveSmsUpdate" required></select>
+
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="PostalAddressType">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_POSTALADDRESSTYPES") <span class="reqd">*</span></label>
+                                                                        <select class="form-control" name="PostalAddressType" data-bind="options: PostalAddressTypes, optionsText: 'Text', optionsValue: 'Value', value: PostalAddressType" required></select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                    <div class="form-group">
+                                                                        <label for="DateRecruited">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_DATERECRUITED")<span class="reqd">*</span></label>
+                                                                        <input type="text" class="form-control datetime_picker" name="DateRecruited" placeholder="MM/dd/yyyy" data-bind="value: DateRecruited, valueUpdate: 'afterkeydown'" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dialog" id="confirmationDialog" style="display: none;">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <p>Agent Level/Superior has been changed. Do you want to save the changes made?</p>
+                                        </div>
+                                    </div>
+                                    <div class="buttons">
+                                        <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: CloseConfirmation" />
+                                        <input type="button" class="primaryButton" value="Proceed" data-bind="click: CreateNew" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" data-model="BusinessEmployerInformationModel">
+                                <div class="">
+
+                                    <a class="" data-toggle="collapse" href="#beiForm" aria-expanded="false" data-toggled="false" aria-controls="beiForm">Business Employer Information<i class="accord glyphicon glyphicon-chevron-down"></i></a>
+                                    <form role="form" class="collapse" id="beiForm">
+                                        <div class="row">
+
+                                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                                <div class="form-group">
+                                                    <label for="Name">@Html.RenderStringResource("CAPTION_ADMIN_BEI_MAINTENANCE_NAME")</label>
+                                                    <input type="text" class="form-control" name="Name" data-bind="value: Name" />
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+                                                    <label for="Province">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_PROVINCE") <span class="reqd">*</span></label>
+                                                    <select class="form-control" name="Province" data-bind="options: Provinces, optionsText: 'Text', optionsValue: 'Value', value: Province" required></select>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+
+                                                    <label for="TownOrCity">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_TOWNORCITY") <span class="reqd">*</span></label>
+                                                    <select class="form-control" name="TownOrCity" data-bind="options: TownOrCities, optionsText: 'Text', optionsValue: 'Value', value: TownOrCity" required></select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+
+                                                    <label for="District">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_DISTRICT")</label>
+                                                    <select class="form-control" name="District" data-bind="options: Districts, optionsText: 'Text', optionsValue: 'Value', value: District"></select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+                                                    <label for="Barangay">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_BARANGAY") <span class="reqd">*</span></label>
+                                                    <select class="form-control" name="Barangay" data-bind="options: Barangays, optionsText: 'Text', optionsValue: 'Value', value: Barangay" required></select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+                                                    <label for="PostalCode">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_POSTALCODE") <span class="reqd">*</span></label>
+                                                    @*<select class="form-control" name="PostalCode" data-bind="options: PostalCodes, optionsText: 'Text', optionsValue: 'Value', value: PostalCode" required></select>*@
+
+                                                    <input type="text" class="form-control" name="PostalCode" data-bind="value: PostalCode, enable: false" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+
+                                                    <label for="Street">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_STREET")</label>
+
+                                                    <input type="text" class="form-control" name="Street" data-bind="value: Street" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+
+                            <div class="row" style="margin-top: 20px;">
+                                <div class="col-xs-12 col-lg-12 col-sm-12 col-md-12" data-model="AgentMainModel">
+
+                                    <button class="btn btn-primary" data-bind="click: Save">@Html.RenderStringResource("CAPTION_ADMIN_MAINTENANCE_AGENT_SAVE_BUTTON")</button>
+                                    <button class="btn btn-default" data-bind="click: Cancel">@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")</button>
+
+                                </div>
+                            </div>
+
+
+                            @*<div class="buttons">
+                        <input type="button" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_ADMIN_MAINTENANCE_AGENT_SAVE_BUTTON")" data-bind="click: Save" />
+                        <input type="button" class="btn btn-defult" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+                    </div>*@
+                        </div>
+                    </div>
+
+                    <div id="ProspectMaintenance" style="display: none; /*min-width: 825px; width: 100%; */" class="text-left addNewData">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="width: 100%">
+
+
+                            <div class="row" data-model="ProspectMaintenanceModel">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="">
+                                                <h4>Prospect Entry</h4>
+                                                <form role="form">
+                                                    @*<div class="row">
+                                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                                    <div class="form-group">
+                                                        <label for="ProspectId">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_PROSPECTID")</label>
+
+                                                        <input type="text" class="form-control" name="ProspectId" data-bind="value: ProspectId" required />
+
+                                                    </div>
+                                                </div>
+
+                                            </div>*@
+                                                    <div class="row">
+
+                                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                <div class="form-group">
+                                                                    <label for="Surname">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_LASTNAME") <span class="reqd">*</span></label>
+                                                                    <input type="text" class="form-control" name="Surname" data-bind="value: Surname" required />
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">
+                                                                <div class="form-group">
+                                                                    <label for="FirstName">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_FIRSTNAME") <span class="reqd">*</span></label>
+                                                                    <input type="text" class="form-control" name="FirstName" data-bind="value: FirstName" required />
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                                <div class="form-group">
+                                                                    <label for="MiddleName">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_MIDDLENAME") <span class="reqd">*</span></label>
+                                                                    <input type="text" class="form-control" name="MiddleName" data-bind="value: MiddleName" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="">
+                                                <div class="">
+                                                    <fieldset>
+                                                        <legend class="">Home Address</legend>
+                                                        <form role="form">
+
+                                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                                                <div class="row">
+
+                                                                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                        <div class="form-group">
+                                                                            <label for="Province">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_PROVINCE") <span class="reqd">*</span></label>
+                                                                            <select class="form-control" name="Province" data-bind="options: Provinces, optionsText: 'Text', optionsValue: 'Value', value: Province" required></select>
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                        <div class="form-group">
+
+                                                                            <label for="TownOrCity">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_TOWNORCITY") <span class="reqd">*</span></label>
+                                                                            <select class="form-control" name="TownOrCity" data-bind="options: TownOrCities, optionsText: 'Text', optionsValue: 'Value', value: TownOrCity" required></select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                        <div class="form-group">
+
+                                                                            <label for="District">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_DISTRICT")</label>
+                                                                            <select class="form-control" name="District" data-bind="options: Districts, optionsText: 'Text', optionsValue: 'Value', value: District"></select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                        <div class="form-group">
+                                                                            <label for="Barangay">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_BARANGAY") <span class="reqd">*</span></label>
+                                                                            <select class="form-control" name="Barangay" data-bind="options: Barangays, optionsText: 'Text', optionsValue: 'Value', value: Barangay" required></select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                        <div class="form-group">
+                                                                            <label for="PostalCode">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_POSTALCODE") <span class="reqd">*</span></label>
+                                                                            @*<select class="form-control" name="PostalCode" data-bind="options: PostalCodes, optionsText: 'Text', optionsValue: 'Value', value: PostalCode" required></select>*@
+
+                                                                            <input type="text" class="form-control" name="PostalCode" data-bind="value: PostalCode, enable: false" />
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                                        <div class="form-group">
+
+                                                                            <label for="Street">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_STREET")</label>
+
+                                                                            <input type="text" class="form-control" name="Street" data-bind="value: Street" />
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </fieldset>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                    <fieldset>
+                                                        <legend class="">Basic Information</legend>
+                                                        <form role="form">
+                                                            <div class="">
+
+                                                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                                    <div class="row marginTop">
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="Nationality">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_NATIONALITY")<span class="reqd">*</span></label>
+                                                                                <select class="form-control" name="Nationality" data-bind="options: Nationalities, optionsText: 'Text', optionsValue: 'Value', value: Nationality" required></select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="DateOfBirth">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_DATEOFBIRTH")<span class="reqd">*</span></label>
+                                                                                <input type="text" class="form-control datetime_picker" name="DateOfBirth" data-bind="value: DateOfBirth, valueUpdate: 'afterkeydown'" required />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="PlaceOfBirth">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_PLACEOFBIRTH")<span class="reqd">*</span></label>
+                                                                                <input type="text" class="form-control" name="PlaceOfBirth" data-bind="value: PlaceOfBirth" required />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="CivilStatus">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_CIVILSTATUS")<span class="reqd">*</span></label>
+                                                                                <select class="form-control" name="CivilStatus" data-bind="options: CivilStatuses, optionsText: 'Text', optionsValue: 'Value', value: CivilStatus" required></select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="Gender">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_GENDER")<span class="reqd">*</span></label>
+                                                                                <select class="form-control" name="Gender" data-bind="options: Genders, optionsText: 'Text', optionsValue: 'Value', value: Gender" required></select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="TinNumber">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_TINNUMBER")</label>
+                                                                                <input type="text" class="form-control" name="TinNumber" data-bind="value: TinNumber" />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="TelephoneNumber">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_TELEPHONENUMBER")</label>
+                                                                                <input type="text" class="form-control" name="TelephoneNumber" data-bind="value: TelephoneNumber" />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="EmailAddress">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_EMAILADDRESS")</label>
+                                                                                <input type="text" class="form-control" name="EmailAddress" data-bind="value: EmailAddress" />
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="MobileNumber">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_MOBILENUMBER")</label>
+                                                                                @*<input type="text" class="form-control" placeholder="09XX-XXX-XXXX" name="MobileNumber" data-bind="value: MobileNumber" />*@
+
+                                                                                <input type="tel" class="form-control" id="prospectMobileNo" maxlength="10" data-bind="value: MobileNumber" />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="ReceiveSmsUpdate">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_RECEIVESMSUPDATE")<span class="reqd">*</span></label>
+                                                                                <select class="form-control" name="ReceiveSmsUpdate" data-bind="options: ReceiveSmsUpdates, optionsText: 'Text', optionsValue: 'Value', value: ReceiveSmsUpdate" required></select>
+
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                                                            <div class="form-group">
+                                                                                <label for="PostalAddressType">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_POSTALADDRESSTYPES")<span class="reqd">*</span></label>
+                                                                                <select class="form-control" name="PostalAddressType" data-bind="options: PostalAddressTypes, optionsText: 'Text', optionsValue: 'Value', value: PostalAddressType" required></select>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </fieldset>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            @*<h4>Beneficiary
+                                        <span class="label label-primary">
+                                            <a class="" style="color: #ffffff" data-toggle="collapse" href="#beneficiaryForm" aria-expanded="false" data-toggled="false" aria-controls="beneficiaryForm">Show
+                                            </a>
+                                        </span>
+                                    </h4>*@
+                                            <a class="" data-toggle="collapse" href="#beneficiaryForm" aria-expanded="false" data-toggled="false" aria-controls="beneficiaryForm">Additional Information<i class="accord glyphicon glyphicon-chevron-down"></i></a>
+                                            <form role="form" id="beneficiaryForm" class="collapse">
+                                                <div class="row">
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-11">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <h6>1st Information</h6>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-11">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Surname1">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_SURNAME")</label>
+
+                                                                <input type="text" class="form-control" id="Surname1" name="B1Surname" data-bind="value: Surname1, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="FirstName1">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_FIRSTNAME")</label>
+                                                                <input type="text" class="form-control" id="FirstName1" name="B1FirstName" data-bind="value: FirstName1, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="MiddleName1">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_MIDDLENAME")</label>
+                                                                <input type="text" class="form-control" id="MiddleName1" name="MiddleName1" data-bind="value: MiddleName1, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-11">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Relationship1">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_RELATIONSHIP")</label>
+
+                                                                <input type="text" class="form-control" id="Relationship1" name="Relationship1" data-bind="value: Relationship1, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="DateOfBirth1">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_DATEOFBIRTH")</label>
+                                                                <input type="text" class="form-control datetime_picker" id="DateOfBirth1" placeholder="MM/dd/yyyy" name="B1DateOfBirth" data-bind="value: DateOfBirth1, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="borderBottomForm"></div>
+
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <h6>2nd Information</h6>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Surname2">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_SURNAME")</label>
+
+                                                                <input type="text" class="form-control" id="Surname2" name="B1Surname" data-bind="value: Surname2, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="FirstName2">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_FIRSTNAME")</label>
+                                                                <input type="text" class="form-control" id="FirstName2" name="B1FirstName" data-bind="value: FirstName2, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="MiddleName2">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_MIDDLENAME")</label>
+                                                                <input type="text" class="form-control" id="MiddleName2" name="MiddleName2" data-bind="value: MiddleName2, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Relationship2">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_RELATIONSHIP")</label>
+
+                                                                <input type="text" class="form-control" id="Relationship2" name="Relationship2" data-bind="value: Relationship2, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="DateOfBirth2">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_DATEOFBIRTH")</label>
+                                                                <input type="text" class="form-control datetime_picker" id="DateOfBirth2" placeholder="MM/dd/yyyy" name="B1DateOfBirth" data-bind="value: DateOfBirth2, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="borderBottomForm"></div>
+
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-13">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <h6>3rd Information</h6>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-13">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Surname3">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_SURNAME")</label>
+
+                                                                <input type="text" class="form-control" id="Surname3" name="B1Surname" data-bind="value: Surname3, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="FirstName3">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_FIRSTNAME")</label>
+                                                                <input type="text" class="form-control" id="FirstName3" name="B1FirstName" data-bind="value: FirstName3, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="MiddleName3">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_MIDDLENAME")</label>
+                                                                <input type="text" class="form-control" id="MiddleName3" name="MiddleName3" data-bind="value: MiddleName3, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-13">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Relationship3">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_RELATIONSHIP")</label>
+
+                                                                <input type="text" class="form-control" id="Relationship3" name="Relationship3" data-bind="value: Relationship3, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="DateOfBirth3">@Html.RenderStringResource("CAPTION_ADMIN_BENEFICIARY_MAINTENANCE_DATEOFBIRTH")</label>
+                                                                <input type="text" class="form-control datetime_picker" id="DateOfBirth3" placeholder="MM/dd/yyyy" name="B1DateOfBirth" data-bind="value: DateOfBirth3, valueUpdate: 'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="borderBottomForm"></div>
+
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" data-model="ProspectBusinessEmployerInformationModel">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    @*<h4>Business Employer Information
+                                <span class="label label-primary">
+                                    <a class="" style="color: #ffffff" data-toggle="collapse" href="#beiForm" aria-expanded="false" data-toggled="false" aria-controls="beiForm">Show
+                                    </a>
+                                </span>
+                            </h4>*@
+                                    <a class="" data-toggle="collapse" href="#prospectBeiForm" aria-expanded="false" data-toggled="false" aria-controls="prospectBeiForm">Business Employer Information<i class="accord glyphicon glyphicon-chevron-down"></i></a>
+                                    <form role="form" class="collapse" id="prospectBeiForm">
+                                        <div class="row">
+
+                                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                                <div class="form-group">
+                                                    <label for="Name">@Html.RenderStringResource("CAPTION_ADMIN_BEI_MAINTENANCE_NAME")</label>
+                                                    <input type="text" class="form-control" name="Name" data-bind="value: Name" />
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+                                                    <label for="Province">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_PROVINCE") <span class="reqd">*</span></label>
+                                                    <select class="form-control" name="Province" data-bind="options: Provinces, optionsText: 'Text', optionsValue: 'Value', value: Province" required></select>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+
+                                                    <label for="TownOrCity">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_TOWNORCITY") <span class="reqd">*</span></label>
+                                                    <select class="form-control" name="TownOrCity" data-bind="options: TownOrCities, optionsText: 'Text', optionsValue: 'Value', value: TownOrCity" required></select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+
+                                                    <label for="District">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_DISTRICT")</label>
+                                                    <select class="form-control" name="District" data-bind="options: Districts, optionsText: 'Text', optionsValue: 'Value', value: District"></select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+                                                    <label for="Barangay">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_BARANGAY") <span class="reqd">*</span></label>
+                                                    <select class="form-control" name="Barangay" data-bind="options: Barangays, optionsText: 'Text', optionsValue: 'Value', value: Barangay" required></select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+                                                    <label for="PostalCode">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_POSTALCODE") <span class="reqd">*</span></label>
+                                                    @*<select class="form-control" name="PostalCode" data-bind="options: PostalCodes, optionsText: 'Text', optionsValue: 'Value', value: PostalCode" required></select>*@
+
+                                                    <input type="text" class="form-control" name="PostalCode" data-bind="value: PostalCode, enable: false" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                                <div class="form-group">
+
+                                                    <label for="Street">@Html.RenderStringResource("CAPTION_ADMIN_PROSPECT_MAINTENANCE_STREET")</label>
+
+                                                    <input type="text" class="form-control" name="Street" data-bind="value: Street" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top: 20px">
+                                <div class="col-xs-12 col-lg-12 col-sm-12 col-md-12" data-model="ProspectMainModel">
+
+                                    <button class="btn btn-primary" data-bind="click: Save">@Html.RenderStringResource("CAPTION_ADMIN_MAINTENANCE_PROSPECT_SAVE_BUTTON")</button>
+                                    <button class="btn btn-default" data-bind="click: Cancel">@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")</button>
+
+                                </div>
+                            </div>
+
+
+                            @*<div class="buttons">
+                        <input type="button" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_ADMIN_MAINTENANCE_PROSPECT_SAVE_BUTTON")" data-bind="click: Save" />
+                        <input type="button" class="btn btn-defult" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+                    </div>*@
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="modal fade text-left" id="AgentSelectionModelImportModal" data-keyboard="false" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="AgentSelectionModelImportLabel" aria-hidden="true" data-model="ImportMaintenanceModel">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header text-center">
+                                    <button type="button" class="close" aria-label="Close" data-bind="click: Cancel"><span aria-hidden="true">&times;</span></button>
+                                    <h4 class="modal-title" id="AgentSelectionModelImportLabel">IMPORT AGENT</h4>
+                                </div>
+                                <div class="modal-body addNewData">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <h4>AGENT RECORD</h4>
+                                            <form role="form">
+                                                <div class="row">
+                                                    <div class="clearfix"></div>
+                                                    <div class="forFilter">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Originsite">Origin site</label>
+                                                                <input type="text" class="form-control" name="Originsite" data-bind="value: OriginSite, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Agentid">Agent ID</label>
+                                                                <input type="text" class="form-control" name="Agentid" data-bind="value: AgentId, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="AgentLevl">Level</label>
+                                                                <input type="text" class="form-control" name="AgentLevl" data-bind="value: AgentLevl, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <h4>AGENT ENTRY</h4>
+                                            <form role="form">
+
+                                                <div class="row">
+                                                    <div class="clearfix"></div>
+                                                    <div class="forFilter">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="Surname">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_LASTNAME")</label>
+                                                                <input type="text" class="form-control" name="Surname" data-bind="value: Surname, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_FIRSTNAME")</label>
+                                                                <input type="text" class="form-control" name="FirstName" data-bind="value: FirstName, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_ADMIN_AGENT_MAINTENANCE_MIDDLENAME")</label>
+                                                                <input type="text" class="form-control" name="MiddleName" data-bind="value: MiddleName, enable: false" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <h4>IMMEDIATE SUPERIOR</h4>
+                                            <form role="form">
+                                                <div class="row">
+                                                    <div class="clearfix"></div>
+                                                    <div class="forFilter">
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="SuperiorName">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_SUPERIOR")</label>
+                                                                <input type="text" class="form-control" id="superiorNameImport" name="SuperiorName" placeholder="Search Superior Name here..." data-bind="value: SuperiorName" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="SuperiorCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_SUPERIORID")</label>
+                                                                <input type="text" class="form-control input-sm" name="SuperiorCode" data-bind="value: SuperiorCode, enable: false" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                            <div class="form-group">
+                                                                <label for="SuperiorLevelCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_SUPERIORLEVEL")</label>
+                                                                <input type="text" class="form-control" name="SuperiorLevelCode" data-bind="value: SuperiorLevelCode, enable: false" />
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+                                    <button type="button" class="btn btn-default" data-bind="click: Save">Save</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="modal fade text-left" id="AgentFoundModal" tabindex="-1" role="dialog" aria-labelledby="AgentFoundModalLabel" aria-hidden="true" data-model="AgentFoundModel">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header text-center">
+                                    <button type="button" class="close" aria-label="Close" data-bind="click: Cancel"><span aria-hidden="true">&times;</span></button>
+                                    <h4 class="modal-title" id="AgentFoundModal">Agent record found</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-md-12 col-lg-12 col-xs-12 col-sm-12">
+                                            <table class="table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>AgentId</th>
+                                                        <th>First Name</th>
+                                                        <th>Middle Initial</th>
+                                                        <th>Last Name</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach: AgentArray">
+                                                    <tr>
+                                                        <td data-bind="text: AgentId"></td>
+                                                        <td data-bind="text: Firstname"></td>
+                                                        <td data-bind="text: Middlename"></td>
+                                                        <td data-bind="text: Surname"></td>
+                                                        <td><button type="button" data-bind="visible: !Exist, click: $parent.Import" class="btn btn-default btn-sm ">Import</button></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button" class="btn btn-default" data-bind="click: Cancel">Close</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="modal fade text-left" id="CreateHierarchyModal" tabindex="-1" role="dialog" aria-labelledby="CreateHierarchyModalLabel" aria-hidden="true" data-model="CreateHierarchyModel">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header text-center">
+                                    <button type="button" class="close" aria-label="Close" data-bind="click: Cancel"><span aria-hidden="true">&times;</span></button>
+                                    <h4 class="modal-title" id="CreditMemoEntryModalLabel" data-bind="text: DialogTitle"></h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>Agent ID</label>
+                                                <input type="text" class="form-control" data-bind="value: NewAgentId, enable: false" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>Surname</label>
+                                                <input type="text" class="form-control" data-bind="value: SName, enable: false" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>First Name</label>
+                                                <input type="text" class="form-control" data-bind="value: FName, enable: false" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>Middle Name</label>
+                                                <input type="text" class="form-control" data-bind="value: MName, enable: false" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label>Level</label>
+                                                <input type="text" class="form-control" data-bind="value: NewLevel, enable: false" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+                                    <button type="button" class="btn btn-primary" data-bind="click: Save">Save <span class="glyphicon glyphicon-save"></span></button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    if (WebConfigApplicationSetting.GoLive)
+                    {
+                    <script src="@Url.Content("~/ViewModels/Sales/AgentViewModel_AgentOne.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+                    }
+                    else
+                    {
+                    <script src="@Url.Content("~/ViewModels/Sales/AgentViewModel_AgentOne.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+                    }
+
+                    <script type="text/javascript">
+                        $(function () {
+                            var newDate = new Date();
+                            var day = newDate.getDate();
+                            var month = newDate.getMonth() + 1;
+                            var year = newDate.getFullYear() - 18;
+                            var maximunDate = month + '/' + day + '/' + year;
+
+                            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+                            $('.dateOfBirth').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-150:c+66' });
+                            //$('.container').css('max-width', '100%').css('width', '100%');
+
+                            $('[placeholder]').focus(function () {
+                                var input = $(this);
+
+                                if (input.val() == input.attr('placeholder')) {
+                                    input.val('');
+                                    input.removeClass('placeholder');
+                                }
+                            }).blur(function () {
+                                var input = $(this);
+
+                                if (input.val() == '' || input.val() == input.attr('placeholder')) {
+                                    input.addClass('placeholder');
+                                    input.val(input.attr('placeholder'));
+                                }
+                            }).blur();
+
+                            $('a[data-toggled]').on('click', function () {
+                                var aHref = $(this);
+                                var toggledValue = aHref.attr('data-toggled');
+                                if (toggledValue == 'false') {
+                                    //aHref.text('Hide');
+                                    aHref.attr('data-toggled', true);
+                                    aHref.find("i.accord").switchClass("glyphicon-chevron-down", "glyphicon-chevron-up");
+
+                                } else {
+                                    //aHref.text('Show');
+                                    aHref.attr('data-toggled', false);
+                                    aHref.find("i.accord").switchClass("glyphicon-chevron-up", "glyphicon-chevron-down");
+                                }
+
+                            });
+                        });
+                    </script>
+                    }

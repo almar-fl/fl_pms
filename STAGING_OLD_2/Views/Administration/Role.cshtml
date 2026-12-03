@@ -1,0 +1,230 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_ROLE");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+    @Html.Partial("Private/Filter")
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+    {
+        AddButtonAttributes = "click: Add",
+        ContainerAttributes = "visible: true",
+        DeleteButtonAttributes = "click: Delete",
+        EditButtonAttributes = "click: Edit",
+        HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+        HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+        TableId = "RoleTable",
+        TemplateId = "RoleTableTemplate",
+        TableColumns = new
+        {
+            Name = "Name",
+            Code = "Code",
+            RecordDescription = "Description",
+            //SkinNo = "Skin",
+            ParentRoleName = "ParentRole"
+
+        },
+        CustomRowActions = ViewBag.PageModel.ElementBindings.Contains("ViewAuthority") ? new List<CustomActionModel> 
+        {        
+            new CustomActionModel
+            {
+                Title = "Get Role Permissions",
+                Icon = "detailIcon",
+                DataBindAttributes = "click: GetMaps"
+            }        
+        } : null
+    })
+
+    <div data-model="MaintenanceModel" class="dialog" id="roleMaintenance" style="display: none;">
+        <div class="well maintenance dialogBody">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="span12">
+                        <div class="row-fluid labelInput">
+                            <div class="span3">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAINTENANCE_NAME")</label>
+                            </div>
+                            <div class="span9">
+                                <input type="text" class="span12 form-control" maxlength="250" data-bind="value: Name" />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span3">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAINTENANCE_CODE")</label>
+                            </div>
+                            <div class="span9">
+                                <input type="text" class="span12 form-control" maxlength="50" data-bind="value: Code, enable: IsCodeActive" />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span3">
+                                <label>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAINTENANCE_DESCRIPTION")</label>
+                            </div>
+                            <div class="span9">
+                                <textarea cols="41" rows="2" class="span12 form-control" maxlength="250" data-bind="value: RecordDescription" style="resize: none;"></textarea>
+                            </div>
+                        </div>
+                      @*  <div class="row-fluid">
+                            <div class="span3">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAINTENANCE_SKIN")</label>
+                            </div>
+                            <div class="span9">
+                                <input type="number" class="span9" min="1" max="5" data-bind="value: SkinNo" required />
+                            </div>
+                        </div>*@
+                        <div class="row-fluid labelInput">
+                            <div class="span3">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAINTENANCE_PARENT_ROLE")</label>
+                            </div>
+                            <div class="span9">
+                                <select class="span12 form-control" data-bind="options: ParentRoles, optionsText: 'Text',optionsValue: 'Value', value: ParentRole" ></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="span4 overflowTreeView" data-bind="visible: IsRoleTreeVisible">
+                        <div class="span12" data-bind="html: TierRoles">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+    </div>
+
+    <div class="dialog dialogBody" id="roleMap" style="display: none;">
+        @Html.Partial("Private/TableTemplate", new TableTemplateModel
+        {
+            AddButtonAttributes = "click: Add",
+            ContainerAttributes = "visible: true",
+            DeleteButtonAttributes = "click: Delete",
+            EditButtonAttributes = "click: Edit",
+            HasAddButton = ViewBag.PageModel.ElementBindings.Contains("CreateAuthority"),
+            HasEditButton = ViewBag.PageModel.ElementBindings.Contains("UpdateAuthority"),
+            HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("DeleteAuthority"),
+            TableId = "RoleMapTable",
+            TemplateId = "RoleMapTableTemplate",
+            ModelName = "RoleMapModel",
+            TableColumns = new
+            {
+                ElementName = "Element",
+                Binding = "Binding",
+                DisplayOrder = "Order",
+                IsPrimary = "Primary?",
+                //EffectivityDate = "Effectivity",
+                //ExpirationDateString = "Expiration"
+            }
+        })
+    </div>
+    <div data-model="MapMaintenanceModel" class="dialog" id="roleMapMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-5">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_ELEMENT")</label>
+                                </div>
+                                <div class="span5">
+                                    <select class="form-control" data-bind="options: Elements, optionsText: 'Text',optionsValue: 'Value', value: Element"></select>
+                                </div>
+                            </div>
+                            <div class="row-fluid" data-bind="visible: IsRawBindingVisible">
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_DISPLAY_ORDER")</label>
+                                </div>
+                                <div class="span9">
+                                    <input type="number" class="span9 form-control"  data-bind="value: DisplayOrder" required />
+                                </div>
+                            </div>
+                            @*<div class="row-fluid">
+                                <div class="span3">
+                                    <label>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_IS_PRIMARY")</label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" data-bind="checked: IsPrimary" />
+                                </div>
+                            </div>*@
+
+@*                            <div class="row labelInput">
+                                <div class="col-lg-12">
+                                    <input type="checkbox" data-bind="checked: IsPrimary" />
+                                    <label>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_IS_PRIMARY")</label>
+                                </div>
+                            </div>*@
+
+                            @*<div class="row-fluid">
+                                <div class="span3">
+                                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_EFFECTIVITY_DATE")</label>
+                                </div>
+                                <div class="span9">
+                                    <input type="text" class="datetime" maxlength="12" data-bind="value: EffectivityDate" required />
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    <label>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_EXPIRATION_DATE")</label>
+                                </div>
+                                <div class="span9">
+                                    <input type="text" class="datetime" maxlength="12" data-bind="value: ExpirationDate" />
+                                </div>
+                            </div>*@
+                            <div class="row-fluid" data-bind="visible: IsRawBindingVisible">
+                                <div class="span3">
+                                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_BINDING")</label>
+                                </div>
+                                <div class="span12" data-bind="html: RawBinding">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            
+                            <div class="row-fluid" data-bind="visible: IsElementTreeVisible">
+                                <div class="overflowContainer-roleTree">
+                                    <div class="span12" data-bind="html: TierElements">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_ROLE_MAP_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/RoleViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/RoleViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    
+     <script type="text/javascript">
+       $(function () {
+         $('.datetime').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66', maxDate: new Date().getFullYear() });
+            });
+     </script>
+}

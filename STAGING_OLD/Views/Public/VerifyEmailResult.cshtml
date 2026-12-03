@@ -1,0 +1,37 @@
+﻿@model ForestLake.CoreLib.ViewModels.ErrorViewModel
+
+@{
+    ViewBag.Title = "Verify Email Result";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<div class="container">
+    <div class="col-lg-12">
+        <span class="spanner"></span>
+        @if (Model.IsValid)
+        {
+            <h1 class="lead text-gray-800 mb-5 font-big spanner">Email verification</h1><hr />
+
+            <div class="valid-bg text-center">
+                <!--header here-->
+                <h1 class="lead text-gray-800 mb-5 font-big text-success">✔️ Email verification success</h1>
+                <!--body here-->
+                <p class="text-success text-center">@Model.Message</p>
+            </div>
+            <a href="~/Public/Login" class="btn btn-success pull-right">&larr; Back to Home</a>
+        }
+        else
+        {
+            <h4>@Model.Message</h4>
+            <h1 class="lead text-gray-800 mb-5 font-big spanner">Email verification</h1><hr />
+            <div class="invalid-bg">
+                <!--header here-->
+                <h1 class=" text-gray-800 mb-5 font-med text-danger">❌Email verification failed</h1>
+                <!--body here-->
+                <p class="text-danger text-center">@Model.Message</p>
+            </div>
+            <a href="~/Public/Login" class="btn btn-danger pull-right">&larr; Back to Home</a>
+
+        }
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Common.Web.Securities
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.LocationSelectorModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@Html.RenderStringResource("TITLE_BAR_MAIN") - @Html.RenderStringResource("TITLE_BAR_LOCATION_SELECTOR")</title>
+    @Html.Partial("Meta")
+    @Styles.Render("~/Content/app", "~/Content/themes", "~/Content/bootstrap", "~/Content/pnotify")
+    @Styles.Render("~/Content/login")
+    @Scripts.Render("~/Scripts/jquery", "~/Scripts/bootstrap", "~/Scripts/knockout", "~/Scripts/modernizr", "~/Scripts/blockUI", "~/Scripts/pnotify", "~/Scripts/app")
+</head>
+<body>
+    @if (WebAuthObject.IsAuthenticated && WebAuthObject.IsAuthDataNotNull)
+    {        
+        <header>
+            <div class="content-wrapper">
+                <div class="navbar navbar-inverse navbar-fixed-top" style="margin-bottom: 40px;">
+                    <div>
+                        <center>
+                        <a href="@Url.Content("~/Public/Login")" title="@Html.RenderStringResource("TOOLTIP_PUBLIC_LOGO")">
+                            <img height="60" width="200" src="@Url.Content(String.Format("~/Content/{0}/Images/Company.png", WebAuthObject.Skin))" />
+                        </a>                
+                        </center>
+                    </div>
+                </div>
+            </div>
+        </header>
+    }
+    <div class="main_wrapper" style="margin-top: 70px;">
+        <div class="not-logged-in">
+            @using (Html.BeginForm("Select", "Private", FormMethod.Post))
+            {
+                <div class="loginPane">
+                    <header>
+                        <h4>@Html.RenderStringResource("CAPTION_LOCATION_SELECTOR_HEADER")</h4>
+                        <div>
+                            <hr role="separator">
+                        </div>
+                    </header>
+                    <div class="control-group loginGroup">
+                        @Html.DropDownListFor(m => m.Location, Model.Locations, new { @class="location" })
+                    </div>
+                    <div class="control-group loginGroup">
+                        <div class="span1">
+                            <input class="loginButton" style="margin-top: 10px; width: 132px; height: 40px;" type="submit" value="@Html.RenderStringResource("CAPTION_LOCATION_SELECTOR_BUTTON")" title="@Html.RenderStringResource("TOOLTIP_LOCATION_SELECTOR_BUTTON")" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="footer navbar-inverse navbar-fixed-bottom">
+        <div class="container" style="color: #f5f5f5;">
+            <span>Version: </span>@WebConfigApplicationSetting.ApplicationVersion
+            <span>&copy; 2014 - @Html.RenderStringResource("TITLE_BAR_MAIN"). Powered by <a href="http://www.primesoft.com">Primesoft</a></span>
+        </div>
+    </div>
+</body>
+</html>

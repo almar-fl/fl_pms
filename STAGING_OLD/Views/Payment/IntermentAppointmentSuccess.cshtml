@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "Interment Appointment Successful Payment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var refNo = ViewBag.RefNo;
+    var intermentDate = ViewBag.IntermentDate;
+}
+
+
+
+<div class="card mb-4">
+    <div class="card-header py-3">
+        <h5 class="text-primary font-weight-bold m-0">Interment Schedule</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-4 p-0">
+                <center>
+                    <img src="~/Content/Images/success-payment.png" class="shadows" width="200" />
+                </center>
+            </div>
+            <div class="col-lg-8 p-0">
+                <center>
+                    <h3 class="text-success font-weight-bold"><i class="fa fa-money-bill-wave"></i> Interment Appointment Payment Successful!</h3>
+                </center>
+                <label>Your payment for interment schedule for @intermentDate was successful with Reference No: <b>@refNo</b>.</label>
+            </div>
+        </div>
+        <a href="~/IntermentAppointment" class="btn btn-success font-weight-bold pull-right"><i class="fa fa-arrow-circle-left"></i> View Interment Schedule</a>
+    </div>
+</div>
+
+@section Scripts{}

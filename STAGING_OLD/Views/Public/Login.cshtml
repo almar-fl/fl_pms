@@ -1,0 +1,149 @@
+﻿
+@model ForestLake.SMT.Models.AuthenticationViewModel
+@{
+    ViewBag.Title = "Log In";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<div class="login">
+    @*<div class="login-title">
+            <span class="icon mif-users mif-4x" style="margin-top: -5px;"></span>
+            <h1 class="title">Forest Lake Development Inc.</h1>
+            <img src="~/Content/Images/logo.png" />
+        </div>*@
+
+    @using (Html.BeginForm("Login", "Public", FormMethod.Post, new { @class = "login-form bg-white win-shadow" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="login-header text-center bg-white">
+            <img src="~/Content/Images/forestlake.png" width="200"/>
+        </div>
+
+        <div id="mainForm" class="login-content">
+            <div class="row pb-2">
+                @Html.TextBoxFor(m => m.Username, new { @id = "Username", @name = "Username", @placeholder = "Username", @data_role = "input", @data_prepend = "<span class='mif-user'>", @data_validate = "required" })
+                @*@Html.ValidationMessageFor(m => m.Username, "", new { @class = "fg-red text-bold" })*@
+                <div class="fg-red text-bold"></div>
+            </div>
+            <div class="row pb-2">
+                @Html.PasswordFor(m => m.Password, new { @name = "Password", @placeholder = "Password", @data_role = "input", @data_prepend = "<span class='mif-key'>", @data_validate = "required" })
+                @*@Html.ValidationMessageFor(m => m.Password, "", new { @class = "fg-red text-bold" })*@
+            </div>
+            <div class="row">
+                @Html.DropDownList("ProjectCode", (IEnumerable<SelectListItem>)ViewBag.ProjectCode, "-- Select Project --", new { @id = "Project", @name = "Project", @data_role = "select", @data_prepend = "<span class='mif-library'>", @data_validate = "required" })
+                @*@Html.ValidationMessageFor(m => m.ProjectCode, "", new { @class = "fg-red text-bold" })*@
+                <div class="fg-red text-bold"></div>
+            </div>
+
+            <div class="form-group">
+                <div class="fg-red text-bold">@Html.ValidationSummary()</div>
+            </div>
+
+            <div class="login-footer">
+                <div class="form-group">
+                    <div class="row">
+
+                        <div class="cell-sm-6">
+                            <input type="button" id="forgotPassword" class="button" value="Forgot Password">
+                        </div>
+                        <div class="cell-sm-6">
+                            <button class="button primary">Login</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="forgotPasswordForm">
+    <div data-role="validator">
+        <div id="forgotPasswordDialog" class="dialog" data-role="dialog" data-width="600">
+            <div class="dialog-title dialog-header-style">Forgot Password</div>
+            <div class="dialog-content" id="fpForm">
+                <div class="row">
+                    <div class="cell-4">
+                        <label>Username</label>
+                    </div>
+                    <div class="cell-8">
+                        <input type="text" v-model="Username" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="cell-4">
+                        <label>Security Question:</label>
+                    </div>
+                    <div class="cell-8">
+                        <select id="securityQuestions" data-role="select"></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="cell-4">
+                        <label>Security Answer:</label>
+                    </div>
+                    <div class="cell-8">
+                        <input id="securityAnswer" type="text" v-model="SecurityAnswer" data-validate="required" />
+                        <span class="invalid_feedback">
+                            Security answer is required.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-actions text-right">
+                <button class="button js-dialog-close">Cancel</button>
+                <input type="button" class="button primary" v-on:click="ForgotPassword" value="Confirm" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/ViewModels/LoginViewModel.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            Metro.init();
+
+            $('#forgotPassword').click(function () {
+                if (ValidateForm()) {
+                    window.model.Username = $('#Username').val();
+                    window.model.ProjectCode = $('#Project').val();
+                    window.model.SecurityAnswer = '';
+
+                    window.model.GetSecurityQuestions();
+                    Metro.dialog.open('#forgotPasswordDialog');
+                }
+
+
+            })
+        })
+
+        function ValidateForm() {
+            var result = true;
+
+            var userName = $('#Username').val();
+            var projectCode = $('#Project').val();
+
+            if (userName == '') {
+                $('#Username').parent('div').siblings().last().text('Username is required.');
+                result = false;
+            } else {
+                $('#Username').parent('div').siblings().last().text('');
+
+            }
+
+            if (projectCode == '') {
+                $('#Project').parent().siblings().last().text('Project is required.');
+                result = false;
+            } else {
+                $('#Project').parent().siblings().last().text('');
+            }
+
+            return result;
+        }
+    </script>
+}
+@*@section Scripts {
+        <script src="~/ViewModels/LoginViewModel.js"></script>
+    }*@
+

@@ -1,0 +1,67 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Lot Inventory Dashboard";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null)
+{
+
+    @section highStocks
+    {
+        @Scripts.Render("~/bundles/highstock")
+    }
+    
+
+    <div data-model="LotInventoryModel">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-3">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Status
+                                </th>
+                                <th>No. of Lots
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: DashboardDetails">
+                            <tr>
+                                <td data-bind="text:LotStatus" style="text-align: left"></td>
+                                <td data-bind="text:NumberOfLotToString"></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background-color: #ddebf7">
+                                <td style="font-weight: bolder">TOTAL</td>
+                                <td style="text-align: right; font-weight: bolder" data-bind="text: TotalLot"></td>
+                            </tr>
+                            <tr data-bind="visible: HasNoData">
+                                <td colspan="2" style="text-align: center">No data found.
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="col-lg-9">
+                    <div id="lotInventoryDashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/LotInventoryDashboard.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/LotInventoryDashboard.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+
+}

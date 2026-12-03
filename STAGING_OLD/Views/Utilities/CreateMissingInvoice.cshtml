@@ -1,0 +1,73 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Model.Common
+
+@{
+    ViewBag.Title = "Create Missing Invoice";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+
+@Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+{
+    DialogId = "ContractEntrySelectionDialog",
+    ModelName = "ContractEntrySelectionModel"
+});
+
+<div data-model="MaintenanceModel">
+
+    <div class="well maintenance">
+        <div class="panel-body form-horizontal">
+
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label>Purchase Agreement Number</label>
+                            <input type="text" id="paNo" autocomplete="false" class="form-control" placeholder="Purchase Agreement Number" data-bind="value: PurchaseAgreementNumber" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row" data-bind="visible: IsShowOtherInfo">
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label>Payment Term</label>
+                            <select class="form-control" data-bind="options: PaymentTermDetails, optionsText: 'Text', optionsValue: 'Value', value: PaymentTerm"></select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="text" id="ap" class="form-control text-right" data-bind="value: Amount, numeric: Amount" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label>Due date</label>
+                            <input type="text" id="dueDate" class="form-control datetime_picker" placeholder="MM/dd/yyyy" data-bind="value: DueDate, valueUpdate: 'afterkeydown'" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="buttons">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <button class="primaryButton" data-bind="click: Create">Create</button>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+@if (WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Utilities/CreateMissingInvoiceViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Utilities/CreateMissingInvoiceViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}

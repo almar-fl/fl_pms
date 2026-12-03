@@ -1,0 +1,327 @@
+/*!
+ * Start Bootstrap - Simple Sidebar HTML Template (http://startbootstrap.com)
+ * Code licensed under the Apache License v2.0.
+ * For details, see http://www.apache.org/licenses/LICENSE-2.0.
+ */
+
+/* Toggle Styles */
+
+#wrapper {
+    padding-left: 0;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+    padding-top:122px;
+}
+
+#wrapper.toggled {
+    /*padding-left: 250px;*/
+}
+
+#sidebar-wrapper {
+    /*z-index: 1000;*/
+    z-index: 5;
+    position: fixed;
+    /*left: 300px;*/
+    /*width: 0;*/
+    /*height: 100%;*/
+    /*height: 88%;*/
+    margin-left: -300px;
+    overflow-y: auto;
+    /*background: #2b5a86;*/
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+
+    /*New Style*/
+    height: 76%;
+    left: 315px;
+    top: 137px;
+    overflow-x:hidden;
+    background: #afd645;
+    border-radius: 0.8em;    
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    /*width: 300px;*/
+}
+
+#page-content-wrapper {
+    width: 100%;
+    position: absolute;
+    padding:30px 15px;
+
+    /*New Style*/
+    /*overflow-y:auto;*/
+}
+
+    #page-content-wrapper > div.container-fluid{
+        padding-left:0;
+        padding-right:0;
+    }
+
+#wrapper.toggled #page-content-wrapper {
+    position: absolute;
+    /*margin-right: -300px;*/
+}
+
+/* Sidebar Styles */
+.sidebar-toggle {
+  background: transparent;
+  border: 1px solid #fff;
+}
+
+.sidebar-nav {
+    /*position: absolute;*/
+    top: 0;
+    width: 300px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+      /*padding-bottom: 5em;*/
+}
+
+.sidebar-nav li {
+    text-indent: 20px;
+    line-height: 40px;
+
+    /*New Style*/
+    background: #97bc34;
+}
+
+.sidebar-nav li a {
+    display: block;
+    text-decoration: none;
+    text-transform: uppercase;
+    /*color: #999999;*/
+    color: #fff;
+    /*border-top: 1px solid #597086;*/
+    border-top: 1px solid #afd645;
+}
+
+.sidebar-nav li a:hover {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar-nav li a:active,
+.sidebar-nav li a:focus {
+    text-decoration: none;
+}
+
+.sidebar-nav > .sidebar-brand {
+    /*height: 65px;*/
+    height: 57px;
+    font-weight:bold;
+    line-height: 60px;
+    /*background:#e9e9e9;*/
+
+    /*New Style*/
+      background: #2f75b9;
+      position: fixed;
+      width: 300px;
+      -webkit-border-top-left-radius: 0.8em;
+      -webkit-border-top-right-radius: 0.8em;
+      -moz-border-radius-topleft: 0.8em;
+      -moz-border-radius-topright: 0.8em;
+      border-top-left-radius: 0.8em;
+      border-top-right-radius: 0.8em;
+      display:none;
+      z-index:1;
+}
+
+.sidebar-nav > .sidebar-brand a {
+      color: #fff;
+      /*color: #003c75;*/
+      cursor: default;
+      border:none;
+      font-size: 14px;
+}
+
+.sidebar-nav > .sidebar-brand a:hover {
+    background: url(../css/toggle-icon.png) no-repeat 262px 23px;
+    display: block;
+    cursor:pointer;
+}
+
+/*Sidebar Icon*/
+.box-toggle-menu{
+    position:fixed;
+    z-index:3;
+    left: -31px;
+    top:150px;
+}
+
+.box-shadow-menu {
+    position: relative;
+    font-size: 20px;
+    background: #afd645;
+    padding: 0px 0px 9px 37px;
+    /*border-radius: 4px;*/
+    /*top: -10px;
+    left: -5px;*/
+    top: -3px;
+    left: -20px;
+    opacity: 0.4;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+    .box-shadow-menu:hover {
+        opacity: 1
+    }
+
+    .box-shadow-menu:after {
+        content: "";
+        position: absolute;
+        /*left: 10px;*/
+        left: 7px;
+        top: 10px;
+        width: 1em;
+        height: 0.15em;
+        background: white;
+        box-shadow: 0 0.25em 0 0 white, 0 0.5em 0 0 white;
+    }
+
+    .box-shadow-close{display:none !important;}
+
+    .close-sidemenu{
+      float: right;
+      margin-right: 1.2em;
+      margin-top: 21px;
+      /*display:none;*/
+      cursor:pointer;
+    }
+
+    .menu-title{
+      position: relative;
+      font-size: 16px;
+      background: #afd645;
+      color: whitesmoke;
+      padding: 7px 6px;
+      left: -20px;
+      font-weight:bold;
+    }
+
+        .menu-title:hover{
+            color:#fff;
+        }
+
+.sidebar-title{
+    background: url(../css/toggle-icon.png) no-repeat 262px 23px;
+    display: block;
+}
+
+/*Sub Menu*/
+.side-submenu{
+    display:none;
+}
+
+    .side-submenu > ul {
+        padding:0;
+    }
+
+    .sidebar-nav > li > ul {
+        margin-top:56px;
+    }
+
+    .side-submenu > ul > li.active {
+        background: none repeat scroll 0% 0% rgba(255, 255, 255, 0.2);
+    }
+
+.dropdown-submenu{
+    background:#2b5a86;
+}
+
+li.navA,
+li.navB {
+    display: list-item !important;
+}
+
+    li.navB a span.caret {
+        position:absolute;
+        right:25px;
+        margin-top:18px;
+    }
+
+li.navC {
+    display:none;
+    background: #61849e;
+}
+
+    li.navC.active{
+        background:#2b5a86;
+    }
+
+    li.navC a{
+        border-top:1px solid #597086;
+    }
+
+.filter_pane div.tab-pane{
+    position: absolute;
+    /*top: 171px;
+    top: 110px;*/
+    /*z-index: 1;*/
+    z-index: 5;
+      /*background: rgba(000,000,000,.85);
+    left:0;*/
+      left:0;
+    width:100%;
+    background:#fff;
+    -webkit-box-shadow: 0px 0px 10px -4px rgba(0,0,0,0.75);
+-moz-box-shadow: 0px 0px 10px -4px rgba(0,0,0,0.75);
+box-shadow: 0px 0px 10px -4px rgba(0,0,0,0.75);
+}
+
+#QueryForm {
+    position: absolute;
+    z-index: 1;
+    left: 15px;
+    width: 100%;
+    /*background: rgb(255, 255, 255);*/
+}
+
+.filter_pane table tbody tr:hover td{
+    background:none;
+}
+
+@media (max-width: 768px){
+    #sidebar-wrapper {
+    /*New Style*/
+    height: 74%;
+    top: 150px;  
+}
+
+
+@media (min-width: 768px) {
+    #wrapper {
+        /*padding-left: 300px;*/
+        /*padding-left: 315px;*/
+    }
+
+    #wrapper.toggled {
+        padding-left: 0;
+        /*padding-left: 15px;*/
+    }
+
+    #sidebar-wrapper {
+        /*width: 300px;*/
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        width: 0;
+    }
+
+    #page-content-wrapper {
+        padding: 20px;
+        position: relative;
+    }
+
+    #wrapper.toggled #page-content-wrapper {
+        position: relative;
+        margin-right: 0;
+    }
+}

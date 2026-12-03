@@ -1,0 +1,192 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Guide";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="m-0 font-weight-bold text-primary pull-left"><i class="far fa-question-circle"></i> Guide</h5>
+    </div>
+    <div class="card-body">
+        <div class="tabs">
+            <ul class="nav nav-tabs" hidden>
+                <li>
+                    <a href="#guide1" id="guide-1" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide2" id="guide-2" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide3" id="guide-3" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide4" id="guide-4" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide5" id="guide-5" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide6" id="guide-6" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide7" id="guide-7" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide8" id="guide-8" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide9" id="guide-9" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide10" id="guide-10" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide11" id="guide-11" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide12" id="guide-12" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+                <li>
+                    <a href="#guide13" id="guide-13" data-toggle="tab" aria-expanded="true"></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div id="guide1" class="tab-pane active">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide2()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction1.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide2" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide1()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide3()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction2.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide3" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide2()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide4()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction3.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide4" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide3()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide5()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction4.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide5" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide4()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide6()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction5.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide6" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide5()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide7()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction6.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide7" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide6()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide8()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction7.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide8" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide7()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide9()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction8.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide9" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide8()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide10()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction9.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide10" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide9()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide11()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction10.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide11" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide10()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide12()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction11.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide12" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide11()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary mb-2" onclick="guide13()">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction12.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+                <div id="guide13" class="tab-pane">
+                    <div class="pull-right mt-2">
+                        <button class="btn btn-primary mb-2" onclick="guide12()"><i class="fa fa-arrow-left"></i> Previous</button>
+                        <a href="~/Home" class="btn btn-danger mb-2"><i class="fa fa-times"></i> Exit</a>
+                    </div>
+                    <div class="w-100 pull-right">
+                        <center><img src="~/Content/Images/instruction13.jpg" class="w-75" /></center>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/GuideViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/GuideViewModel.js"></script>
+
+        }
+    }
+
+}

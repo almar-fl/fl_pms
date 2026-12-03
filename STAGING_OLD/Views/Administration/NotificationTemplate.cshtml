@@ -1,0 +1,192 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_NOTIFICATIONTEMPLATE");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+     <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="ntid">@Html.RenderStringResource("CAPTION_ADMIN_NT_QUERY_NTID")</label>
+                                                <input type="text" id="ntid" class="form-control" placeholder="Notification Template Id" name="NotificationTemplateId" data-bind="value: NotificationTemplateId" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="ntt">@Html.RenderStringResource("CAPTION_ADMIN_NT_QUERY_NTT")</label>
+                                                <input type="text" id="ntt" class="form-control" placeholder="Notification Template Type" name="NotificationTemplateType" data-bind="value: NotificationTemplateType" />
+                                            </div>
+
+                                        </div>
+                                        
+                                    </div>
+
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+{
+    AddButtonAttributes = "click: Add",
+    ContainerAttributes = "visible: true",
+    DeleteButtonAttributes = "click: Delete",
+    EditButtonAttributes = "click: Edit",
+    HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Add"),
+    HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+    HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+    TableId = "NotificationTemplateTable",
+    TemplateId = "NotificationTemplateTableTemplate",
+    TableColumns = new
+    {
+        NotificationTemplateId = "Template ID",
+        NotificationTemplateType = "Type",
+        Message = "Message",
+        Description = "Description"
+    }
+})
+    <div data-model="MaintenanceModel" class="dialog" id="notificationTemplateMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="row labelInput">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="NotificationTemplateId">@Html.RenderStringResource("CAPTION_ADMIN_NOTIFICATIONTEMPLATE_MAINTENANCE_ID")</label>
+                            <input type="text" class="form-control" placeholder="" name="NotificationTemplateId" data-bind="value: NotificationTemplateId" />
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="NotificationTemplateType">@Html.RenderStringResource("CAPTION_ADMIN_NOTIFICATIONTEMPLATE_MAINTENANCE_TYPE")</label>
+                            <input type="text" class="form-control" placeholder="" name="NotificationTemplateType" data-bind="value: NotificationTemplateType" />
+                        </div>
+                    </div>
+                    <div class="row labelInput">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label for="Message">@Html.RenderStringResource("CAPTION_SALES_NOTIFICATIONTEMPLATE_MAINTENANCE_MESSAGE")</label>
+                            <input type="text" class="form-control" placeholder="Message" name="Message" data-bind="value: Message" />
+                        </div>
+                    </div>
+                    <div class="row labelInput">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label for="Description">@Html.RenderStringResource("CAPTION_SALES_NOTIFICATIONTEMPLATE_MAINTENANCE_DESCRIPTION")</label>
+                            <input type="text" class="form-control" placeholder="Description" name="Description" data-bind="value: Description" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+            <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+        </div>
+    </div>
+    
+    @*<div data-model="MaintenanceModel" class="dialog" id="notificationTemplateMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12  form-horizontal">
+                    <div class="row">
+                        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4  control-label" for="NotificationTemplateId">@Html.RenderStringResource("CAPTION_ADMIN_NOTIFICATIONTEMPLATE_MAINTENANCE_ID")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" placeholder="" name="NotificationTemplateId" data-bind="value: NotificationTemplateId" />
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4  control-label" for="NotificationTemplateType">@Html.RenderStringResource("CAPTION_ADMIN_NOTIFICATIONTEMPLATE_MAINTENANCE_TYPE")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" placeholder="" name="NotificationTemplateType" data-bind="value: NotificationTemplateType" />
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label class="col-sm-2 col-lg-2 col-md-2  control-label" for="Message">@Html.RenderStringResource("CAPTION_SALES_NOTIFICATIONTEMPLATE_MAINTENANCE_MESSAGE")</label>
+
+                                <div class="col-sm-10  col-lg-10 col-md-10">
+                                    <input type="text" class="form-control" placeholder="Message" name="Message" data-bind="value: Message" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label class="col-sm-2 col-lg-2 col-md-2  control-label" for="Description">@Html.RenderStringResource("CAPTION_SALES_NOTIFICATIONTEMPLATE_MAINTENANCE_DESCRIPTION")</label>
+
+                                <div class="col-sm-10  col-lg-10 col-md-10">
+                                    <input type="text" class="form-control" placeholder="Description" name="Description" data-bind="value: Description" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+            <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+        </div>
+    </div>*@
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/NotificationTemplateViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/NotificationTemplateViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

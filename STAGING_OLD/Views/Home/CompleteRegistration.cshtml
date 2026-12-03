@@ -1,0 +1,390 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Complete Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- Page Heading -->
+<div id="myProfileModel">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="m-0 font-weight-bold text-primary">Complete Registration</h5>
+        </div>
+        <div v-cloak v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'valid-bg' : ResultMessage.IsSuccessful, 'invalid-bg' : !ResultMessage.IsSuccessful }">
+            <!--header here-->
+            <div class="row w-75">
+                <div class="col-lg-2">
+                    <img src="~/Content/Images/profile-success.png" width="100" v-show="ResultMessage.IsSuccessful" />
+                    <img src="~/Content/Images/profile-failed.png" width="100" v-show="!ResultMessage.IsSuccessful" />
+                </div>
+                <div class="col-lg-10">
+                    <h4 v-show="ResultMessage.IsSuccessful" class="text-success font-weight-bold">
+                        <span class="center">
+                            Complete Registration Succesful
+                        </span>
+                    </h4>
+                    <h4 v-show="!ResultMessage.IsSuccessful" class="text-danger font-weight-bold">
+                        Complete Registration Failed
+                    </h4>
+                    <!--body here-->
+                    <div v-for="message in ResultMessage.Messages"><p v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <label class="font-weight-bold font-italic">Please fill all required fields(<span class="text-red">*</span>)</label>
+            <div class="profile-header"><strong>User Credentials</strong></div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <label class="pull-left m-0 mt-2">Username<span class="text-red">*</span></label>
+                    <input type="text" class="form-control form__validate--focused" maxlength="20" v-model="PersonalInfo.Username" required>
+                    <span class="text-red" v-cloak>{{ ErrorModel.Username }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <label class="pull-left m-0 mt-2">Password<span class="text-red">*</span></label>
+                    <input type="password" maxlength="8" class="form-control form__validate--focused" v-model="PersonalInfo.Password" required>
+                    <span class="text-red" v-cloak>{{ ErrorModel.Password }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <label class="pull-left m-0 mt-2">Confirm Password<span class="text-red">*</span></label>
+                    <input type="password" maxlength="8" class="form-control form__validate--focused" v-model="PersonalInfo.ConfirmPassword" required>
+                    <span class="text-red" v-cloak>{{ ErrorModel.ConfirmPassword }}</span>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="profile-header"><strong>Personal Information</strong></div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-check">
+                        <input id="existingCustomer" type="checkbox" class="form-check-input" v-model="ExistingCustomerInfo.IsCustomerExisting">
+                        <label for="existingCustomer" class="form-check-label font-weight-bold mt-checkbox">Existing Customer?</label>
+                    </div>
+                </div>
+            </div>
+
+            <div v-show="ExistingCustomerInfo.IsCustomerExisting">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Site<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-model="ExistingCustomerInfo.Project" required>
+                            <option v-for="option in Projects" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ExistingErrorModel.Project }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Purchase Agreement No.<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" maxlength="7" placeholder="Purchase Agreement No. (e.g. 0000025)" v-model="ExistingCustomerInfo.PANo" required />
+                        <span class="text-red" v-cloak>{{ ExistingErrorModel.PANo }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Email Address (Optional)</label>
+                        <input type="email" class="form-control" placeholder="Email Address" v-model="ExistingCustomerInfo.EmailAddress" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">First Name<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="ExistingCustomerInfo.FirstName" required />
+                        <span class="text-red" v-cloak>{{ ExistingErrorModel.FirstName }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Last Name<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="ExistingCustomerInfo.LastName" required />
+                        <span class="text-red" v-cloak>{{ ExistingErrorModel.LastName }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Date of Birth<span class="text-red">*</span></label>
+                        <input type="text" id="existingCustomerBirthdate" class="date form-control form__validate--focused" minLength="10" placeholder="MM/dd/yyyy" required />
+                        <span class="text-red" v-cloak>{{ ExistingErrorModel.Birthdate }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div v-show="!ExistingCustomerInfo.IsCustomerExisting">
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">First Name<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="PersonalInfo.FirstName" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.FirstName }}</span>
+
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Middle Name<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Middle Name" v-model="PersonalInfo.MiddleName" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.MiddleName }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Last Name<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="PersonalInfo.LastName" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.LastName }}</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Email Address<span class="text-red">*</span></label>
+                        <input type="email" class="form-control form__validate--focused" placeholder="Email Address" v-model="PersonalInfo.EmailAddress" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.EmailAddress }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Mobile Number<span class="text-red">*</span></label>
+                        <input type="text" class="number form-control form__validate--focused" placeholder="Mobile Number" v-model="PersonalInfo.MobileNo" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.MobileNo }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Date of Birth<span class="text-red">*</span></label>
+                        <input type="text" id="personalBirthdate" class="date form-control form__validate--focused" minLength="10" placeholder="MM/dd/yyyy" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.BirthDate }}</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Civil Status<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.CivilStatus" required>
+                            <option v-for="option in PersonalInfo.CivilStatuses" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.CivilStatus }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Gender<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.Gender" required>
+                            <option v-for="option in PersonalInfo.Genders" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.Gender }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Nationality<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.Nationality" required>
+                            <option v-for="option in PersonalInfo.Nationalities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.Nationality }}</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Country<span class="text-red">*</span></label>
+                        <select class="form-control form__validate" v-on:change="ChangeCountry(true)" v-model="PersonalInfo.Country" required>
+                            <option v-for="option in Countries" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.Country }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Occupation<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Occupation" v-model="PersonalInfo.Occupation" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.Occupation }}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Mailing Option<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.PostalAddressType" required>
+                            <option v-for="option in PersonalInfo.PostalAddressTypes" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.PostalAddressType }}</span>
+                    </div>
+                </div>
+
+                <div class="row" v-show="PersonalInfo.IsCountryPH">
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">Province<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-on:change="SetTownCity(true)" v-model="PersonalInfo.Province" required>
+                            <option v-for="option in Provinces" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.Province }}</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">City/Town<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-on:change="SetDistrictBarangay(true)" v-model="PersonalInfo.TownCity" required>
+                            <option v-for="option in PersonalInfoTownCities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.TownCity }}</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">District<span class="text-red">&nbsp</span></label>
+                        <select class="form-control" v-model="PersonalInfo.District">
+                            <option v-for="option in PersonalInfoDistricts" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">Barangay<span class="text-red">*</span></label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.Barangay" required>
+                            <option v-for="option in PersonalInfoBarangays" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-red" v-cloak>{{ ErrorModel.Barangay }}</span>
+                    </div>
+                </div>
+
+                <div class="row" v-show="PersonalInfo.IsCountryPH">
+                    <div class="col-sm-12">
+                        <label class="pull-left m-0 mt-2">Street<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Street" v-model="PersonalInfo.Street" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.Street }}</span>
+                    </div>
+                </div>
+
+                <div class="row" v-show="!PersonalInfo.IsCountryPH">
+                    <div class="col-sm-12">
+                        <label class="pull-left m-0 mt-2">Address (Apartment/Building, City, State/Province/Region, Zip Code)<span class="text-red">*</span></label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Address" v-model="PersonalInfo.ForeignAddress" required />
+                        <span class="text-red" v-cloak>{{ ErrorModel.ForeignAddress }}</span>
+                    </div>
+                </div>
+                <hr />
+
+                <div class="profile-header"><strong>Billing Information</strong></div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-check">
+                            <input id="SameAddress" type="checkbox" class="form-check-input" v-model="BillingInfo.IsSameAddress">
+                            <label for="SameAddress" class="form-check-label font-weight-bold mt-checkbox">Same as home address?</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">Country</label>
+                        <select class="form-control form__validate" v-on:change="ChangeCountry(false)" v-model="BillingInfo.Country" required>
+                            <option v-for="option in Countries" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row" v-show="BillingInfo.IsCountryPH">
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">Province</label>
+                        <select class="form-control " v-on:change="SetTownCity(false)" v-model="BillingInfo.Province">
+                            <option v-for="option in Provinces" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">City/Town</label>
+                        <select class="form-control " v-on:change="SetDistrictBarangay(false)" v-model="BillingInfo.TownCity">
+                            <option v-for="option in BillingInfoTownCities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">District</label>
+                        <select class="form-control " v-model="BillingInfo.District">
+                            <option v-for="option in BillingInfoDistricts" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left m-0 mt-2">Barangay</label>
+                        <select class="form-control" v-model="BillingInfo.Barangay">
+                            <option v-for="option in BillingInfoBarangays" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row" v-show="BillingInfo.IsCountryPH">
+                    <div class="col-sm-12">
+                        <label class="pull-left m-0 mt-2">Street</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Street" v-model="BillingInfo.Street" />
+                    </div>
+                </div>
+
+                <div class="row" v-show="!BillingInfo.IsCountryPH">
+                    <div class="col-sm-12">
+                        <label class="pull-left m-0 mt-2">Address (Apartment/Building, City, State/Province/Region, Zip Code)</label>
+                        <input type="text" class="form-control" placeholder="Address" v-model="BillingInfo.ForeignAddress" />
+                    </div>
+                </div>
+                <hr />
+
+                <div class="profile-header"><strong>Contact Information</strong></div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">First Name</label>
+                        <input type="text" class="form-control" placeholder="First Name" v-model="OtherInfo.FirstName" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Middle Name</label>
+                        <input type="text" class="form-control" placeholder="Middle Name" v-model="OtherInfo.MiddleName" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Last Name</label>
+                        <input type="text" class="form-control" placeholder="Last Name" v-model="OtherInfo.LastName" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Relation</label>
+                        <input type="text" class="form-control" placeholder="Relation" v-model="OtherInfo.Relation" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Date Of Birth</label>
+                        <input type="text" id="otherInfoBirthDate" class="form-control" placeholder="MM/dd/yyyy" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left m-0 mt-2">Contact No.</label>
+                        <input type="text" class="form-control" placeholder="Contact No." v-model="OtherInfo.ContactNo" />
+                    </div>
+                </div>
+                <hr />
+            </div>
+
+            <div class="profile-save pull-right">
+                <a href="#">
+                    <button id="button" type="button" v-on:click="UpdateProfile" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/CompleteRegistrationViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/CompleteRegistrationViewModel.js"></script>
+
+        }
+    }
+}

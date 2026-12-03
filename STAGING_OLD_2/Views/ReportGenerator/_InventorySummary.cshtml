@@ -1,0 +1,9 @@
+﻿@{
+    String project = ViewBag.Project;
+    DateTime cutOffDate = ViewBag.CutOffDate;
+    
+    }
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/HeadOfficeReports/InventorySummary.aspx?project={0}&cutOffDate={1}",project,cutOffDate))"></iframe>
+
+

@@ -1,0 +1,123 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "My Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- DataTales Example -->
+<div id="accountInfoModel">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Account Information</h6>
+        </div>
+        <div class="card-body" style="height:500px;overflow:auto;">
+            <div class="row justify-content-between">
+                <select class="form-control col-sm-2">
+                    <option>10</option>
+                    <option>50</option>
+                    <option>100</option>
+                </select>
+                <input type="search" class="light-table-filter form-control pull-right col-sm-3 mb-1" data-table="order-table" placeholder="🔎 Search...">
+            </div>
+            <div class="table-responsive">
+                <table class="order-table table table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="text-center">PA No.</th>
+                            <th class="text-center">Lot</th>
+                            <th class="text-center">Lot Location</th>
+                            <th class="text-center">Due Amount</th>
+                            <th class="text-center">Due Date</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+                        <tr v-for="item in AccountInformations">
+                            <td><a href="#" data-toggle="modal" data-target="#view_map">{{ item.PurchaseAgreementNumber }}</a></td>
+                            <td>{{ item.LotDescription }}</td>
+                            <td>{{ item.Location }}</td>
+                            <td>₱ {{ item.AmountFormatted }}</td>
+                            <td>{{ item.DueDateFormatted }}</td>
+                            <td>Unpaid</td>
+                            <td class="text-center">
+                                <p>
+                                    <button v-on:click="OpenSOA(item)" class="btn btn-primary"><img src="~/Content/Images/view.png" width="40"></button>
+                                    <a href="#" class="btn btn-success"><img src="~/Content/Images/pay.png" width="40"></a>
+                                </p>
+                            </td>
+                        </tr>
+                        @*<tr>
+                            <td><a href="#" data-toggle="modal" data-target="#view_map">BAU-PA0000002 1</a></td>
+                            <td>SAN FERNANDO</td>
+                            <td>₱10,000</td>
+                            <td>March 15, 2019</td>
+                            <td>Unpaid</td>
+                            <td><a href="#" data-toggle="modal" data-target="#view_soa" class="btn btn-primary"><img src="~/Content/Images/view.png" width="20"> SOA</a> <a href="#" class="btn btn-success"><img src="~/Content/Images/pay.png" width="20"> PAY</a></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#" data-toggle="modal" data-target="#view_map">LEG-PA0000001 1</a></td>
+                            <td>LEGAZPI</td>
+                            <td>₱10,000</td>
+                            <td>May 20, 2019</td>
+                            <td>Unpaid</td>
+                            <td><a href="#" data-toggle="modal" data-target="#view_soa" class="btn btn-primary"><img src="~/Content/Images/view.png" width="20"> SOA</a> <a href="#" class="btn btn-success"><img src="~/Content/Images/pay.png" width="20"> PAY</a></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#" data-toggle="modal" data-target="#view_map">LEG-PA0000002 1</a></td>
+                            <td>LEGAZPI</td>
+                            <td>₱10,000</td>
+                            <td>September 25, 2019</td>
+                            <td>Unpaid</td>
+                            <td><a href="#" data-toggle="modal" data-target="#view_soa" class="btn btn-primary"><img src="~/Content/Images/view.png" width="20"> SOA</a> <a href="#" class="btn btn-success"><img src="~/Content/Images/pay.png" width="20"> PAY</a></td>
+                        </tr>*@
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- View Map Modal-->
+<div class="modal" id="view_map" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">AZA/A055/007 PRM</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img src="~/Content/Images/map.png" height="400">
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-primary" href="signin.html">Submit</a>
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var userPC = '@WebAuthObject.AuthenticatedUser.PC';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AccountInformationViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AccountInformationViewModel.js"></script>
+
+        }
+    }
+}

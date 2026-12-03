@@ -1,0 +1,12 @@
+﻿@{
+    DateTime? dateFrom = ViewBag.DateFrom;
+    DateTime? dateTo = ViewBag.DateTo;
+    String prospect = ViewBag.Prospect;
+    String purchaseAgreementNumber = ViewBag.PurchaseAgreementNumber;
+}
+
+
+@*<iframe style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/FullyPaidList.aspx?dateFrom={0}&dateTo={1}&prospect={2}&paNumber={3}",dateFrom,dateTo,prospect,purchaseAgreementNumber))"></iframe>*@
+
+
+<iframe id="i_frame" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/FullyPaidList.aspx?dateFrom={0}&dateTo={1}&prospect={2}&paNumber={3}",dateFrom,dateTo,prospect,purchaseAgreementNumber))"></iframe>

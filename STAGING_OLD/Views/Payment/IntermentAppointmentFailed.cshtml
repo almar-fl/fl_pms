@@ -1,0 +1,31 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Interment Schedule Failed";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="card mb-4">
+    <div class="card-header py-3">
+        <h5 class="text-primary font-weight-bold m-0">Interment Schedule</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-4 p-0">
+                <center>
+                    <img src="~/Content/Images/success-payment.png" class="shadows" width="200" />
+                </center>
+            </div>
+            <div class="col-lg-8 p-0">
+                <center>
+                    <h3 class="text-success font-weight-bold"><i class="fa fa-money-bill-wave"></i> Interment Schedule Failed</h3>
+                </center>
+                <label>Sorry but your interment schedule failed.</label>
+                <a href="~/IntermentAppointment" class="btn btn-success font-weight-bold pull-right"><i class="fa fa-arrow-circle-left"></i> View Interment Schedule</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{}

@@ -1,0 +1,10 @@
+﻿@using ForestLake.PMS.Common.Extensions
+@{
+    var paNo = ViewBag.PaNumber;
+    var date = ViewBag.Date;
+    var collector = ViewBag.Collector;    
+}
+
+@*<iframe id="iFrame" class="col-lg-12" style="height: 100%; min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/DailyTurnInCollection.aspx?paNo={0}&date={1}&collector={2}", paNo, date, collector))"></iframe>*@
+
+<iframe id="i_frame" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/DailyTurnInCollection.aspx?paNo={0}&date={1}&collector={2}", paNo, date, collector))"></iframe>

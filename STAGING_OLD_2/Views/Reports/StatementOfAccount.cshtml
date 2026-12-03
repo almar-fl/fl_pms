@@ -1,0 +1,201 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Statement of Account";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @Html.Partial("Private/Tools/ProspectSelectionControl", new DialogSelectionModel
+{
+    DialogId = "ProspectSelectionDialog",
+    ModelName = "ProspectSelectionModel"
+});
+
+    @Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+{
+    DialogId = "ContractEntrySelectionDialog",
+    ModelName = "ContractEntrySelectionModel"
+});
+    @Html.Partial("Private/Tools/LotSelectionControl", new DialogSelectionModel
+{
+    DialogId = "LotSelectionDialog",
+    ModelName = "LotSelectionModel"
+});
+    if (ViewBag.PageModel.ElementBindings.Contains("View"))
+    {
+        <div class="row" style="height: 100%;">
+            <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12" style="height: 100%;">
+
+
+                <div class="" data-model="IndexModel">
+                    <div class="row" style="margin-bottom: 10px;">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <h4 class="pageTitleCE">@ViewBag.Title</h4>
+                        </div>
+                        <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                            <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false"
+                               aria-controls="QueryForm">Filter</a>
+
+                        </div>
+                    </div>
+                    <div class="row collapse in" data-model="IndexModel" id="QueryForm">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="panel panel-default">
+                                        <div class="panel-body">
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="ProspectName">@Html.RenderStringResource("CAPTION_SALES_REPORT_CUSTOMER")</label>
+                                                            <input type="text" id="prospectName" placeholder="Prospect" class="form-control"
+                                                                   name="ProspectName" data-bind="value: Prospect" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="paNo">@Html.RenderStringResource("CAPTION_SALES_REPORT_PANUMBER")</label>
+                                                            <input type="text" class="form-control" id="paNo" placeholder="Purchase Agreement Number"
+                                                                   data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown" />
+                                                            <select class="form-control" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: PurchaseAgreementNumber, visible: !IsPaNumberSearchShown()"></select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="lotDescription">Lot Description</label>
+                                                            <input type="text" id="lotDescription" placeholder="Lot Description" class="form-control"
+                                                                   name="lotDescription" data-bind="value: LotDescription" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="cutOff">Cut off Date</label>
+                                                            <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                                   id="cutOff" data-bind="value: CutOffDate, valueUpdate: 'afterkeydown'" required />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="yearOfSale">Yr. of Sales</label>
+                                                            <input type="text" class="form-control"
+                                                                   id="yearOfSale" data-bind="value: YearOfSale" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="agingRange">Aging Range</label>
+                                                            <select class="form-control" data-bind="options: AgingRanges, optionsText: 'Text', optionsValue: 'Value', value: AgingRange"></select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="forNOC">For NOC</label>
+                                                            <input type="checkbox" class="form-control"
+                                                                   id="forNOC" data-bind="checked: ForNoc" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="parkManager">Signatory Name</label>
+                                                            <input type="text" class="form-control"
+                                                                   id="parkManager" data-bind="value: ParkManager" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                                        <div class="form-group">
+                                                            <label for="agingRange">Collector</label>
+                                                            <select class="form-control" data-bind="options: Collectors, optionsText: 'Text', optionsValue: 'Value', value: Collector"></select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="filter_body">
+                                                <div role="group" aria-label=".......">
+                                                    <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: GenerateReport">
+                                                        Generate Report
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row" style="height: 100%;">
+                    <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12 iframe" id="iFrame" style="height: 100%;
+                    min-height: 200px; margin: 0; padding: 0;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+
+    <script type="text/javascript">
+        $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+        var isLoaded = true;
+        $(function () {
+            $('#page-content-wrapper').css('overflow', 'hidden');
+        });
+
+        $(document).on({
+            'focus': function () {
+
+                resizeIframe();
+            },
+            'blur': function () {
+
+
+                resizeIframe();
+            }
+        }, 'iframe#i_frame');
+
+        function pageY(elem) {
+            return elem.offsetParent ? (elem.offsetTop + pageY(elem.offsetParent)) : elem.offsetTop;
+        }
+
+
+        var buffer = 0; //scroll bar buffer
+        function resizeIframe() {
+            var height = window.innerHeight || document.body.clientHeight || document.documentElement.clientHeight;
+
+            height -= pageY(document.getElementById('iFrame')) + buffer;
+            height = (height < 0) ? 0 : height;
+
+
+            document.getElementById('iFrame').style.height = height + 'px';
+        }
+
+        window.onresize = resizeIframe;
+        window.onload = resizeIframe;
+
+    </script>
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Reports/StatementOfAccountViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Reports/StatementOfAccountViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

@@ -1,0 +1,176 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_INTERMENT_SETUP");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <h4 class="pageTitlePanel text-left">Interment Setup</h4>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" data-model="IndexModel">
+
+            <table class="table col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <thead>
+                    <tr>
+                        <th>Action
+                        </th>
+                        <th>Project
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach: Projects">
+                    <tr>
+                        <td>
+                            <a href="#" title="Edit" data-bind="click: Edit"><span class="editIcon"></span></a>
+
+                        </td>
+                        <td>
+                            <span class="text-center" data-bind="text: CodeDescription"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <div data-model="MainModel" class="dialog" id="IntermentSetup" style="display: none;">
+        <div class="dialogForm" style="height: 100%;">
+            <div class="row dialogContent">
+                <div class="col-lg-12 col-md-12 col-xs-12 well maintenance">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12 form-horizontal">
+                            <div class="form-group">
+                                <label class="col-sm-3 col-lg-3 col-md-3  control-label" for="Project">@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAIN_MODEL_PROJET")</label>
+
+                                <div class="col-sm-4  col-lg-4 col-md-4">
+                                    <input type="text" class="form-control" name="Project" data-bind="value: ProjectCode, enable: false" />
+
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                                    <input type="button" class="primaryButton btn btn-primary" style="  float: right; margin-top: -3em;" value="@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_ADD_BUTTON")" data-bind="click: Add" />
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                                    <table class="table col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <thead>
+                                            <tr>
+                                                <th>Action
+                                                </th>
+                                                <th>Name Of Fee
+                                                </th>
+                                                <th>Amount
+                                                </th>
+                                                <th>Active?
+                                                </th>
+                                                <th>Mandatory?
+                                                </th>
+                                                <th>Display Order
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach: IntermentSetups">
+                                            <tr>
+                                                <td>
+                                                    <a href="#" title="Edit" data-bind="click: Edit"><span class="editIcon"></span></a>
+
+                                                </td>
+                                                <td>
+                                                    <span class="text-center" data-bind="text: NameOfFee"></span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-center" data-bind="text: Amount"></span>
+                                                </td>
+                                                <td>
+                                                    <input type="checkbox" class="text-center" disabled data-bind="checked: IsActive" />
+                                                </td>
+                                                <td>
+                                                    <input type="checkbox" class="text-center" disabled data-bind="checked: IsMandatory" />
+                                                </td>
+                                                <td>
+                                                    <span class="text-center" data-bind="text: DisplayOrder"></span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+    </div>
+    <div data-model="MaintenanceModel" class="dialog" id="IntermentSetupMaintenance" style="display: none;">
+        <div class="well maintenance form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-3 col-lg-3 col-md-3  control-label" for="NameOfFee">@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAINTENANCE_NAMEOFFEE")</label>
+                <div class="col-sm-9  col-lg-9 col-md-9">
+                    <input type="text" class="form-control" name="NameOfFee" data-bind="value: NameOfFee" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 col-lg-3 col-md-3  control-label" for="Amount">@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAINTENANCE_AMOUNT")</label>
+                <div class="col-sm-3  col-lg-3 col-md-3">
+                    <input type="text" class="form-control" name="Amount" data-bind="numeric: Amount, value: Amount" />
+                </div>
+                <label class="col-sm-3 col-lg-3 col-md-3  control-label" for="DisplayOrder">@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAINTENANCE_ORDER")</label>
+                <div class="col-sm-3  col-lg-3 col-md-3">
+                    <input type="text" class="form-control" name="DisplayOrder" data-bind="numeric: DisplayOrder, value: DisplayOrder" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 col-lg-3 col-md-3  control-label" for="IsActive">@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAINTENANCE_ISACTIVE")</label>
+                <div class="col-sm-3  col-lg-3 col-md-3">
+                    <input type="checkbox" class="" name="IsActive" data-bind="checked: IsActive" />
+                </div>
+                <label class="col-sm-3 col-lg-3 col-md-3  control-label" for="IsMandatory">@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAINTENANCE_ISMANDATORY")</label>
+                <div class="col-sm-3  col-lg-3 col-md-3">
+                    <input type="checkbox" class="" name="IsMandatory" data-bind="checked: IsMandatory" />
+                </div>
+            </div>
+
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_INTERMENT_SETUP_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+    </div>    
+    if (WebConfigApplicationSetting.GoLive)
+    {    
+    <script src="@Url.Content("~/ViewModels/Administration/IntermentSetupViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/IntermentSetupViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    <script type="text/javascript">
+        $(function () {
+            $('#effectiveDateFrom,#effectiveDateTo').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+65', maxDate: new Date().getFullYear() });
+
+            var wHeight = $(window).height();
+            $("div.dialogBody").css("height", wHeight - 160);
+        });
+    </script>
+}

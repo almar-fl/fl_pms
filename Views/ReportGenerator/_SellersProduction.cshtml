@@ -1,0 +1,11 @@
+﻿@{
+    DateTime? dateFrom = ViewBag.DateFrom;
+    DateTime? dateTo = ViewBag.DateTo;
+    String agent = ViewBag.Agent;
+}
+
+
+@*<iframe style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SellersProduction.aspx?dateFrom={0}&dateTo={1}&agent={2}",dateFrom,dateTo,agent))"></iframe>*@
+
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SellersProduction.aspx?dateFrom={0}&dateTo={1}&agent={2}",dateFrom,dateTo,agent))"></iframe>

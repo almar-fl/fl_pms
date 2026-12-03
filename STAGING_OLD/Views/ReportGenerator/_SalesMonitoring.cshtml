@@ -1,0 +1,9 @@
+﻿@{
+   int year = ViewBag.Year;
+}
+
+
+@*<iframe style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SalesMonitoring.aspx?year={0}", year))"></iframe>*@
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SalesMonitoring.aspx?year={0}", year))"></iframe>
+

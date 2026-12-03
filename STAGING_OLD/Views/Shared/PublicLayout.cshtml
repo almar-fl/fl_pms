@@ -1,0 +1,39 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Common.Web.Securities
+@using ForestLake.PMS.Web.Extensions
+<!DOCTYPE html>
+<!--[if IE 8]><html class="ie8"  lang="en" dir="ltr"><![endif]-->
+<html lang="en">
+<head>
+    <title>@Html.RenderStringResource("TITLE_BAR_MAIN") - @ViewBag.Title</title>
+    @Html.Partial("Meta")
+       @Styles.Render("~/Content/app", "~/Content/themes", "~/Content/bootstrap", "~/Content/pnotify", "~/Content/dropzonecss", "~/Content/bootstrapswitch")
+    @Scripts.Render("~/Scripts/jquery", "~/Scripts/jqueryui", "~/Scripts/bootstrap", "~/Scripts/knockout", "~/Scripts/modernizr", "~/Scripts/blockUI", "~/Scripts/pnotify", "~/Scripts/dropzonejs", "~/Scripts/momentjs", "~/Scripts/dinqyjs", "~/Scripts/bootstrapswitch", "~/Scripts/jqAutocomplete", "~/Scripts/app", "~/Scripts/jquerymaskedinput", "~/Scripts/vkbeautify")
+</head>
+<body>
+    <header>
+        <div class="line-blue"></div>
+        <div class="line-green"></div>
+        @*<div class="content-wrapper">
+            <div class="navbar navbar-inverse navbar-fixed-top" style="margin-bottom: 40px;">
+                <div>
+                    <center>
+                        <a href="@Url.Content("~/Public/Login")" title="@Html.RenderStringResource("TOOLTIP_PUBLIC_LOGO")">
+                            <img height="60" width="200" src="@Url.Content(String.Format("~/Content/{0}/Images/Company.png", WebAuthObject.Skin))" />
+                        </a>                
+                        </center>
+                </div>
+            </div>
+        </div>*@
+    </header>
+    <div class="main_wrapper ">
+        @RenderBody()
+    </div>
+    <div class="footer">
+       @* <div class="container">
+            <span>Version: </span>@WebConfigApplicationSetting.ApplicationVersion
+            <span>&copy; 2014 - @Html.RenderStringResource("TITLE_BAR_MAIN"). Powered by <a href="http://www.primesoft.com">Primesoft</a></span>
+        </div>*@
+    </div>    
+</body>
+</html>

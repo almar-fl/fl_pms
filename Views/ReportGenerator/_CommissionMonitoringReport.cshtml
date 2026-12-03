@@ -1,0 +1,11 @@
+﻿@{
+
+    DateTime? dateTo = ViewBag.DateTo;
+    String purchaseAgreementNumber = ViewBag.PurchaseAgreementNumber;
+}
+
+
+@*<iframe style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SalesReport.aspx?dateFrom={0}&dateTo={1}&prospect={2}&paNumber={3}",dateFrom,dateTo,prospect,purchaseAgreementNumber))"></iframe>*@
+
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/CommissionMonitoring.aspx?dateTo={0}&paNumber={1}",dateTo,purchaseAgreementNumber))"></iframe>

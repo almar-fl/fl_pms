@@ -1,0 +1,10 @@
+﻿@{
+    var dateFrom = ViewBag.DateFrom;
+    var dateTo = ViewBag.DateTo;
+    var paNo = ViewBag.PaNumber;
+    var prospect = ViewBag.Prospect;
+    var lotDescription = ViewBag.LotDescription;   
+}
+@*<iframe style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/TransferredLot.aspx?dateFrom={0}&dateTo={1}&paNo={2}&prospect={3}&lotDescription={4}", dateFrom, dateTo, paNo, prospect, lotDescription))"></iframe>*@
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/TransferredLot.aspx?dateFrom={0}&dateTo={1}&paNo={2}&prospect={3}&lotDescription={4}", dateFrom, dateTo, paNo, prospect, lotDescription))"></iframe>

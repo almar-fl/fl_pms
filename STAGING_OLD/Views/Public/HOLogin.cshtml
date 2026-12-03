@@ -1,0 +1,44 @@
+﻿@using ForestLake.CoreLib.Helpers
+@model ForestLake.CoreLib.ViewModels.UserAuthenticationViewModel
+
+@{
+    ViewBag.Title = "HOLogin";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<div class="signin-background">
+    <div class="container admin-body">
+        <!-- Nested Row within Card Body -->
+        <div>
+            <div class="row">
+                <div class="col-lg-12 visible-lg visible-md visible-sm visible-xs zero">
+                    <div class="p-5">
+                        <center>
+                            <img src="~/Content/Images/admin-logo.png" height="80" class="signin-logo visible-xl visible-lg" />
+                            <img src="~/Content/Images/admin-logo.png" height="40" class="signin-logo visible-md visible-sm visible-xs" />
+                        </center><br>
+                        <div>
+                            <div class="form-group">
+                                <label><i class="fa fa-user"></i> Username</label>
+                                <div class="input-group input-group-icon">
+                                    <input type="text" class="form-control" placeholder="Enter your Username....">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa fa-lock"></i> Password</label>
+                                <div class="input-group input-group-icon">
+                                    <input type="password" class="form-control" placeholder="Enter your Password....">
+                                </div>
+                            </div>
+                            <div class="spanner-10"></div>
+                            <div class="pull-right mb-5">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-sign-in-alt"></i> Sign in</button>
+                            </div>
+                            <div class="spanner-25"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><div class="signin-break"></div>
+</div>

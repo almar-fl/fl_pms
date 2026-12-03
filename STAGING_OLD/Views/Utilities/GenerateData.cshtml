@@ -1,0 +1,67 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = "Generate Data";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+
+<div class="row" data-model="Generate">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title pageTitlePanel text-left">Generate Data</h4>
+            </div>
+            <div class="panel-body form-horizontal">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col-lg-1 col-md-1 col-xs-1 col-sm-1">
+                            <label for="cutOff">Type</label>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-xs-4 col-sm-4">
+                            <select class="form-control" name="ViewType" data-bind="options: ViewTypes, optionsText: 'Text', optionsValue: 'Value', value: ViewType"></select>
+                        </div>
+                        <div data-bind="visible: !IsDailyCRJSelected()" class="col-lg-1 col-md-1 col-xs-1 col-sm-1">
+                            <label for="cutOff">Cut-off Date</label>
+                        </div>
+                        <div data-bind="visible: !IsDailyCRJSelected()" class="col-lg-4 col-md-4 col-xs-4 col-sm-4">
+                            <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" id="cutOff" data-bind="value: CutOff, valueUpdate: 'afterkeydown'" />
+                        </div>
+                        <div data-bind="visible: IsDailyCRJSelected" class="col-lg-1 col-md-1 col-xs-1 col-sm-1" style="width:5%">
+                            <label for="cutOff">Date</label>
+                        </div>
+                        <div data-bind="visible: IsDailyCRJSelected" class="col-lg-3 col-md-3 col-xs-3 col-sm-3">
+                            <input type="text" class="form-control datetime_picker" placeholder="Date From (mm/dd/yyyy)" id="dateFrom" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'" />
+                        </div>
+                        <div data-bind="visible: IsDailyCRJSelected" class="col-lg-3 col-md-3 col-xs-3 col-sm-3">
+                            <input type="text" class="form-control datetime_picker" placeholder="Date To (mm/dd/yyyy)" id="dateTo" data-bind="value: DateTo, valueUpdate: 'afterkeydown'" />
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-xs-3 col-sm-3">
+                            <button class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@if (WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Utilities/GenerateDataViewModel.min.js?v=" + WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Utilities/GenerateDataViewModel.js?v=" + WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+
+
+<script type="text/javascript">
+    $(function () {
+        $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+    });
+</script>

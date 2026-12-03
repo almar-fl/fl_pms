@@ -1,0 +1,160 @@
+﻿(function (app, $) {
+
+    ////#region Public Injection
+
+    //app.module = {
+    //    shared: {
+    //        IsAdding: ko.observable()
+    //    }
+    //};
+
+    ////#endregion
+
+    //#region Initialization
+
+    $(function () {
+        var viewModel = {};
+        viewModel = new SellersProductionViewModel();
+
+        //#region Main Model
+
+        ko.attach('IndexModel', viewModel.IndexModel);
+
+
+        //#endregion 
+
+
+        viewModel.Init();
+    });
+
+    //#endregion
+
+    //#region Models
+
+    var SellersProductionViewModel = function () {
+
+        //#region Declarations
+        var self = this;
+        //#endregion
+
+        //#region Properties
+
+        //#region Models
+
+        self.IndexModel = {
+            ExceptionList: ['GenerateReport'],
+            DateFrom: ko.observable(),
+            DateTo: ko.observable(),
+            Agent: ko.observable(),
+            AgentData: ko.observable(),
+            Agents: function (searchTerm, callback) {
+                if (app.utils.notNullOrUndefined(searchTerm)) {
+                    $.ajax({
+                        dataType: "json",
+                        type: 'GET',
+                        url: '../../api/Reference/GetAgentsByAgentName',
+                        data: {
+                            query: searchTerm
+                        },
+
+                    }).done(callback);
+                }
+            },
+            AgentName: ko.observable().extend({ required: true }),
+            AgentCode: ko.observable(),
+            AgentLevelCode: ko.observable(),
+            ContractEntryData: ko.observable(),
+            ContractEntries: function (searchTerm, callback) {
+                if (app.utils.notNullOrUndefined(searchTerm) && searchTerm.length >= 3) {
+                    $.ajax({
+                        dataType: "json",
+                        type: 'GET',
+                        url: '../../api/Reference/GetContractEntryByPaNumber',
+                        data: {
+                            paNumber: searchTerm
+                        }
+
+                    }).done(callback);
+                }
+            },
+            GenerateReport: function () {
+                GenerateReport();
+            }
+        };
+
+        //#endregion
+
+        //#region Methods
+
+        self.Init = function () {
+
+        };
+
+        //#endregion
+
+        //#endregion
+
+        //#region Subscriptions
+        self.IndexModel.AgentData.subscribe(function (data) {
+            if (app.utils.notNullOrUndefined(data)) {
+                self.IndexModel.AgentName(data.FullName);
+                self.IndexModel.Agent(data.ComposedId);
+                self.IndexModel.AgentCode(data.AgentId);
+                self.IndexModel.AgentLevelCode(data.AgentLevelCode);
+            }
+        });
+
+
+        //#endregion
+
+        //#region Private Methods        
+
+        //#region Model Related
+        function GenerateReport() {
+            $('#QueryForm').collapse('hide');
+            app.utils.turnOnBlocker();
+            window.isLoaded = false;
+            var option = {
+                url: '/ReportGenerator/GenerateSellersProduction',
+                type: 'GET',
+                data: {
+                    dateFrom: self.IndexModel.DateFrom(),
+                    dateTo: self.IndexModel.DateTo(),
+                    prospect: self.IndexModel.Agent()
+                }
+            };
+            $.ajax(option).done(function (data) {
+                if (app.utils.notNullOrUndefined(data)) {
+                    $('.iframe').html(data);
+                    checkIframeLoaded();
+
+                }
+            });
+        }
+
+        function checkIframeLoaded() {
+            setTimeout(function () { //  call a 3s setTimeout when the loop is called
+                //  your code here
+                //  increment the counter
+                if (!isLoaded) { //  if the counter < 10, call the loop function
+                    checkIframeLoaded(); //  ..  again which will trigger another 
+                } else {
+                    app.utils.turnOffBlocker();
+                }
+            }, 3000);
+
+
+        }
+        //#endregion
+
+        //#region Data Table
+
+
+
+        //#endregion
+
+
+
+        //#endregion
+    };
+})(this.app, jQuery);

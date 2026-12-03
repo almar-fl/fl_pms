@@ -1,0 +1,33 @@
+﻿
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+<div id="messageControl" class="dialog" style="display: none">
+    <div data-bind="css: PanelClass">
+        <div class="panel-heading">
+            <i data-bind="css: HeaderIconClass"></i>
+            <span style="font-size: 14px; font-weight: bold" class="panel-title" data-bind="text: Header"></span>
+        </div>
+        <div class="panel-body">
+            <div style="font-size: 13px;" data-bind="html: Message"></div>
+            <input type="text" data-bind="value: Answer, visible: IsDoneVisible" />
+        </div>
+    </div>
+    <div class="buttons">
+        <input type="button" class="auxillaryButton" data-bind="attr: { value: UnloadCaption }, click: Unload, visible: IsUnloadVisible" />
+
+        <input type="button" class="primaryButton" value="Yes" data-bind="click: Confirm, visible: IsConfirmedVisible" />        
+
+        <input type="button" class="primaryButton" value="Done" data-bind="click: Done, visible: IsDoneVisible" />
+    </div>
+</div>
+
+
+@if (WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Shared/MessageControlViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Shared/MessageControlViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}

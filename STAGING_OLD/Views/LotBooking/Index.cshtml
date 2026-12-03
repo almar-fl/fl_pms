@@ -1,0 +1,108 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Online Lot Booking";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<div id="lotBookingModel">
+    <div class="card mb-4 d-lg-block d-md-block d-sm-none d-none">
+        <div class="card-header">
+            <h5 class="m-0 font-weight-bold text-primary">Purchase Lot Online</h5>
+        </div>
+        <div class="card-body bg-custom-blue">
+            <h6 class="text-gray-800 font-weight-bolder">Click over your preferred location(Luzon, Visayas or Mindanao)</h6>
+            <center class="map">
+                <div>
+                    <button class="btn-transparent luzon-map1" v-on:click="SelectLocation('LUZON')"  onmouseover="luzon()" onmouseout="philippines()">&nbsp</button>
+                    <button class="btn-transparent luzon-map2" v-on:click="SelectLocation('LUZON')"  onmouseover="luzon()" onmouseout="philippines()">&nbsp</button>
+                </div>
+                <div>
+                    <button class="btn-transparent visayas-map1" v-on:click="SelectLocation('VISAYAS')" onmouseover="visayas()" onmouseout="philippines()">&nbsp</button>
+                    <button class="btn-transparent visayas-map2" v-on:click="SelectLocation('VISAYAS')" onmouseover="visayas()" onmouseout="philippines()">&nbsp</button>
+                    <button class="btn-transparent visayas-map3" v-on:click="SelectLocation('VISAYAS')" onmouseover="visayas()" onmouseout="philippines()">&nbsp</button>
+                </div>
+                <div>
+                    <button class="btn-transparent mindanao-map1" v-on:click="SelectLocation('MINDANAO')" onmouseover="mindanao()" onmouseout="philippines()">&nbsp</button>
+                    <button class="btn-transparent mindanao-map2" v-on:click="SelectLocation('MINDANAO')" onmouseover="mindanao()" onmouseout="philippines()">&nbsp</button>
+                    <button class="btn-transparent mindanao-map3" v-on:click="SelectLocation('MINDANAO')" onmouseover="mindanao()" onmouseout="philippines()">&nbsp</button>
+                </div>
+
+                <div>
+                    <button class="philippine-text" onmouseover="philippine()" onmouseout="philippines()">
+                        <h2 class="text-gray-800 font-weight-bolder">PHILIPPINES</h2>
+                    </button>
+                </div>
+                <img src="~/Content/Images/philippine-map1.png" id="philippine-map" width="300" class="glow-philippines" />
+            </center>
+            <div class="luzon-div">
+                <button class="luzon btn btn-labeled btn-primary" v-on:click="SelectLocation('LUZON')" onmouseover="luzon()" onmouseout="philippines()">
+                    <h5 class="font-weight-bold mb-0">
+                        <span class="btn-label"><i class="fas fa-map-marker-alt"></i></span>LUZON
+                    </h5>
+                </button>
+            </div>
+
+            <div class="visayas-div">
+                <button class="visayas btn btn-labeled btn-primary" v-on:click="SelectLocation('VISAYAS')" onmouseover="visayas()" onmouseout="philippines()">
+                    <h5 class="font-weight-bold mb-0">
+                        <span class="btn-label"><i class="fas fa-map-marker-alt"></i></span>VISAYAS
+                    </h5>
+                </button>
+            </div>
+
+            <div class="mindanao-div">
+                <button class="mindanao btn btn-labeled btn-primary" v-on:click="SelectLocation('MINDANAO')" onmouseover="mindanao()" onmouseout="philippines()">
+                    <h5 class="font-weight-bold mb-0">
+                        <span class="btn-label"><i class="fas fa-map-marker-alt"></i></span>MINDANAO
+                    </h5>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--For Mobile 750px-->
+    <div class="card mb-4 d-lg-none d-md-none d-sm-block d-block">
+        <div class="card-header">
+            <h6 class="m-0 font-weight-bold text-primary">Purchase Lot Online</h6>
+        </div>
+        <div class="card-body bg-custom-blue">
+            <center class="map">
+                <img src="~/Content/Images/philippine-map1.png" width="170" />
+
+                <div class="luzon-small-div glow-small">
+                    <button class="luzon-small" v-on:click="SelectLocation('LUZON')">
+                        <strong><h1 class="font-weight-bolder">LUZON</h1></strong>
+                    </button>
+                </div>
+                <div class="visayas-small-div glow-small">
+                    <button class="visayas-small" v-on:click="SelectLocation('VISAYAS')">
+                        <strong><h1 class="font-weight-bolder">VISAYAS</h1></strong>
+                    </button>
+                </div>
+                <div class="mindanao-small-div glow-small">
+                    <button class="mindanao-small" v-on:click="SelectLocation('MINDANAO')">
+                        <strong><h1 class="font-weight-bolder">MINDANAO</h1></strong>
+                    </button>
+                </div>
+            </center>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var loc = '';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/LotBookingViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/LotBookingViewModel.js"></script>
+
+        }
+    }
+}

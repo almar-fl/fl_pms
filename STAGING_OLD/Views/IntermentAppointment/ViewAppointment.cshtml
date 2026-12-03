@@ -1,0 +1,208 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "View Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int id = ViewBag.Id;
+}
+<div id="viewAppointModel ">
+    <button class="btn btn-primary pull-right mb-2 ml-2" onclick="printCasketForm('.casket-form'); "><i class="far fa-file-pdf"></i> Export Casket Form</button>
+    <button class="btn btn-primary pull-right mb-2" onclick="printInterment('.interment-details');"><i class="far fa-file-pdf"></i> Export Interment Appointment Details</button>
+    <div class="container card mt-3 p-0">
+        <div class="card-header">
+            <div class="row">
+                <div class="col p-0">
+                    <div class="row pull-left">
+                        <div class="col">
+                            <h5 class="font-weight-bold pull-left mt-2 mb-2">Reference #:</h5>
+                            <h5 class="font-weight-bold pull-left m-2 text-primary">{{ AppointmentDetails.ReferenceNo }}</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col p-0">
+                    <div class="row pull-right">
+                        <div class="col">
+                            <h5 class="font-weight-bold pull-left mt-2 mb-2">Status:</h5>
+                            <h5 class="font-weight-bold pull-left m-2 text-primary">{{ AppointmentDetails.StatusName }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Contracts:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.PANo" readonly />
+                </div>
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Lot:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.Lot" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Project:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.ProjectDescription" readonly />
+                </div>
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Balance:</label>
+                    <input type="text" class="form-control text-right" v-model="AppointmentDetails.BalanceFormatted" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Date & Time of Appointment:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.AppointmentDateTime" readonly />
+                </div>
+            </div>
+            <div v-show="IntermentFees.length > 0" class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive mt-3 mb-3">
+                        <label class="m-0 font-weight-bold">List of Interment Services</label>
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr class="text-center">
+                                    <th>Interment Services</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr v-for="item in IntermentFees">
+                                    <td>{{ item.NameOfFee }}</td>
+                                    <td class="text-right">{{ item.Amount | formatNumber }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-12">
+                    <label class="m-0 mt-2 font-weight-bold">Note:</label>
+                    <textarea class="form-control" v-model="AppointmentDetails.Note" readonly></textarea>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-12">
+                    <label class="text-primary m-0 mt-2 font-weight-bold">Deceased Information</label>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-4">
+                    <label class="m-0 font-weight-bold">Name:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.NameOfDeceased" readonly />
+                </div>
+                <div class="col-lg-4">
+                    <label class="m-0 font-weight-bold">Date of Desired Interment:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.DateOfInterment" readonly />
+                </div>
+                <div class="col-lg-4">
+                    <label class="m-0 font-weight-bold">Authorized Person:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.AuthorizedPerson" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-4">
+                    <label class="m-0 font-weight-bold">Date of Birth:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.DateOfBirth" readonly />
+                </div>
+                <div class="col-lg-4">
+                    <label class="m-0 font-weight-bold">Date of Death:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.DateOfDeath" readonly />
+                </div>
+                <div class="col-lg-4">
+                    <label class="m-0 font-weight-bold">Age:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.Age" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-12">
+                    <label class="text-primary m-0 mt-2 font-weight-bold">Marble Details</label>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Epitaph:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.MarbleEpitaph" readonly />
+                </div>
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Character:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.MarbleCharacter" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-12">
+                    <label class="font-weight-bold">Message</label>
+                    <input type="text" class="form-control" maxlength="60" v-model="AppointmentDetails.MarbleMessage" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-12">
+                    <div class="bg-marble mt-2 center">
+                        <div class="container">
+                            <img class="marble-img" :src="AppointmentDetails.EpitaphImageURL" />
+                            <div class="text-center">
+                                <label class="marble-cursive m-0">{{ AppointmentDetails.MarbleEpitaph }}</label>
+                            </div>
+                            <div class="text-center">
+                                <label class=" m-0">{{ AppointmentDetails.NameOfDeceased }}</label>
+                            </div>
+                            <div class="text-center">
+                                <label class="marble-regular m-0">{{ AppointmentDetails.MarbleDate != '' ? AppointmentDetails.MarbleDate : '' }}</label>
+                            </div>
+                            <div class="text-center">
+                                <label class="marble-cursive m-0">{{ AppointmentDetails.MarbleMessage }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-lg-12">
+                    <label class="text-primary m-0 mt-2 font-weight-bold">Funeral Home Details</label>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Name:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.FuneralHomeName" readonly />
+                </div>
+                <div class="col-lg-6">
+                    <label class="m-0 font-weight-bold">Contact No:</label>
+                    <input type="text" class="form-control" v-model="AppointmentDetails.FuneralContactNo" readonly />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-lg-12">
+                    <label class="m-0 mt-2 font-weight-bold">Address:</label>
+                    <textarea class="form-control" v-model="AppointmentDetails.FuneralHomeAddress" readonly></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  @Html.Partial("_CasketMeasurementForm")
+  @Html.Partial("_AppointmentDetailsForm")
+
+
+</div>
+@section Scripts {
+    <script>
+        var id = '@id';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ViewIntermentAppointmentViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ViewIntermentAppointmentViewModel.js"></script>
+
+        }
+    }
+}

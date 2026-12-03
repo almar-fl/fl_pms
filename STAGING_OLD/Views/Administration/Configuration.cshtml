@@ -1,0 +1,102 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_CONFIGURATION");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@section dataTables
+{
+    @Styles.Render("~/Content/dataTables")
+    @Scripts.Render("~/Scripts/dataTables")
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+    @Html.Partial("Private/Filter")
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+    {
+        AddButtonAttributes = "click: Add",
+        ContainerAttributes = "visible: true",
+        DeleteButtonAttributes = "click: Delete",
+        EditButtonAttributes = "click: Edit",
+        HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+        HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+        TableId = "ConfigurationTable",
+        TemplateId = "ConfigurationTableTemplate",
+        TableColumns = new
+        {
+            ConfigurationTypeName = "Type",
+            Code = "Name",
+            Value = "Value",
+            RecordDescription = "Description",
+            DataType = "Data Type",
+            PossibleValues = "PossibleValue"
+        }
+    })
+    <div data-model="MaintenanceModel" class="dialog" id="configurationMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_CODE")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: Code, enable: IsCodeActive" />
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_VALUE")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: Value" required />
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label>@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_DESCRIPTION")</label>
+                        </div>
+                        <div class="span9">
+                            <textarea cols="41" rows="2" class="span12 form-control" maxlength="250" data-bind="value: RecordDescription" style="resize: none;"></textarea>
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_POSSIBLE_VALUE")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: PossibleValues" required />
+                        </div>
+                    </div>
+                    <div class="row labelInput">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_TYPE")</label>
+                            <select class="span12 form-control" data-bind="options: ConfigurationTypes, optionsText: 'Text',optionsValue: 'Value', value: ConfigurationType" required></select>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_DATA_TYPE")</label>
+                            <select class="span12 form-control" data-bind="options: DataTypes, optionsText: 'Text',optionsValue: 'Value', value: DataType" required></select>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_CONFIGURATION_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/ConfigurationViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/ConfigurationViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

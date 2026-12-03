@@ -1,0 +1,132 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Re-Area Collectors";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";   
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+    
+    <div class="row text-left fieldset-body">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="true"
+                        aria-controls="QueryForm">Filter</a>
+                </div>
+            </div>
+            <div class="row collapse in" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label>Collector</label>
+                                                <select class="form-control" data-bind="options: CollectorsFrom, optionsText: 'Text', optionsValue: 'Value', value: CollectorFrom">
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+               {
+                   ContainerAttributes = "visible: true",
+                   TableId = "ReAreaCollectorsTable",
+                   TemplateId = "ReAreaCollectorsTableTemplate",
+                   CustomRowActions = ViewBag.PageModel.ElementBindings.Contains("View") ? new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "ReArea",
+                                Icon = "glyphicon glyphicon-lock",
+                                DataBindAttributes = "value: ComposedId",
+                                IsPost = true
+                            },
+
+                        } : null,
+                   CustomTableActions = ViewBag.PageModel.ElementBindings.Contains("View") ? new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "Re-Area",
+                                Text = "Re-Area",
+                                DataBindAttributes = "click: ReAreaCollectors"
+                            }
+                        } : null,
+                   TableColumns = new
+                   {
+                       PurchaseAgreementNumber = "PA No.",
+                       ProspectCode = "Prospect ID",
+                       ProspectName = "Customer Name",
+                       ProspectAddress = "Address"
+                   }
+               })
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div data-model="ReAreaCollectorsModel" class="dialog" id="reAreaCollectorsMaintenance"
+        style="display: none;">
+        <div class="well maintenance">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                            <label>Collector</label>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                            <select class="form-control" data-bind="options: CollectorsTo, optionsText: 'Text', optionsValue: 'Value', value: CollectorTo" required>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+            <input type="button" class="primaryButton" value="Re-Area Collector" data-bind="click: ReAreaCollectors" />
+        </div>
+    </div>
+    
+    
+    
+    
+    if (WebConfigApplicationSetting.GoLive)
+    {    
+    <script src="@Url.Content("~/ViewModels/Utilities/ReAreaCollectorsViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Utilities/ReAreaCollectorsViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

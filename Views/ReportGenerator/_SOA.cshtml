@@ -1,0 +1,12 @@
+﻿@{
+    var prospect = ViewBag.Prospect;
+    var lotDescription = ViewBag.LotDescription;
+    var paNumber = ViewBag.PANo;
+    var cutOffDate = ViewBag.CutOffDate;
+    var collector = ViewBag.Collector;
+    var notice = ViewBag.Notice;
+}
+
+<iframe id="i_frame" style=" height 100%;min-height 400px; width 100%; border 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/StatementOfAccount.aspx?prospect={0}&lotDescription={1}&paNumber={2}&cutOffDate={3}&notice={4}&collector={5}", prospect, lotDescription, paNumber, cutOffDate, notice, collector))"></iframe>
+
+

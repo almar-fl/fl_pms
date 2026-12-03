@@ -1,0 +1,73 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Payment Options";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var pa = Request.Params["paNo"];
+}
+
+<div id="paymentOptionModel">
+    <div class="card shadow mb-4">
+            <div class="card-header">
+                <h5 class="m-0 font-weight-bold text-primary">Choose your preferred payment gateway</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="card border-bottom-info p-3" align="center">
+                            <center><img src="~/Content/Images/pesopay.png" height="110" width="250" class="mb-2" /></center>
+                            <center>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <button class="btn btn-info font-weight-bold" v-on:click="Pesopay">
+                                            <i class="far fa-credit-card"></i> Pay with Pesopay
+                                        </button>
+                                    </div>
+                                </div>
+                            </center>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card border-bottom-info p-3" align="center" v-show="IsPayable" v-on:click="Dragonpay">
+                            <center><img src="~/Content/Images/dragonpay.png" height="110" width="250" class="mb-2" /></center>
+                            <center>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <button class="btn btn-info font-weight-bold">
+                                            <i class="far fa-credit-card"></i> Pay with Dragonpay
+                                            <input type="hidden" value="@pa" id="pa"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @Html.Partial("_AsiaPay")
+</div>
+
+    @Styles.Render("~/Content/kendo.common.min.css")
+
+    @section Scripts{
+        <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        </script>
+
+        @Scripts.Render("~/Libraries/javascripts/kendo.all.min.js")
+        @Scripts.Render("~/Libraries/javascripts/js-sha1.js")
+
+        @{
+            if (WebAuthObject.IsProductionStage)
+            {
+                <script src="~/ViewModels/PaymentOptionsViewModel.min.js"></script>
+            }
+            else
+            {
+                <script src="~/ViewModels/PaymentOptionsViewModel.js"></script>
+
+            }
+        }
+
+    }

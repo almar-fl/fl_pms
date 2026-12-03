@@ -1,0 +1,120 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "_PublicSiteDevMapLayout";
+}
+
+
+@Styles.Render("~/Content/fontawesome.css")
+@Styles.Render("~/Content/interface.css")
+@Styles.Render("~/Content/custom2.css")
+@Styles.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.css")
+@Styles.Render("~/Content/loading.css")
+@Styles.Render("~/Libraries/leaflet/1.4.0/leaflet.min.css")
+@Styles.Render("~/Libraries/leaflet-sidebar-master/v1/L.Control.Sidebar.css")
+
+    <html>
+        <head>
+        </head>
+        <body>
+            @RenderBody()
+            <!--loading screen-->
+            <div id="loading-wrapper">
+                <div id="loading-text"><center>LOADING</center></div>
+                <div id="loading-content"></div>
+            </div>
+            @*@Scripts.Render("~/bundles/jquery")*@
+
+
+            <!-- Bootstrap core JavaScript-->
+            @Scripts.Render("~/Libraries/javascripts/jquery.min.js")
+            @Scripts.Render("~/Libraries/axios/axios.min.js")
+            @Scripts.Render("~/Libraries/vue/vue.min.js")
+            @Scripts.Render("~/Libraries/numeraljs/numeral.min.js")
+
+
+            @Scripts.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.js")
+            @Scripts.Render("~/Libraries/leaflet/1.4.0/leaflet.min.js")
+            @Scripts.Render("~/Libraries/imageViewer2/imgViewer2.min.js")
+            @Scripts.Render("~/Libraries/leaflet-sidebar-master/v1/L.Control.Sidebar.min.js")
+
+            @Scripts.Render("~/Libraries/javascripts/bootstrap.bundle.min.js")
+            @Scripts.Render("~/Libraries/momentjs/moment.min.js")
+            @Scripts.Render("~/Libraries/linq/linq.min.js")
+            @Scripts.Render("~/Scripts/lodash.min.js")
+            @Scripts.Render("~/Libraries/jquery-mask/jquery.mask.min.js")
+
+            <!-- Core plugin JavaScript-->
+            @Scripts.Render("~/Libraries/javascripts/jquery.easing.min.js")
+
+            <!-- Custom scripts for all pages-->
+            @Scripts.Render("~/Libraries/javascripts/interface.js")
+            @Scripts.Render("~/Libraries/javascripts/submit.js")
+            @Scripts.Render("~/Libraries/javascripts/print.js")
+
+            <!-- Page level custom scripts -->
+            @Scripts.Render("~/Libraries/application/App.min.js")
+            @Scripts.Render("~/Libraries/application/Component.js")
+
+            <script type="text/javascript">
+                var pscAPI = '@WebAuthObject.PSCApi';
+                var mapAPI = '@WebAuthObject.MapApi';
+
+                axios.interceptors.request.use(config => {
+                    config.activity = $('#loadingSpinner').fadeIn();
+                    return config;
+                }, error => {
+                    error.config.activity.fadeOut();
+                    return error;
+                });
+
+                axios.interceptors.response.use(response => {
+                    response.config.activity.fadeOut();
+                    return response;
+                }, error => {
+                    error.config.activity.fadeOut();
+                    return error;
+                });
+
+                //Disable f12 to inspect element
+                //$(document).keydown(function(e){
+                //    if(e.which === 123){
+
+                //       return false;
+
+                //    }
+                //});
+
+                $(window).on('load', function () {
+                    $("#loading-wrapper").fadeOut();
+                });
+
+            </script>
+
+            @RenderSection("Scripts", required: false)
+
+            <a class="scroll-to-top text-nowrap text-decoration-none" href="#page-top" id="scroll-to-top">
+                <i class="fas fa-arrow-up"></i> Scroll to top
+            </a>
+
+
+            @*Global site tag (gtag.js) - Google Analytics*@
+            <script async src="https://www.googletagmanager.com/gtag/js?id=UA-155256817-1"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+
+                gtag('config', 'UA-155256817-1');
+            </script>
+
+            @*Global site tag (gtag.js) - Google Analytics*@
+            @*<script async src="~/Libraries/javascripts/gtag.js"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'UA-155256817-1');
+        </script>*@
+        </body>
+    </html>

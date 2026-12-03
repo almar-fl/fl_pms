@@ -1,0 +1,817 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ForestLake.PMS_DataWarehouse.SMB" Class="StoredProceduresDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="ConnectionString" ConnectionString="Data Source=192.168.100.4;Initial Catalog=ForestLake.PMS_DataWarehouse.SMB;Persist Security Info=True;User ID=sa;Password=P@ssw0rd" Provider="System.Data.SqlClient" />
+  <Function Name="dbo.SpReport_SellersHierarchy" Method="SellersHierarchy">
+    <Parameter Name="levelCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SpReport_SellersHierarchyResult">
+      <Column Name="AgentLevelCode" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentName" Type="System.String" DbType="VarChar(1503) NOT NULL" CanBeNull="false" />
+      <Column Name="ProjectName" Type="System.String" DbType="VarChar(2503)" CanBeNull="true" />
+      <Column Name="CompanyName" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_ReservationList" Method="ReservationList">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectId" Type="System.Guid" DbType="UniqueIdentifier" />
+    <Parameter Name="prospectKey" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="reservationNumber" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(500)" />
+    <ElementType Name="SpReport_ReservationListResult">
+      <Column Name="ReservationTransactionDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ReservationTransactionNumber" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(1503) NOT NULL" CanBeNull="false" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="Class" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="NumberOfLots" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TotalPrice" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="LLP" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Tax" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ReservationAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="BalanceAfterDP" Type="System.Decimal" DbType="Decimal(19,2)" CanBeNull="true" />
+      <Column Name="SCCode" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="SCName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="UMCode" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="UMName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AMCode" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AMName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_SalesMonitoring" Method="SalesMonitoring">
+    <Parameter Name="year" Type="System.Int32" DbType="Int" />
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="SpReport_SalesMonitoringResult">
+      <Column Name="SalesDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(1503) NOT NULL" CanBeNull="false" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(7004)" CanBeNull="true" />
+      <Column Name="TelephoneNumber" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="MobileNumber" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="CollectorCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CollectorName" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="NumberOfLots" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="SCCode" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="SCName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="UMCode" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="UMName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AMCode" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AMName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Jan" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Feb" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Mar" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Apr" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="May" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Jun" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Jul" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Aug" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Sep" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Oct" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Nov" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Dec" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_FullyPaidList" Method="FullyPaidList">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpReport_FullyPaidListResult">
+      <Column Name="SalesDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LoCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="NumberOfLots" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PaymentTermCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="InterestRate" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NetTotalPrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LotListPrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PrincipalPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="InterestPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FullyPaidDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DapNoOfMonths" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MapNoOfMonths" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_ReDateListing" Method="ReDateListing">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <ElementType Name="SpReport_ReDateListingResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="NewDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FromOldDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_ReinstatementAccount" Method="ReinstatementAccount">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <ElementType Name="SpReport_ReinstatementAccountResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LOCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BookingRemarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NTPTwo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="InterestBill" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PrincipalBill" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="InterestPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PenaltyPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PrincipalPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="AdjustmentRemarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TransactionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_TransferLot" Method="TransferLot">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="lotDescription" Type="System.String" DbType="VarChar(250)" />
+    <ElementType Name="SpReport_TransferLotResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="OldLot" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="NewLot" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="TransferDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AdjustmentRemarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="NewNTPTwo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="OldNTPTwo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_TransferOfRights" Method="TransferOfRights">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <ElementType Name="SpReport_TransferOfRightsResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="NewOwner" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="PreviousOwner" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AdjustmentRemarks" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="LandOwnerCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TransactionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_CustomerList" Method="CustomerList">
+    <Parameter Name="prospectName" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="purchaseAgreementNumber" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SpReport_CustomerListResult">
+      <Column Name="Age" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BarangayDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DateOfBirth" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DistrictDescription" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Gender" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="LotClassCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="MailingOption" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="MobileNumber" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NumberOfLots" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Street" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TelephoneNumber" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TinNumber" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TownOrCityDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Project - Code]" Member="Project___Code" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_SellersProduction" Method="SellersProduction">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="agentName" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="agentCode" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="SpReport_SellersProductionResult">
+      <Column Name="AMCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AMName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="UMCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="UMName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SCCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SCName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SalesDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NumberOfSales" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_InventoryList" Method="InventoryList">
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="phaseCode" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="sectorCode" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="blockCode" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="lotClassCode" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="lotStatus" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="SpReport_InventoryListResult">
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Land Owner - Code]" Member="Land_Owner___Code" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Project - Code]" Member="Project___Code" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="[Phase - Code]" Member="Phase___Code" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="[Sector - Code]" Member="Sector___Code" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="[Block - Code]" Member="Block___Code" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Number Of Lots]" Member="Number_Of_Lots" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="[Lot - Class Code]" Member="Lot___Class_Code" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Lot - Class Code Short Desc.]" Member="Lot___Class_Code_Short_Desc_" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Lot - Total Price]" Member="Lot___Total_Price" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="[Lot - Total Discount]" Member="Lot___Total_Discount" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="[Lot - Sell Price]" Member="Lot___Sell_Price" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="[Lot - Status]" Member="Lot___Status" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Lot - Remarks]" Member="Lot___Remarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Purchase Agreement Number]" Member="Purchase_Agreement_Number" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="[Contract Date]" Member="Contract_Date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="[Prospect - FullName]" Member="Prospect___FullName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Lot - Interment Status]" Member="Lot___Interment_Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="[Percent Of Completion]" Member="Percent_Of_Completion" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="AmountPaidPreviousYear" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="AmountPaidPriorYear" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_CancelledAccounts" Method="CancelledAccounts">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpReport_CancelledAccountsResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LoCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="SalesDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BookingRemarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="NTP2" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PrincipalPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="InterestPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PenaltyPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PrincipalBalance" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CancelledRemarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CancelledDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_ContractEntryInformation" Method="ContractEntryInformation">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpReport_ContractEntryInformationResult">
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="ProspectName" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="NetTotalPrice" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="[Net Total Price 2]" Member="Net_Total_Price_2" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="TelephoneNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="MobileNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="[Area Code]" Member="Area_Code" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_IntermentMonitoring" Method="IntermentMonitoring">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(250)" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpReport_IntermentMonitoringResult">
+      <Column Name="IntermentOrderNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="NameOfDeceased" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="SeniorCitizenIdNumber" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="DateAndTimeInterment" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="IntermentType" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="IntermentBodyType" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="TypeOfDay" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Street" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="BarangayDescription" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="DistrictDescription" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="TownOrCityDescription" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ProvinceDescription" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Age" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoOfBones" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoOfFreshBody" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoOfInterment" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VAT" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Senior" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="OrPayment" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="OrNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OrDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IntermentRemarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_SellersList" Method="SellersList">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="agentName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="agentCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="agentLevelCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SpReport_SellersListResult">
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="AgentLevelCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="AgentId" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Boss" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BossCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DateRecruited" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="PRCLicenseNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="MobileNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TelephoneNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="NoOfSales" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoOfLots" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProvinceDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BarangayDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TownOrCityDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DistrictDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Street" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_PaymentList" Method="PaymentList">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(500)" />
+    <ElementType Name="SpReport_PaymentListResult">
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="ORNumber" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ORDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Mode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CheckNo" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="Bank" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_DailyCrj" Method="DailyCrj">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="purchaseAgreementNumber" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="SpReport_DailyCrjResult">
+      <Column Name="Dim_DailyCrj_dkey" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OrDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CollectorCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OrNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="LoCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BasicNetCommission" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ORC" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="SpotCashPaid" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ReservationPaid" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="FirstMapDp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="SucceedingMapDp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="McfRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Discount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ActualCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TotalPrior" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="McfAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="OutputVat" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Created_On" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Updated_On" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TotalCurrent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReportOrEntry" Method="OrEntry">
+    <Parameter Name="id" Type="System.Guid" DbType="UniqueIdentifier" />
+    <Parameter Name="compositeKey" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SpReportOrEntryResult">
+      <Column Name="ProjectAddress" Type="System.String" DbType="VarChar(2808)" CanBeNull="true" />
+      <Column Name="ProjectContactNumber" Type="System.String" DbType="VarChar(156)" CanBeNull="true" />
+      <Column Name="TinNumber" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="TransactionNumber" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="TransactionDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(1502) NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="VATValue" Type="System.Decimal" DbType="Decimal(18,8) NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Principal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="IntermentPayment" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="ProspectAddress" Type="System.String" DbType="VarChar(6506) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReportCreditMemo" Method="CreditMemo">
+    <Parameter Name="id" Type="System.Guid" DbType="UniqueIdentifier" />
+    <Parameter Name="compositeKey" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SpReportCreditMemoResult">
+      <Column Name="ProjectAddress" Type="System.String" DbType="VarChar(2808)" CanBeNull="true" />
+      <Column Name="ProjectContactNumber" Type="System.String" DbType="VarChar(156)" CanBeNull="true" />
+      <Column Name="TinNumber" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="TransactionNumber" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="TransactionDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(1502) NOT NULL" CanBeNull="false" />
+      <Column Name="CreditMemoTypeDescription" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="VATValue" Type="System.Decimal" DbType="Decimal(18,8) NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Principal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="IntermentPayment" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="ProspectAddress" Type="System.String" DbType="VarChar(6506) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_CustomerLedgerReport" Method="CustomerLedgerReport">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpReport_CustomerLedgerReportResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="FullName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="FullAddress" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="TelephoneNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="MobileNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="NetTotalPrice" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="NetTotalPrice2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AreaCode" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="InvoiceNumber" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="DueDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SequenceNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TransactionType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MAP" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Principal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="ORInterest" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="ORPrincipal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Payments" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MiscellaneousAmount" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MiscellaneousPayment" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_CollectionList" Method="CollectionList">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="orNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="transactionType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SpReport_CollectionListResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="OrNumber" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="OrDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TransactionType" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LandOwnerCode" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="CollectorCode" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ProspectCode" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_InventorySummary" Method="InventorySummary">
+    <ElementType Name="SpReport_InventorySummaryResult">
+      <Column Name="LotType" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LotTypeDescription" Type="System.String" DbType="VarChar(18) NOT NULL" CanBeNull="false" />
+      <Column Name="LotNo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NoOfLots" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LotClassCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LotClassDescription" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StatusType" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BlockCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BlockDescription" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="LandOwnerCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LandOwnerDescription" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SectorCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SectorDescription" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="PhaseCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PhaseDescription" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpPrint_FullyPaid" Method="PrintFullyPaid">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpPrint_FullyPaidResult">
+      <Column Name="CONumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(1503) NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="PhaseDescription" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="SectorCode" Type="System.String" DbType="VarChar(507)" CanBeNull="true" />
+      <Column Name="BlockNumber" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="LotNumber" Type="System.String" DbType="VarChar(2004) NOT NULL" CanBeNull="false" />
+      <Column Name="SiteLocation" Type="System.String" DbType="VarChar(402)" CanBeNull="true" />
+      <Column Name="ParkManager" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_OthersCRJ" Method="OthersCRJ">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="purchaseAgreementNumber" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="SpReport_OthersCRJResult">
+      <Column Name="Id" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="Date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CollectorCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ORNumber" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(1503) NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="PANumber" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="LOCode" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="ORAmount" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="" Member="Column1" Type="System.String" DbType="VarChar(11) NOT NULL" CanBeNull="false" />
+      <Column Name="IntermentFeeRegular" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="VatExempt" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="IntermentFeeSCDiscount" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="IntermentFeeNet" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="COProcessing" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Rental" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="ConstructionDeposit" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ConstructionFee" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Others" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="[Vat Rate]" Member="Vat_Rate" Type="System.Decimal" DbType="Decimal(18,8)" CanBeNull="true" />
+      <Column Name="OutputVAT" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_Disbursement" Method="Disbursement">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="purchaseAgreementNumber" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="SpReport_DisbursementResult">
+      <Column Name="OrDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CollectorCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="OrNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="LoCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ActualCash" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NameOfFee" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="IntermentAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DebitMemoCode" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="DebitMemoAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="VatExempt" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="VatPercent" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="IntermentSeniorDiscount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="IntermentNetAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_StatementOfAccount" Method="StatementOfAccount">
+    <Parameter Name="cutOffDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="lotDescription" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="collectorCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="yearOfSale" Type="System.Int32" DbType="Int" />
+    <Parameter Name="agingRange" Type="System.Int32" DbType="Int" />
+    <Parameter Name="parkManager" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="SpReport_StatementOfAccountResult">
+      <Column Name="FullName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="FullAddress" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Ammortization" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DueDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PreviousAmountDueTotal" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TotalPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="[Current]" Member="Current" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NCP" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="PrincipalPayment" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="MonthsPaid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MonthsUnpaid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RemainingInterest" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CutOffDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OneToThirty" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ThirtyOneToSixty" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SixtyOneToNinety" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="OverNinety" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="AreaCode" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_AgentHierarchyByContract" Method="AgentHierarchyByContract">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="SpReport_AgentHierarchyByContractResult">
+      <Column Name="AgentID" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FullName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Hierarchy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SuperiorID" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_AgingList" Method="AgingList">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectId" Type="System.String" DbType="VarChar(250)" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="cutOffDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="SpReport_AgingListResult">
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="[Purchase Agreement Number]" Member="Purchase_Agreement_Number" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="LandOwnerCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FullName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NoOfLot" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AreaCode" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="NoofDP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoofMAP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MAP" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NTP1" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Discount1" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Discount2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="NTP2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalPayment" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="PrincipalPayment" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="Aging" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NextDueDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AgentID" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Hierarchy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TelephoneNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="MobileNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Street" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="Barangay" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="TownOrCity" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="District" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Province" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="[Current]" Member="Current" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="OneToThirtyDays" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="ThirtyOneToSixtyDays" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="SixtyOneToNinetyDays" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="OverNinetyDays" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalMAP" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_CommissionMonitoringReport" Method="CommissionMonitoringReport">
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="SpReport_CommissionMonitoringReportResult">
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="LandOwnerCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FullName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="LotDescription" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="LotClassCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NumberOfLot" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Months" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="InterestRate" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NTPOne" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DiscountOne" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DiscountTwo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NTPTwo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CNTP" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="MCFAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="VATAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LLPOne" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LLPTwo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LLP" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DP" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BalanceAfterDP" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="Hierarchy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PercentageCollection" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ProjectedCommission" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="ShouldBeComm" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="Released" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="ForReleaseThisCutOff" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="IsCommissionReleased" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CutOffDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_DailyTurnInCollection" Method="DailyTurnInCollection">
+    <Parameter Name="date" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="collectorName" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="projectCode" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="SpReport_DailyTurnInCollectionResult">
+      <Column Name="DeviceUserName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="OrNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PANumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ChequeNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CheckDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BankCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OrAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="AreaCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Collector" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsCancelled" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_RestructuredAccounts" Method="RestructuredAccounts">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="lotDescription" Type="System.String" DbType="VarChar(250)" />
+    <ElementType Name="SpReport_RestructuredAccountsResult">
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="OldLot" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="NewLot" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="RestructuredDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AdjustmentRemarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_SalesReport" Method="SalesReport">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectId" Type="System.String" DbType="VarChar(250)" />
+    <Parameter Name="paNumber" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="SpReport_SalesReportResult">
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="[Purchase Agreement Number]" Member="Purchase_Agreement_Number" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="LandOwnerCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FullName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="LotDescription" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LotClassCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NoOfLot" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentTerm" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="InterestRate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoofDP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoofMAP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NTP1" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Discount1" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Discount2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="NTP2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CNTP" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MCFAmount2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="VATAmount2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="LLP1" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="LLP2" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+      <Column Name="InitialPayments" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DP" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="AgentID" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Hierarchy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MCFTotal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="VatTotal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="LLPTotal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SpReport_DailyCrjDisbursement" Method="DailyCrjDisbursement">
+    <Parameter Name="dateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="prospectName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="purchaseAgreementNumber" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="SpReport_DailyCrjDisbursementResult">
+      <Column Name="OrDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CollectorCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OrNumber" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ProspectName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="PurchaseAgreementNumber" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="ContractDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="LoCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BasicNetCommission" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="ORC" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="SpotCashPaid" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="ReservationPaid" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="FirstMapDp" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="SucceedingMapDp" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="McfRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="Discount" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="ActualCash" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="TotalPrior" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="McfAmount" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="OutputVat" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="TotalCurrent" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="IntermentDiscount" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="IntermentNetAmount" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="IntermentAmount" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="VatExempt" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="ConstDepAmount" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="PROAmount" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="TFAmount" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

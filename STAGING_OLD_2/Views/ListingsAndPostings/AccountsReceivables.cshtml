@@ -1,0 +1,1052 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_LAP_ACCOUNTS_RECEIVABLES_POSTING");
+    // Layout = "~/Views/Shared/PrivateLayout.cshtml";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+    @Html.Partial("Private/Tools/ProspectSelectionControl", new DialogSelectionModel
+{
+    DialogId = "ProspectSelectionDialog",
+    ModelName = "ProspectSelectionModel"
+});
+
+    @Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+{
+    DialogId = "ContractEntrySelectionDialog",
+    ModelName = "ContractEntrySelectionModel"
+});
+
+
+    <div class="row text-left fieldset-body">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="true"
+                       aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse in" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Surname">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_SURNAME")</label>
+                                                <input type="text" class="form-control" placeholder="Surname" name="Surname" data-bind="value: Surname" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_FIRST_NAME")</label>
+                                                <input type="text" class="form-control" placeholder="First Name" name="FirstName"
+                                                       data-bind="value: FirstName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_MIDDLE_NAME")</label>
+                                                <input type="text" class="form-control" placeholder="Middle Name" name="MiddleName"
+                                                       data-bind="value: MiddleName" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="PurchaseAgreementNumber">@Html.RenderStringResource("CAPTION_CONTRACT_ADJUSTMENT_QUERY_PANO")</label>
+                                                <input type="text" class="form-control" id="paNoQuery" data-bind="value: PurchaseAgreementNumber" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="LotDescription">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_LOT_DESCRIPTION")</label>
+                                                <input type="text" class="form-control" placeholder="Lot Description" name="LotDescription"
+                                                       data-bind="value: LotDescription" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="CollectorCode">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_COLLECTOR_CODE")</label>
+                                                <input type="text" class="form-control" placeholder="Collector Code" name="CollectorCode"
+                                                       data-bind="value: CollectorCode" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="AccountReceivableTypes">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_TYPE")</label>
+                                                <select class="form-control" name="AccountReceivableType" data-bind="options: AccountReceivableTypes, optionsText: 'Text', optionsValue: 'Value', value: AccountReceivableType"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="PurchaseAgreementNumber">@Html.RenderStringResource("CAPTION_CONTRACT_ADJUSTMENT_QUERY_ORCMDM")</label>
+                                                <input type="text" class="form-control" data-bind="value: OrNumber,visible: IsOrNumber" />
+                                                <input type="text" class="form-control" data-bind="value: TransactionNumber,visible: !IsOrNumber()" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Date">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_TRANSACTIONDATE")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                       name="Date" data-bind="value: Date,visible: !IsOrNumber(), valueUpdate: 'afterkeydown'" />
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                       name="Date" data-bind="value: OrDate,visible: IsOrNumber, valueUpdate: 'afterkeydown'" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="DatePosted">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_DATEPOSTED")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                       name="DatePosted" data-bind="value: DatePosted, valueUpdate: 'afterkeydown'" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Status">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_STATUS")</label>
+                                                <select class="form-control" data-bind="options: PostStatuses, optionsText: 'Text', optionsValue: 'Value', value: PostStatus"></select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                                        </div>
+                                    </div>
+                                    @*<div class="row">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                <div class="btn-group" role="group" aria-label=".......">
+                                                    <button data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm" class="btn btn-primary" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ADJUSTMENT_SEARCH_BUTTON")</button>
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm"
+                                                    class="btn btn-primary" data-bind="click: Search">
+                                                @Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ADJUSTMENT_SEARCH_BUTTON")
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                    @{
+                        List<CustomActionModel> rowActions = new List<CustomActionModel>();
+                        if (ViewBag.PageModel.ElementBindings.Contains("Post"))
+                        {
+                            CustomActionModel postAction = new CustomActionModel
+                            {
+                                Title = "Post",
+                                Icon = "glyphicon glyphicon-lock",
+                                DataBindAttributes = "value: ComposedId + '|' + AccountReceivablesType, visible: !IsPosted",
+                                IsPost = true
+                            };
+
+                            rowActions.Add(postAction);
+                        }
+                        if (ViewBag.PageModel.ElementBindings.Contains(" View Posted"))
+                        {
+                            CustomActionModel viewAction = new CustomActionModel
+                            {
+                                Title = "View Record",
+                                Icon = "viewIcon",
+                                DataBindAttributes = "click: ViewPosted, visible: IsPosted"
+                            };
+                            rowActions.Add(viewAction);
+                        }
+                        if (ViewBag.PageModel.ElementBindings.Contains("Delete as Superior"))
+                        {
+                            CustomActionModel deleteAction = new CustomActionModel
+                            {
+                                Title = "Delete",
+                                Icon = "deleteIcon",
+                                DataBindAttributes = "click: Delete, visible: validPost"
+                            };
+                            rowActions.Add(deleteAction);
+                        }
+                        //if (ViewBag.PageModel.ElementBindings.Contains("C))
+                        //{
+                        CustomActionModel cancelAction = new CustomActionModel
+                        {
+                            Title = "Cancel",
+                            Icon = "cancelIcon",
+                            DataBindAttributes = "click: Cancel,visible: IsCancelButtonVisible"
+                        };
+                        rowActions.Add(cancelAction);
+                        //}
+                    }
+                    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+                   {
+                       ContainerAttributes = "visible: true",
+                       DeleteButtonAttributes = "click: Delete, visible: !IsPosted",
+                       EditButtonAttributes = "click: Edit, visible: !IsPosted",
+                       HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Edit"),
+                       HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+                       CustomRowActions = rowActions.Any() ? rowActions : null,
+                       CustomTableActions = ViewBag.PageModel.ElementBindings.Contains("Post") ? new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "Post",
+                                Text = "Post",
+                                DataBindAttributes = "click: PostAccountReceivables"
+                            }
+                        } : null,
+
+                       TableId = "AccountsReceivablesPostingTable",
+                       TemplateId = "AccountsReceivablesPostingTableTemplate",
+                       TableColumns = new
+                       {
+                           TransactionNumber = "OR No./CM DM Trx No.",
+                           PaNoRTrx = "PA No./RSV Trx No.",
+                           TransactionDateToString = "Transaction Date",
+                           ProspectName = "Customer Name",
+                           AccountReceivablesType = "Type",
+                           CollectorCode = "CollectorCode",
+                           DatePostedString = "Date Posted",
+                           Status = "Status",
+                           AmountToString = "Amount",
+                           ErrorMessage = "Post Status"
+                       }
+                   })
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+        <div data-model="SummaryModel" style="position: absolute; top: 7em; left: 16em">
+            <label>Total Number of Items: </label>
+            <label style="color: red; padding-left: 2px" data-bind="text: TotalItems"></label>
+            <label style="padding-left: 30px">Total Amount: </label>
+            <label style="color: red; padding-left: 2px" data-bind="text: TotalAmount"></label>
+
+        </div>
+
+
+
+        <div class="modal fade text-left" id="ErrorMessageModal" tabindex="-1" role="dialog"
+             aria-labelledby="ErrorMessageModalLabel" aria-hidden="true" data-model="ErrorModel">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" aria-label="Close" data-bind="click: Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="ErrorMessageModalLabel">Error</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                                <p data-bind="text: Message"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: Close">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div data-model="DebitMemoEntryModel" class="dialog" id="debitMemoEntryMaintenance"
+             style="display: none;">
+            <div class="well maintenance">
+                <div class="">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <form role="form">
+                            <div class="">
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>DM No.</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <p class="form-control-static">
+                                                <strong data-bind="text: TransactionNumber"></strong>
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-6">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_PROSPECT_NAME")<span class="reqd">*</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control" id="prospectNameDM" data-bind="value: ProspectName, enable: !IsPosted()" />
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_PROSPECTID")</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control" autofocus="autofocus" data-bind="value: ProspectId, enable: false" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_PANO") <span class="reqd">
+                                                    *
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control" id="paNoDM" data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown, enable: !IsPosted()" />
+                                            <select class="form-control" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: ContractEntry, visible: !IsPaNumberSearchShown(), enable: !IsPosted()"></select>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_LOT_DESCRIPTION")</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control" data-bind="value: LotDescription, enable: false" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TRANSACTION_TYPE")
+                                                <span class="reqd">*</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <select class="form-control" name="DebitMemoType" data-bind="options: DebitMemoTypes, optionsText: 'Text', optionsValue: 'Value', value: DebitMemoType, enable: !IsPosted()"></select>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_COLLECTOR") <span class="reqd">*</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <select class="form-control" name="CollectorDetail" data-bind="options: CollectorDetails, optionsText: 'Text', optionsValue: 'Value', value: CollectorDetail, enable: !IsPosted()"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_INVOICE_DATE") <span class="reqd">*</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control datetime_picker" data-bind="value: Date, valueUpdate: 'afterkeydown', enable: !IsPosted()" />
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_INVOICE_AMOUNT")
+                                                <span class="reqd">*</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" id="amount" class="form-control text-right" data-bind="value: Amount, enable: !IsPosted()" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_DISCOUNT_PLAN")</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <select class="form-control" name="DiscountPlan" data-bind="options: DiscountPlans, optionsText: 'Text', optionsValue: 'Value', value: DiscountPlan, enable: !IsPosted()"></select>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_DISCOUNT_AMOUNT")</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control text-right" data-bind="value: Discount" readonly="readonly" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TAX") <span class="reqd">
+                                                    *
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <select class="form-control" name="TaxSetup" data-bind="options: TaxSetups, optionsText: 'Text', optionsValue: 'Value', value: TaxSetup, enable: !IsPosted()"></select>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TAX_AMOUNT")</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control text-right" data-bind="value: Tax" readonly="readonly" />
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>
+                                                @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_DUEDATE") <span class="reqd">*</span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control datetime_picker" data-bind="value: DueDate, valueUpdate: 'afterkeydown', enable: !IsPosted()" />
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TOTAL_AMOUNT")</label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" class="form-control text-right" data-bind="value: TotalAmount, enable: false" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row labelInput inlineLabel">
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_REMARKS")</label>
+                                        </div>
+                                        <div class="col-lg-10">
+                                            <input type="text" class="form-control" data-bind="value: Remarks, enable: !IsPosted()" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="buttons">
+                <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+                <input type="button" class="primaryButton" value="Save" data-bind="click: Save, visible: !IsPosted()" />
+                <input type="button" class="primaryButton" value="Print Debit Memo" data-bind="click: Print, visible: IsPosted" />
+            </div>
+        </div>
+
+        <div data-model="CreditMemoEntryModel" class="dialog" id="creditMemoEntryMaintenance"
+             style="display: none;">
+            <div class="dialogForm" style="height: 100%;">
+                <div class="row dialogContent">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 well maintenance">
+                        <div class="dialogBody">
+                            <div class="">
+                                <fieldset>
+                                    <legend class="">Payment Information</legend>
+                                    <form role="form">
+                                        <div class="">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_PROSPECT_NAME")<span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" id="prospectNameCM" class="form-control" name="prospectNameCreditMemo"
+                                                               data-bind="value: ProspectName, enable: !IsPosted()" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_PROSPECTID")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" data-bind="value: ProspectId, enable: false" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_PANO") <span class="reqd">
+                                                                *
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" id="paNoCM" data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown, enable: !IsPosted()" />
+                                                        <select class="form-control" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: ContractEntry, visible: !IsPaNumberSearchShown(), enable: !IsPosted()"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_CREDIT_MEMO_TYPE")
+                                                            <span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="CreditMemoType" data-bind="options: CreditMemoTypes, optionsText: 'Text', optionsValue: 'Value', value: CreditMemoType, enable: !IsPosted()"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </fieldset>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="">
+                                <fieldset>
+                                    <legend class="">OR Details</legend>
+                                    <form role="form">
+                                        <div class="">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_ORNO") <span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <p class="form-control-static">
+                                                            <strong data-bind="text: TransactionNumber"></strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_ORDATE") <span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control datetime_picker" data-bind="value: Date, valueUpdate: 'afterkeydown', enable: !IsPosted()" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_COLLECTOR") <span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="CollectorDetail" data-bind="options: CollectorDetails, optionsText: 'Text', optionsValue: 'Value', value: CollectorDetail, enable: !IsPosted()"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_AMOUNT_PAID") <span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control text-right" data-bind="value: Amount, numeric: Amount, enable: !IsPosted()" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_REMARKS")</label>
+                                                    </div>
+                                                    <div class="col-lg-10">
+                                                        <input type="text" class="form-control" data-bind="value: Remarks, enable: !IsPosted()" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </fieldset>
+                            </div>
+
+                            <div class="clearfix"></div>
+                            <div class="">
+                                <fieldset>
+                                    <legend class="">Payment Details</legend>
+                                    <form role="form">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>Filter Date</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                               id="filterDate" data-bind="enable: false" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>Allocation</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="Allocation" data-bind="options: Allocations, optionsText: 'Text', optionsValue: 'Value', value: Allocation, enable: !IsPosted()"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="">
+                                                <table class="col-lg-12 table" id="paymentTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width: 4%">Seq.</th>
+                                                            <th style="width: 7%">Due Date</th>
+                                                            <th style="width: 10%">PA No.</th>
+                                                            <th style="width: 13%">Invoice No.</th>
+                                                            <th>Principal</th>
+                                                            <th>Interest</th>
+                                                            <th>Penalty</th>
+                                                            <th>Discount</th>
+                                                            <th>Waived?</th>
+                                                            <th>Total Due</th>
+                                                            <th>Previous Paid Amount</th>
+                                                            <th>Paid Amt.</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach: OrEntryDetails">
+                                                        <tr>
+                                                            <td data-bind="text: SequenceNumber"></td>
+                                                            <td data-bind="text: DueDate"></td>
+                                                            <td data-bind="text: PurchaseAgreementNumber"></td>
+                                                            <td data-bind="text: InvoiceNumber"></td>
+                                                            <td data-bind="text: Principal" class="text-right"></td>
+                                                            <td data-bind="text: Interest" class="text-right"></td>
+                                                            <td data-bind="text: PenaltyString, visible: !IsSetPenaltyAmount()" class="text-right"></td>
+                                                            <td data-bind="visible: IsSetPenaltyAmount">
+                                                                <input type="text" class="text-right" data-bind="value: Penalty, numeric: Penalty"
+                                                                       style="width: 100%" />
+                                                            </td>
+                                                            <td data-bind="text: Discount, visible: !IsSetAmounts()" class="text-right"></td>
+                                                            <td data-bind="visible: IsSetAmounts">
+                                                                <input type="text" class="text-right" data-bind="value: Discount, numeric: Discount, enable: $root.IsEnableInput"
+                                                                       style="width: 100%" />
+                                                            </td>
+                                                            <td data-bind="visible: IsSetPenalty">
+                                                                <input type="checkbox" class="text-center" data-bind="checked: IsWaived, click: IsWaivedFunction, enable: $root.IsEnableInput" />
+                                                            </td>
+                                                            <td data-bind="visible: !IsSetPenalty()"></td>
+                                                            <td data-bind="text: TotalDue" class="text-right"></td>
+                                                            <td data-bind="text: PreviousAmountPaid" class="text-right"></td>
+                                                            <td data-bind="text: AmountPaid, visible: IsAutomatic" class="text-right"></td>
+                                                            <td data-bind="visible: !IsAutomatic()">
+                                                                <input type="text" class="text-right totalPaid" data-bind="value: AmountPaid, numeric: AmountPaid, enable: $root.IsEnableInput"
+                                                                       style="width: 100%" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-6">
+                                                        <input type="button" class="btn btn-primary" value="Set Penalty/Discount/Paid Amt."
+                                                               data-bind="click: SetAmount, visible: IsSetAmountVisibleCM, enable: !IsPosted()" />
+                                                        <input type="button" class="btn btn-primary" value="Apply" data-bind="click: Apply, visible: !IsSetAmountVisibleCM()" />
+                                                        <input type="button" class="btn btn-primary" value="Reset Allocation" data-bind="click: Reset, enable: !IsPosted()" />
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </fieldset>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="height: 40px; padding-top: 5px;">
+                    <div class="col-lg-12 col-md-12 col-sx-12 col-sm-12">
+                        <div class="buttons">
+                            <input type="button" class="primaryButton" value="Save" data-bind="click: Save, visible: !IsPosted()" />
+                            <input type="button" class="primaryButton" value="Print Credit Memo" data-bind="click: Print, visible: IsPosted" />
+                            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div data-model="OrEntryModel" class="dialog" id="orEntryMaintenance" style="display: none;">
+            <div class="dialogForm" style="height: 100%;">
+                <div class="row dialogContent">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 well maintenance">
+                        <div class="dialogBody">
+                            <div class="">
+                                <fieldset>
+                                    <legend class="">Payment Information</legend>
+                                    <form role="form">
+                                        <div class="">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_PROSPECT_NAME")<span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" id="prospectNameOR" class="form-control" autofocus="autofocus"
+                                                               name="prospectNameOr" data-bind="value: ProspectName, enable: !IsPosted()" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_PROSPECTID")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" data-bind="value: ProspectId, enable: false" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>
+                                                            @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_PANO") <span class="reqd">*</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" id="paNoOR" data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown, enable: !IsPosted()" />
+                                                        <select class="form-control" id="paNoORSelect" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: ContractEntry, visible: !IsPaNumberSearchShown(), enable: !IsPosted()"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </fieldset>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="form-horizontal">
+                                <fieldset>
+                                    <legend class="">OR Details</legend>
+                                    <form role="form">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                            <div class="form-group">
+                                                <label for="orNumber" class="col-sm-2 control-label">
+                                                    @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_ORNO")<span class="reqd">*</span>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="orNumber" class="form-control" data-bind="value: OrNumber, enable: !IsPosted()" />
+                                                </div>
+                                                <label for="orDate" class="col-sm-2 control-label">
+                                                    @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_ORDATE")<span class="reqd">*</span>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="OrDate" class="form-control datetime_picker" data-bind="value: OrDate, valueUpdate: 'afterkeydown', enable: !IsPosted()" />
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="pm" class="col-sm-2 control-label">
+                                                    @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_PAYMENT_MODE")<span class="reqd">*</span>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <select class="form-control" id="pm" name="PaymentMode" data-bind="options: PaymentModes, optionsText: 'Text', optionsValue: 'Value', value: PaymentMode, enable: !IsPosted()"></select>
+                                                </div>
+                                                <label for="cd" class="col-sm-2 control-label">
+                                                    @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_COLLECTOR")<span class="reqd">*</span>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <select class="form-control" id="cd" name="CollectorDetail" data-bind="options: CollectorDetails, optionsText: 'Text', optionsValue: 'Value', value: CollectorDetail, enable: !IsPosted()"></select>
+                                                </div>
+                                            </div>
+                                            @*<div class="form-group" data-bind="visible: (PaymentMode() === 'Check')">*@
+                                            <div class="form-group" data-bind="visible: IsPaymentCheck()">
+                                                <label for="cn" class="col-sm-2 control-label">@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_CHECK_NUMBER")</label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="cn" class="form-control" data-bind="value: CheckNumber, enable: !IsPosted()" />
+
+                                                </div>
+                                                <label for="bnk" class="col-sm-2 control-label">@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_BANK")</label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="bnk" class="form-control" data-bind="value: Bank, enable: !IsPosted()" />
+
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="ap" class="col-sm-2 control-label">
+                                                    @Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_AMOUNT_PAID")<span class="reqd">*</span>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="ap" class="form-control text-right" data-bind="value: AmountPaid, numeric: AmountPaid, enable: !IsPosted()" />
+
+                                                </div>
+                                                <label for="bnc" class="col-sm-2 control-label">@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_BASIC_NET_COMMISSION")</label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="bnc" class="form-control text-right" data-bind="value: BasicNetCommission, numeric: BasicNetCommission, enable: !IsPosted()" />
+
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">Discount</label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" class="form-control text-right" data-bind="value: Discount, numeric: Discount, enable: !IsPosted()" />
+                                                </div>
+
+                                                <label for="ncum" class="col-sm-2 control-label">@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_NET_COMMISSION_UM")</label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="ncum" class="form-control text-right" data-bind="value: ORCNetCommissionUM, numeric: ORCNetCommissionUM, enable: !IsPosted() " />
+                                                </div>
+
+                                            </div>
+
+                                            <div class="form-group">
+
+                                                <label for="rem" class="col-sm-2 control-label">@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_REMARKS")</label>
+                                                <div class="col-sm-4">
+                                                    <textarea id="rem" rows="2" class="form-control" data-bind="value: Remarks, enable: !IsPosted()"></textarea>
+                                                </div>
+
+                                                <label for="ncam" class="col-sm-2 control-label">@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_OR_ENTRY_NET_COMMISSION_AM")</label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" id="ncam" class="form-control text-right" data-bind="value: ORCNetCommissionAM, numeric: ORCNetCommissionAM, enable: !IsPosted()" />
+
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="form-group">
+                                                <div class="col-sm-1">
+                                                    <input type="checkbox" id="ap" class="form-control text-right" data-bind="checked: IsCommissionReleased, enable: !IsPosted() " />
+                                                </div>
+                                                <label for="ap" class="col-sm-2 control-label">Is Commission Released </label>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </fieldset>
+                            </div>
+
+                            <div class="clearfix"></div>
+                            <div class="">
+                                <fieldset>
+                                    <legend class="">Payment Details</legend>
+                                    <form role="form">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>Filter Date</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                               id="ORfilterDate" data-bind="enable: false" />
+                                                    </div>
+                                                    @* <div class="col-lg-2">
+                                                            <label>Filter PA</label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <select class="form-control"></select>
+                                                        </div>*@
+                                                </div>
+                                            </div>
+
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+
+                                                    <div class="col-lg-2">
+                                                        <label>Allocation</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="Allocation" data-bind="options: Allocations, optionsText: 'Text', optionsValue: 'Value', value: Allocation, enable: !IsPosted()"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="" id="ORpaymentTable">
+                                                <table class="col-lg-12 table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width: 4%">Seq.</th>
+                                                            <th style="width: 7%">Due Date</th>
+                                                            <th style="width: 10%">PA No.</th>
+                                                            <th style="width: 13%">Invoice No.</th>
+                                                            <th>Principal</th>
+                                                            <th>Interest</th>
+                                                            <th>Penalty</th>
+                                                            <th>Discount</th>
+                                                            <th>Waived?</th>
+                                                            <th>Total Due</th>
+                                                            <th>Previous Paid Amount</th>
+                                                            <th>Paid Amt.</th>
+
+
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach: OrEntryDetails">
+                                                        <tr>
+                                                            <td style="width: 4%" data-bind="text: SequenceNumber"></td>
+                                                            <td data-bind="text: DueDate"></td>
+                                                            <td data-bind="text: PurchaseAgreementNumber"></td>
+                                                            <td data-bind="text: InvoiceNumber"></td>
+                                                            <td data-bind="text: Principal, visible: !$parent.IsView()" class="text-right subPrincipal"></td>
+                                                            <td data-bind="text: PaidPrincipal, visible: $parent.IsView" class="text-right "></td>
+                                                            <td data-bind="text: PaidInterest, visible: $parent.IsView" class="text-right subInterest"></td>
+
+                                                            <td data-bind="text: Interest, visible: !$parent.IsView()" class="text-right subInterest"></td>
+                                                            <td data-bind="text: PenaltyString, visible: IsPenaltyStringShown" class="text-right"></td>
+                                                            <td data-bind="visible: IsSetPenaltyAmount">
+                                                                <input type="text" class="text-right subPenalty" data-bind="value: Penalty" style="width: 100%" />
+                                                            </td>
+                                                            <td data-bind="text: Discount, visible: !IsSetAmounts" class="text-right"></td>
+                                                            <td data-bind="visible: IsSetAmounts">
+                                                                <input type="text" class="text-right subDiscount" data-bind="value: Discount, enable: $root.IsEnableInput"
+                                                                       style="width: 100%" />
+                                                            </td>
+                                                            <td>
+                                                                <input type="checkbox" class="text-center" data-bind="checked: IsWaived, click: IsWaivedFunction, visible: IsSetPenalty, enable: $root.IsEnableInput" />
+                                                                @*<button type="button" data-bind="click: Apply, visible: IsSetPenaltyAmount" class="btn btn-primary btn-sm" style="width: 100%">Apply</button>*@
+                                                            </td>
+                                                            <td data-bind="text: TotalDue" class="text-right subTotalDue"></td>
+                                                            <td data-bind="text: PreviousAmountPaid" class="text-right subPreviousAmountPaid"></td>
+                                                            <td data-bind="text: AmountPaid, visible: IsAutomatic" class="text-right"></td>
+                                                            <td data-bind="visible: !IsAutomatic">
+                                                                <input type="text" class="text-right paidAmount" data-bind="value: AmountPaid, enable: $root.IsEnableInput"
+                                                                       style="width: 100%" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <th colspan="4"></th>
+                                                            <th data-bind="text: SubtotalPrincipal" class="text-right"></th>
+                                                            <th data-bind="text: SubtotalInterest" class="text-right"></th>
+                                                            <th data-bind="text: SubtotalPenalty" class="text-right"></th>
+                                                            <th data-bind="text: SubtotalDiscount" class="text-right"></th>
+                                                            <th></th>
+                                                            <th data-bind="text: SubtotalTotalDue" class="text-right"></th>
+                                                            <th data-bind="text: SubtotalPreviousAmountPaid" class="text-right"></th>
+                                                            <th data-bind="text: SubtotalAmountPaid" class="text-right"></th>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-6">
+                                                        <input type="button" class="btn btn-primary" value="Set Penalty/Discount/Paid Amt."
+                                                               data-bind="click: SetAmount, visible: IsSetAmountVisible, enable: !IsPosted()" />
+                                                        <input type="button" class="btn btn-primary" value="Apply" data-bind="click: Apply, visible: !IsSetAmountVisible()" />
+                                                        <input type="button" class="btn btn-primary" value="Reset Allocation" data-bind="click: Reset, enable: !IsPosted()" />
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="height: 40px; padding-top: 5px;">
+                    <div class="col-lg-12 col-md-12 col-sx-12 col-sm-12">
+                        <div class="buttons">
+                            <input type="button" class="primaryButton" value="Save" data-bind="click: Save, visible: !IsPosted()" />
+                            <input type="button" class="primaryButton" value="Print OR" data-bind="click: Print, visible: IsPosted" />
+                            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="dialog" id="debitMemoPrinting" style="display: none;">
+            <div class="row" style="height: 100%">
+                <div class="col-lg-12" id="debitPrint">
+                </div>
+                <div class="col-lg-12">
+                    <div class="buttons">
+                        <input type="button" id="closeDebitMemoPrinting" class="primaryButton" value="Close" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dialog" id="creditMemoPrinting" style="display: none;">
+            <div class="row" style="height: 100%">
+                <div class="col-lg-12" id="creditPrint">
+                </div>
+                <div class="col-lg-12">
+                    <div class="buttons">
+                        <input type="button" id="closeCreditMemoPrinting" class="primaryButton" value="Close" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dialog" id="orPrinting" style="display: none;">
+            <div class="row" style="height: 100%">
+                <div class="col-lg-12" id="orPrint">
+                </div>
+                <div class="col-lg-12">
+                    <div class="buttons">
+                        <input type="button" id="closeOrPrinting" class="primaryButton" value="Close" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                        if (WebConfigApplicationSetting.GoLive)
+                        {
+                            <script src="@Url.Content("~/ViewModels/ListingsAndPostings/AccountsReceivablesPostingViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+                        }
+                        else
+                        {
+                            <script src="@Url.Content("~/ViewModels/ListingsAndPostings/AccountsReceivablesPostingViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+                        }
+                        <script type="text/javascript">
+
+                            $(function () {
+                                $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+                                // $('.container').css('max-width', '100%').css('width', '100%');
+                            });
+
+                            $("tfoot > tr > th").css({
+                                fontSize: "12px",
+                                color: "rgb(0, 0, 0)",
+                                height: "28px !important",
+                                'vertical-align': "middle"
+                            });
+
+                            $("table tfoot > tr > th").css({
+                                'background-color': "rgb(228, 228, 228)"
+                            });
+
+                        </script>
+                        }

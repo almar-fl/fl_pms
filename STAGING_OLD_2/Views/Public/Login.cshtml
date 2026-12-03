@@ -1,0 +1,76 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using System.Web.Script.Serialization
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Common.Web.Utilities
+
+@model ForestLake.PMS.Web.Model.AuthenticationModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_LOGIN");
+    Layout = "~/Views/Shared/PublicLayout.cshtml";
+}
+
+@Styles.Render("~/Content/login")
+<div class="not-logged-in logInHolder" data-model="LoginModel">
+    @using (Html.BeginForm("Login", "Public", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        
+        <div class="logIn">
+            <header>
+                @*<h4>@Html.RenderStringResource("CAPTION_LOGIN_HEADER")</h4>
+                <div>
+                    <hr role="separator">
+                </div>*@
+                <img src="../../Content/Skin1/Images/logo.png" alt="" />
+            </header>
+
+            <div class="control-group loginGroup">
+                @Html.TextBoxFor(m => m.UserName, new { @name = "Username", @placeholder = @Html.RenderStringResource("CAPTION_LOGIN_USER_NAME"), @class = "userNameField required inputBoxUser form-control", @required = String.Empty, @autofocus = String.Empty, @data_bind = "value: UserName", @autocomplete = "off" })
+                @*@Html.ValidationMessageFor(m => m.UserName)*@
+            </div>
+
+            <div class="control-group loginGroup">
+                @Html.PasswordFor(m => m.Password, new { @class = "passwordField required inputBoxPassWord form-control", @required = "required", @placeholder = @Html.RenderStringResource("CAPTION_LOGIN_PASSWORD") })
+                @*@Html.ValidationMessageFor(m => m.Password)*@
+            </div>
+
+            <div class="control-group loginGroup">
+                @Html.DropDownList("ProjectCode", (IEnumerable<SelectListItem>)ViewBag.ProjectCode, "-- Select Project --", new { @class = "form-control selectProj", @data_bind = "value: Project" })
+                @*@Html.ValidationMessageFor(m => m.ProjectCode)*@
+            </div>
+
+            <div class="control-group loginGroup loginPadding">
+                <div class="row-fluid">
+                    <div class="">
+                        @Html.LabelFor(m => m.RememberMe)
+                        @Html.CheckBoxFor(m => m.RememberMe)
+                        <a href="#" title="@Html.RenderStringResource("TOOLTIP_LOGIN_FORGOT_PASSWORD")" class="" data-bind="click: RequestPassword">Forget Password?</a>
+                    </div>
+                </div>
+                <div class="row-fluid">
+                    @if (ResourceUtility.GetConfigByKey<Boolean>("CONFIG_SYSTEM_WITH_SELF_REGISTRATION"))
+                    {
+                        <div class="">
+                            @Html.RenderStringResource("CAPTION_LOGIN_UNREGISTERED_YET") @Html.ActionLink(Html.RenderStringResource("CAPTION_LOGIN_REGISTRATION_LINK_TEXT").ToString(), "Register", "Public", null, new { @title = Html.RenderStringResource("TOOLTIP_LOGIN_REGISTRATION_LINK") }).
+                        </div>
+                    }
+                </div>
+                <div class="">
+                    <input class="btn btn-primary btnPass" type="submit" value="@Html.RenderStringResource("CAPTION_LOGIN_BUTTON")" title="@Html.RenderStringResource("TOOLTIP_LOGIN_BUTTON")" />
+                </div>
+            </div>
+            @Html.ValidationSummary()
+        </div>
+        
+    }
+</div>
+@Html.Partial("RequestNewPassword")
+@Scripts.Render("~/Scripts/mvcValidation")
+@*@if (WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Public/LoginViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Public/LoginViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}*@

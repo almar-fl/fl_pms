@@ -1,0 +1,277 @@
+﻿@model ForestLake.CoreLib.ViewModels.CasketFormViewModel
+
+@Styles.Render("~/Content/custom2.css")
+@Styles.Render("~/Content/interface.css")
+@{
+
+    Layout = null;
+
+}
+<!--Casket Measurement Form-->
+<div class="casket-form casket-div">
+    <div class="">
+        <div class="card-body">
+            <center><label class="font-weight-bolder text-black">CASKET MEASUREMENT FORM</label></center>
+            <div class="row">
+                <div class="col pull-left">
+                    <div class="pull-left">
+                        <img src="~/Content/Images/logo.png" width="100" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="pull-right">
+                        <label class="m-0 text-black">DATE:</label>
+                        <label class="m-0 text-black">@Model.AppointmentDateTime<hr class="casket-line-bold m-0" /></label>
+                    </div>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label class="font-weight-bold text-black m-0">NAME OF THE DECEASED:</label>
+                </div>
+                <div class="col-lg-9">
+                    <label class="text-black m-0">@Model.NameOfDeceased</label>
+                    <hr class="casket-line m-0" />
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label class="font-weight-bold text-black m-0">SERVICING FUNERAL HOMES:</label>
+                </div>
+                <div class="col-lg-9">
+                    <label class="text-black m-0">@Model.FuneralHomeName&nbsp</label>
+                    <hr class="casket-line m-0" />
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label class="font-weight-bold text-black m-0">ADDRESS:</label>
+                </div>
+                <div class="col-lg-9">
+                    <label class="text-black m-0">@Model.FuneralHomeAddress&nbsp</label>
+                    <hr class="casket-line m-0" />
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label class="font-weight-bold text-black m-0">CONTACT NUMBER:</label>
+                </div>
+                <div class="col-lg-3">
+                    <label class="text-black m-0">@Model.FuneralContactNo&nbsp</label>
+                    <hr class="casket-line m-0" />
+                </div>
+                <div class="col-lg-3">
+                    <label class="font-weight-bold text-black m-0 pull-right">IO NUMBER:</label>
+                </div>
+                <div class="col-lg-3">
+                    <label class="text-black m-0">&nbsp</label>
+                    <hr class="casket-line m-0" />
+                </div>
+            </div>
+            <div class="spanner-25"></div>
+            <div class="row">
+                <div class="table-responsive p-3">
+                    <table class="table table-bordered casket-border">
+                        <thead>
+                            <tr>
+                                <th class="text-center casket-green text-black font-weight-bold" colspan="4" style="border-color:black">
+                                    TO BE FILLED UP BY SERVICING FUNERAL HOMES
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="text-center text-black font-weight-bold" colspan="4" style="border-color:black">
+                                    ACTUAL COFFIN SIZE (INCLUDING ACCESSORIES AND HANDLES)
+                                </th>
+                            </tr>
+                            <tr>
+                                <th style="border-color:black"></th>
+                                <th class="font-weight-bold text-black" style="border-color:black">CM</th>
+                                <th class="font-weight-bold text-black" style="border-color:black">INCHES</th>
+                                <th class="font-weight-bold text-black" style="border-color:black">FORESTLAKE VERIFICATION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="font-weight-bold text-black">LENGTH</th>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="font-weight-bold text-black">WIDTH</th>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="font-weight-bold text-black">HEIGHT</th>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label class=" text-black m-0">Special Handling, if any:</label>
+                </div>
+                <div class="col-lg-9">
+                    <label class="text-black m-0">Sample Text</label>
+                    <hr class="casket-line m-0" />
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <label class="font-italic text-black m-0">
+                        I hereby certify that the above are the actual measurment of the coffin/casket used by the decedent.
+                    </label>
+                </div>
+            </div>
+            <div class="spanner-25"></div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <label class="font-weight-bold text-black m-0">
+                        Actual measurement done by:
+                    </label>
+                </div>
+            </div>
+            <div class="spanner-25"></div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <hr class="casket-line m-0" />
+                    <label class="text-black m-0">Servicing Mortuary Representative</label><br />
+                    <label class="text-black m-0">Printed Name and Signature</label>
+                </div>
+                <div class="col-lg-4"></div>
+                <div class="col-lg-4">
+                    <hr class="casket-line m-0" />
+                    <label class="text-black m-0">Family Member/Authorized Representative</label><br />
+                    <label class="text-black m-0">Printed Name and Signature</label>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <hr class="casket-line-double" />
+            <center>
+                <label class="text-black font-weight-bold">VAULT SPECIFICATIONS</label>
+            </center>
+            <div class="spanner-10"></div>
+            <label class="text-black">1. Forest Lake will provide a concrete vault with the following specifications</label>
+            <div class="row">
+                <div class="table-responsive p-0 pl-3 pr-3">
+                    <table class="table table-bordered casket-border" style="font-size:11px;">
+                        <thead>
+                            <tr>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black">TYPE</th>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black" colspan="3">INNER</th>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black" colspan="3">OUTER</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-weight-bold text-black p-1"></td>
+                                <td class="font-weight-bold text-black p-1">LENGTH (cm)</td>
+                                <td class="font-weight-bold text-black p-1">WIDTH (cm)</td>
+                                <td class="font-weight-bold text-black p-1">HEIGHT (cm)</td>
+                                <td class="font-weight-bold text-black p-1">LENGTH (cm)</td>
+                                <td class="font-weight-bold text-black p-1">WIDTH (cm)</td>
+                                <td class="font-weight-bold text-black p-1">HEIGHT (cm)</td>
+                            </tr>
+                            <tr>
+                                <td class="text-black p-1">BONE/BABY</td>
+                                <td class="text-black p-1">81</td>
+                                <td class="text-black p-1">48</td>
+                                <td class="text-black p-1">72</td>
+                                <td class="text-black p-1">91</td>
+                                <td class="text-black p-1">58</td>
+                                <td class="text-black p-1">49.5</td>
+                            </tr>
+                            <tr>
+                                <td class="text-black p-1">ADULT</td>
+                                <td class="text-black p-1">220</td>
+                                <td class="text-black p-1">83</td>
+                                <td class="text-black p-1">71</td>
+                                <td class="text-black p-1">230</td>
+                                <td class="text-black p-1">93</td>
+                                <td class="text-black p-1">78.5</td>
+                            </tr>
+                            <tr>
+                                <td class="text-black p-1">OVERSIZED</td>
+                                <td class="text-black p-1">220</td>
+                                <td class="text-black p-1">86</td>
+                                <td class="text-black p-1">83</td>
+                                <td class="text-black p-1">230</td>
+                                <td class="text-black p-1">96</td>
+                                <td class="text-black p-1">90.5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <label class="text-black">
+                2. Based on the dimension, maximum coffin size including handle and accessories are as follows:
+            </label>
+            <div class="row">
+                <div class="table-responsive p-0 pl-3 pr-3 col-lg-6">
+                    <table class="table table-bordered casket-border" style="font-size:11px;">
+                        <thead>
+                            <tr>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black" colspan="3">COFFIN SIZE</th>
+                            </tr>
+                            <tr>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black">LENGTH (cm)</th>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black">WIDTH (cm)</th>
+                                <th class="font-weight-bold text-black p-1" style="border-color:black">HEIGHT (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-black p-1 text-center">208</td>
+                                <td class="text-black p-1 text-center">74</td>
+                                <td class="text-black p-1 text-center">66</td>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <label class="text-black">
+                3.  The family is responsible for notifying Forest Lake on the actual size of the coffin as certified by the servicing mortuary
+            </label>
+            <label class="text-black">
+                4.  If the actual coffin size exceeds the maximum size as indicated above, the family shall notify Forest Lake not later than 2 days before the date of interment.  An oversized vault shall be provided upon payment of corresponding adjustment
+            </label>
+            <label class="text-black">
+                5.  Forest lake reserves the right to delay, postpone, or reschedule the interment as a result of error or delay in the advise of coffin size.  Client shall hold Forest Lake free from any liability arising from this
+            </label>
+            <div class="spanner-25"></div>
+            <div class="row">
+                <div class="col">
+                    <div class="pull-left">
+                        <i class="text-black">CONFORME:</i>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="pull-right">
+                        <label class="text-black m-0">Attachment 3</label><br />
+                        <label class="text-black m-0">FL-03-OP-012</label><br />
+                        <label class="text-black m-0">Issue Date: July 1,2019</label>
+                    </div>
+                </div>
+            </div>
+            <div class="spanner-25"></div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <hr class="casket-line m-0" />
+                    <label class="font-weight-bold text-black m-0">Family member / Authorized Representative </label><br />
+                    <label class="text-black m-0">Printed Name and Signature</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

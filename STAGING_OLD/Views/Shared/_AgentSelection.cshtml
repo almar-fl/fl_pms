@@ -1,0 +1,47 @@
+﻿<div id="agentSelectionModel">
+    <div id="agentDialog" data-width="900" class="dialog" data-role="dialog">
+        <div class="dialog-content">
+            <div class="row">
+                <div class="cell-12">
+
+                    <div class="row filter">
+                        <div class="cell-12 right-filter">
+                            <div class="count">
+                                <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                            </div>
+                            <div class="search-field">
+                                <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetList"></search-input>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table striped table-border row-border row-hover mt-4">
+                            <thead>
+                                <tr>
+                                    <th>Agent ID</th>
+                                    <th>Agent Name</th>
+                                    <th>Agent Level</th>
+                                </tr>
+                            </thead>
+                            <tbody v-for="(item,index) in List">
+                                <tr :class="{'bg-white': index % 2, 'bg-grayWhite': !(index % 2)}" v-on:click="SelectItem(item)">
+                                    <td>{{ item.AgentId }}</td>
+                                    <td>{{ item.AgentName }}</td>
+                                    <td>{{ item.AgentLevel }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row">
+                        <div class="cell-12">
+                            <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

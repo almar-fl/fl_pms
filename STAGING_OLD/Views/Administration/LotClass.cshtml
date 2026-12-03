@@ -1,0 +1,129 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_LOT_CLASS");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Code">@Html.RenderStringResource("CAPTION_CS_QUERY_CODE")</label>
+                                                <input type="text" class="form-control" placeholder="Code" name="Code" data-bind="value: Code" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Description">@Html.RenderStringResource("CAPTION_CS_QUERY_DESCRIPTION")</label>
+                                                <input type="text" class="form-control" placeholder="Description" name="Description" data-bind="value: Description" />
+                                            </div>
+
+                                        </div>
+
+                               
+                                    </div>
+                                 
+
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+    {
+        AddButtonAttributes = "click: Add",
+        ContainerAttributes = "visible: true",
+        DeleteButtonAttributes = "click: Delete",
+        EditButtonAttributes = "click: Edit",
+        HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+        HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+        TableId = "LotClassTable",
+        TemplateId = "LotClassTableTemplate",
+        TableColumns = new
+        {
+            Code = "Code",
+            Description = "Description"
+        }
+    })
+    <div data-model="MaintenanceModel" class="dialog" id="LotClassMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_LOT_CLASS_MAINTENANCE_CODE")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="form-control span12" maxlength="50" data-bind="value: Code" required/>
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_LOT_CLASS_MAINTENANCE_DESCRIPTION")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="form-control span12" maxlength="50" data-bind="value: Description" required/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_LOT_CLASS_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/LotClassViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/LotClassViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

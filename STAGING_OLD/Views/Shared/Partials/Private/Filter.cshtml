@@ -1,0 +1,56 @@
+﻿@using ForestLake.PMS.Web.Extensions
+
+<div data-model="FilterModel" class="filter_pane col-lg-12">
+    <ul class="nav nav-tabs row">
+        <a class="btn btn-primary" data-toggle="collapse" data-target="#filterControl">Filter 
+            @*<i class="accord glyphicon glyphicon-chevron-down"></i>*@</a>
+    </ul>
+    <div class="tab-pane active collapse out" id="filterControl">
+        <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="text-align: left; width:23%">Field</th>
+                        <th style="text-align: center; width:23%">Operator</th>
+                        <th style="text-align: center; width:23%">Value</th>
+                        <th style="text-align: center; width:23%">Concatenator</th>
+                        <th style="text-align: center; width:8%">Action</th>
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach: FilterList">
+                    <tr>
+                        <td data-bind="text: Field" style="text-align: left"></td>
+                        <td data-bind="text: Operator" style="text-align: center"></td>
+                        <td data-bind="text: Value" style="text-align: center"></td>
+                        <td data-bind="text: Concatenator" style="text-align: center"></td>
+                        <td style="text-align: center">
+                            <a href="#" rel="tooltip" title="@Html.RenderStringResource("TOOLTIP_FILTER_FILTER_REMOVAL")" data-bind="click: function() {return $parent.RemoveFilter($data);}"><span class="glyphicon glyphicon-remove"></span></a>
+                        </td>
+                    </tr>
+                </tbody>
+                <tr data-bind="visible: IsFilterControlVisible">
+                    <td>
+                        <select class="filterControl form-control" data-bind="options: FilterFields, optionsText: 'Text',optionsValue: 'Value', value: FilterField" />
+                    </td>
+                    <td>
+                        <select class="filterControl form-control" data-bind="enable: IsFilterOperatorActive, options: FilterOperators, optionsText: 'Text',optionsValue: 'Value', value: FilterOperator" />
+                    </td>
+                    <td>
+                        <input class="filterControl form-control" type="text" data-bind="enable: IsFilterValueActive, visible: IsFilterValueVisible, value: FilterValue, valueUpdate:'afterkeydown'" />
+                        <input class="filterControl form-control" type="text" data-bind="enable: IsFilterValueActive, visible: IsFilterAddedValueVisible, value: FilterAddedValue, valueUpdate:'afterkeydown'" />
+                    </td>
+                    <td>
+                        <select class="filterControl form-control" data-bind="enable: IsFilterConcatenatorActive, options: app.constants.filterConcatenators, optionsText: 'Text',optionsValue: 'Value', value: FilterConcatenator" />
+                    </td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+        <div class="filter_body">
+            <div>
+                <input type="button" data-toggle="collapse" data-target="#filterControl" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_FILTER_SEARCH_BUTTON")" data-bind="click: Filter" />
+                <input type="button" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_FILTER_CLEAR_BUTTON")" data-bind="visible: IsClearVisible, click: Clear, valueUpdate: 'afterkeydown'" />
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Unauthorized";
+    Layout = "";
+}
+<head>
+    <!-- Basic -->
+    <meta charset="UTF-8">
+
+    <title>MyFORESTLAKE Customer Portal</title>
+    <link rel="icon" href="~/Content/Images/mini-logo.png">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <!-- Vendor CSS -->
+    @Styles.Render("~/Content/interface.css")
+
+    <!-- Theme Custom CSS -->
+    @Styles.Render("~/Content/custom.css")
+</head>
+<body class="unauthorized-layout">
+    <div>
+        <center>
+            <div>
+                <img src="~/Content/Images/unauthorized-icon.png" class="mb-3" width="200"/>
+                <h1 class="m-0 font-weight-bold">YOU ARE NOT AUTHORIZED TO VIEW THIS CONTENT.</h1>
+                <a href="~/Home/Index" class="btn btn-lg btn-primary mt-3 unauthorized-button"><i class="fa fa-home"></i> GO BACK TO HOME</a>
+            </div>
+        </center>
+    </div>
+</body>

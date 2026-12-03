@@ -1,0 +1,335 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    /**/
+
+
+    ViewBag.Title = "RequestAppointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div id="requestAppointmentModel">
+    <div class="card mb-4 table-responsive">
+        <div class="card-header">
+            <h5 class="m-0 font-weight-bold text-primary">Request Appointment</h5>
+        </div>
+        <div class="card-body">
+            <nav>
+                <div class="appointment-nav nav nav-tabs nav-justified mb-2" id="nav-tab" role="tablist">
+                    <div class="nav-item nav-link active" id="header1" role="tab" aria-controls="nav-1" aria-selected="true">
+                        <label class=" btn-primary btn-circle font-weight-bold">1</label>
+                        <h6 class="font-weight-bold hover-none">Interment Policy</h6>
+                    </div>
+
+                    <div class="nav-item nav-link" id="header2" role="tab" aria-controls="nav-2" aria-selected="false">
+                        <label class=" btn-primary btn-circle font-weight-bold">2</label>
+                        <h6 class=" font-weight-bold hover-none">Interment Requirements</h6>
+                    </div>
+
+                    <div class="nav-item nav-link" id="header3" role="tab" aria-controls="nav-3" aria-selected="false">
+                        <label class=" btn-primary btn-circle font-weight-bold">3</label>
+                        <h6 class="font-weight-bold hover-none">Appointment Date & Time</h6>
+                    </div>
+
+                    <div class="nav-item nav-link" id="header4" role="tab" aria-controls="nav-4" aria-selected="false">
+                        <label class=" btn-primary btn-circle font-weight-bold">4</label>
+                        <h6 class="font-weight-bold hover-none">Deceased Information</h6>
+                    </div>
+
+                    <div v-show="IsSuccessful" class="nav-item nav-link" id="header5" role="tab" aria-controls="nav-5" aria-selected="false">
+                        <label class=" btn-success btn-circle font-weight-bold"><i class="fas fa-check"></i></label>
+                        <h6 class="font-weight-bold hover-none">Successful</h6>
+                    </div>
+
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="nav-1-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Our Interment Policy</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-gray-700">1.	Client must notify the company for any interment at least Seventy-Two (72) hours prior to the scheduled interment. Likewise, the necessary interment fee and required payments for the lot/s shall be paid. The Company reserves the right to reschedule, postpone, delay or deny interment depending on capacity to inter or availability of personnel and equipment.</p>
+                            <p class="text-gray-700">2.	Required documents / permits shall be submitted at least Forty-Eight (48) hours before any interment services are rendered.</p>
+                            <p class="text-gray-700">3.	Burial Permit/Tax required by the law shall be on the account and responsibility of the client. In no case shall interment be allowed without the necessary burial permit. (No Burial Permit – No Interment).</p>
+                            <p class="text-gray-700">4.	Lawn lots and Mausoleum lots must be fully paid before interment will be scheduled.</p>
+                            <p class="text-gray-700">5.	Change of interment schedule and cancellation of interment shall be subjected to applicable fees.</p>
+                            <p class="text-gray-700">6.	Interment services shall be rendered solely and exclusively by Forest Lake and/or its authorized contractor.</p>
+                            <p class="text-gray-700">7.	Interment Fee shall include the cost of concrete vault, grave digging, flat marble marker with engraving and basic interment setup.</p>
+                            <p class="text-gray-700">8.	Interment fee shall vary in amount depending on the nature of interment services to be rendered.</p>
+                            <p class="text-gray-700">9.	Additional service and logistics on top of the basic interment setup shall be charged to client.</p>
+                            <p class="text-gray-700">10. All interment shall be permanent; however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by the Company.</p>
+                            <p class="text-gray-700">11. There will be no internment services on January 1, Maundy Thursday, Good Friday, November 2, December 24-26 and December 31.</p>
+                        </div>
+                        <div class="row">
+                            <div class="center">
+                                <div class="form-check">
+                                    <input class="form-check-input" id="AgreeTerms" name="agreeterms" type="checkbox" v-model="HasAgreedToIntermentPolicy" />
+                                    <label class="form-check-label" for="AgreeTerms">I accept and agreet</label>
+                                </div>
+                                <span class="text-red">{{ ErrorModel.IAcceptAndAgreeMessage }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary font-weight-bolder pull-right mt-2" v-on:click="NextStep(1)">NEXT <i class="fa fa-arrow-circle-right"></i></button>
+                </div>
+                <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="nav-2-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Interment Requirements</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-info font-weight-bold">Kindly bring the requirements on the day of your appointment. Be aware that you maybe refused interment schedule if you fail to bring all the requirements.</p>
+                            <p class="text-gray-700">1. Certified true copy of death certificate.</p>
+                            <p class="text-gray-700">2. Original copy of burial permit/ Petition for correction of burial location.</p>
+                            <p class="text-gray-700">3. Cerification of ownership / Purchase agreement</p>
+                            <p class="text-gray-700">4. Signed Casket Measurement.</p>
+                            <p class="text-gray-700">5. Exhumation Permit / Court Order / Cremation Permit, if applicable.</p>
+                            <p class="text-gray-700">6. Permit to transfer cadaver (travel permit), if applicable.</p>
+                            <p class="text-gray-700">7. Authorization letter and valid government issued id of authorized person, if applicable.</p>
+                            <p class="text-gray-700">8. Photocopy of valid goverment issued id of lot owner or lawful heir.</p>
+                            <p class="text-gray-700">9. Decendent's Senior Citizen ID or PWD ID, if applicable.</p>
+                            <p class="text-gray-700">10. Undertaking / Deed of Adjudication / Extra judicial partition with waiver of rights, if applicable.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary font-weight-bolder pull-right mt-2 ml-1" v-on:click="NextStep(2)">NEXT <i class="fa fa-arrow-circle-right"></i></button>
+                    <button class="btn btn-primary font-weight-bolder pull-right mt-2" v-on:click="PreviousStep(2)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</button>
+                </div>
+                <div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="nav-3-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Appointment Date & Time</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Contracts</label>
+                                    <select id="contracts" v-on:change="GetAccountDetail" class="form-control form__validate--focused" v-model="ContractDetails.PANo" required>
+                                        <option v-for="option in ContractList" v-bind:value="option.Value">
+                                            {{ option.Text }}
+                                        </option>
+                                    </select>
+                                    <span class="text-red">{{ ErrorModel.ContractMessage }}</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Lot</label>
+                                    <input type="text" class="form-control" disabled="disabled" v-model="ContractDetails.Lot" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Project</label>
+                                    <input type="text" class="form-control" disabled="disabled" v-model="ContractDetails.ProjectDescription" />
+                                </div> <div class="col-md-6">
+                                    <label class="font-weight-bold">Balance</label>
+                                    <input type="text" v-bind:class="{'text-right form-control text-success' : ContractDetails.Balance <= 0, 'text-right form-control text-danger' : ContractDetails.Balance > 0}" disabled="disabled" v-model="ContractDetails.BalanceFormatted" />
+                                </div>
+                            </div>
+
+
+                            <div v-show="Contracts.length > 0" class="row">
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Date</label>
+                                    <input type="text" id="appointmentDate" class="form-control form__validate--focused" required />
+                                    <span class="text-red">{{ ErrorModel.DateMessage }}</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Time</label>
+                                    <select class="form-control form__validate--focused" v-model="ContractDetails.TimeOfInterment" required>
+                                        <option v-for="option in AvailableTimes" v-bind:value="option">
+                                            {{ option }}
+                                        </option>
+                                    </select>
+                                    <span class="text-red">{{ ErrorModel.TimeMessage }}</span>
+                                </div>
+                            </div>
+
+                            <div v-show="IntermentFees.length > 0" class="row">
+                                <div class="table-responsive mt-3 mb-3">
+                                    <label class="text-primary font-weight-bolder m-0">Fees</label>
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr class="text-center">
+                                                <th>Name of Fee</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr v-for="item in IntermentFees">
+                                                <td>{{ item.NameOfFee }}</td>
+                                                <td class="text-right">{{ item.Amount | formatNumber }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="font-weight-bold">Note</label>
+                                    <textarea class="form-control" v-model="ContractDetails.Note"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary font-weight-bolder pull-right ml-1 mt-2" v-on:click="NextStep(3)">NEXT <i class="fa fa-arrow-circle-right"></i></button>
+                    <button class="btn btn-primary font-weight-bolder pull-right mt-2" v-on:click="PreviousStep(3)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</button>
+                </div>
+                <div class="tab-pane fade" id="step4" role="tabpanel" aria-labelledby="nav-4-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Deceased Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">Name</label>
+                                    <input type="text" class="form-control form__validate--focused" v-model="ContractDetails.NameOfDeceased" required />
+                                    <span class="text-red">{{ ErrorModel.DeceasedNameMessage }}</span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">Desired Date of Interment</label>
+                                    <input type="text" id="dateOfInterment" class="form-control form__validate--focused" required />
+                                    <span class="text-red">{{ ErrorModel.DateOfIntermentMessage }}</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">Authorized Person</label>
+                                    <input type="text" class="form-control" v-model="ContractDetails.AuthorizedPerson" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">Date of Birth</label>
+                                    <input type="text" id="dateOfBirth" class="form-control form__validate--focused" required />
+                                    <span class="text-red">{{ ErrorModel.DateOfBirthMessage }}</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">Date of Death</label>
+                                    <input type="text" id="dateOfDeath" class="form-control form__validate--focused" required />
+                                    <span class="text-red">{{ ErrorModel.DateOfDeathMessage }}</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">Age</label>
+                                    <input type="text" class="form-control" disabled="disabled" v-model="ContractDetails.Age" />
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Marble Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Epitaph</label>
+                                    <select class="form-control form__validate--focused" v-on:change="ChangeEpitaphText" v-model="ContractDetails.EpitaphText" required>
+                                        <option v-for="option in Epitaphs" v-bind:value="option.Value">
+                                            {{ option.Text }}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Character</label>
+                                    <select class="form-control form__validate--focused" v-on:change="ChangeEpitaphImage" v-model="ContractDetails.MarbleCharacter" required>
+                                        <option v-for="option in MarbleCharacters" v-bind:value="option.Value">
+                                            {{ option.Text }}
+                                        </option>
+                                    </select>
+                                </div>                               
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="font-weight-bold">Message</label>
+                                    <input type="text" class="form-control" maxlength="60" v-model="ContractDetails.MarbleMessage" />
+                                    <span class="text-red">{{ ErrorModel.MarbleMessage }}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="bg-marble mt-2 center">
+                                        <div class="container">
+                                            <img class="marble-img" :src="ContractDetails.EpitaphImageURL" />
+                                            <div class="text-center">
+                                                <label class="marble-cursive m-0">{{ ContractDetails.MarbleEpitaph }}</label>
+                                            </div>
+                                            <div class="text-center">
+                                                <label class="font-weight-bold m-0">{{ ContractDetails.NameOfDeceased }}</label>
+                                            </div>
+                                            <div class="text-center">
+                                                <label class="m-0">{{ ContractDetails.MarbleDate != '' ? ContractDetails.MarbleDate : '' }}</label>
+                                            </div>
+                                            <div class="text-center">
+                                                <label class="marble-cursive m-0">{{ ContractDetails.MarbleMessage }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Funeral Home Details (optional)</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Name</label>
+                                    <input type="text" class="form-control" v-model="ContractDetails.FuneralHomeName" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Contact No.</label>
+                                    <input type="text" class="form-control" v-model="ContractDetails.FuneralContactNo" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="font-weight-bold">Address</label>
+                                    <input type="text" class="form-control" v-model="ContractDetails.FuneralHomeAddress" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary font-weight-bolder pull-right mt-2 ml-1" v-on:click="Save()"><i class="fas fa-check-circle"></i> FINISH</button>
+                    <button class="btn btn-primary font-weight-bolder pull-right mt-2" v-on:click="PreviousStep(4)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</button>
+                </div>
+                <div class="tab-pane fade" id="step5" role="tabpanel" aria-labelledby="nav-5-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="m-0 font-weight-bold text-primary">Successful</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12 text-center">
+                                    <h6 class="font-weight-bold">Appointment was successfuly created with Reference Code <label class="text-primary">{{ ReferenceCode }}</label>.</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/IntermentAppointment" class="btn btn-primary font-weight-bolder pull-right mt-2">View Appointments</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var userPC = '@WebAuthObject.AuthenticatedUser.PC';
+    </script>
+    @{
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/ViewModels/RequestAppointmentViewModel2.min.js")" type="text/javascript"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/ViewModels/RequestAppointmentViewModel2.js")" type="text/javascript"></script>
+        }
+    }
+}

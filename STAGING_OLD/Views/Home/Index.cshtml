@@ -1,0 +1,71 @@
+﻿@using ForestLake.SMT.Helpers
+@{
+    ViewBag.Title = "Home";
+    var projectCode = ViewBag.ProjectCode;
+}
+
+<div id="homeModel" class="grid-icon-box">
+    <div class="row">
+        <div class="cell-sm-6 cell-md-4 cell-lg-4 cell-xl-3">
+            @*<a class="icon-box bg-gold">
+                <span class="box-icon icon mif-news"></span>
+                <div class="box-content">
+                    <span class="title">What's New?</span>
+                </div>
+            </a>*@
+            <a id="lotBooking" class="bg-darkGreen icon-box">
+                <span class="box-icon icon mif-open-book"></span>
+                <div class="box-content">
+                    <span class="title">Lot Booking</span>
+                </div>
+            </a>
+            <a href="~/File/AgentKit" class="icon-box bg-crimson">
+                <span class="box-icon icon mif-file-archive"></span>
+                <div class="box-content">
+                    <span class="title">Agent Kit</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="cell-sm-6 cell-md-4 cell-lg-4 cell-xl-9">
+            <div class="box">
+                <div class="box-body">
+                    <div class="owl-carousel owl-theme">
+                        <div class="memoContent" v-for="(item,index) in Announcements">
+                            <span class="badge inside bg-black fg-white">{{ moment(item.EffectiveFrom).format('LL') }}</span>
+                            <br />
+                            <div v-html="item.Description"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+@section Scripts {
+    @*<script src="~/ViewModels/HomeViewModel.js"></script>*@
+
+    @if (WebAuthObject.IsProductionStage)
+    {
+        <script src="@Url.Content("~/ViewModels/HomeViewModel.min.js")" type="text/javascript"></script>
+
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/HomeViewModel.js")" type="text/javascript"></script>
+    }
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#lotBooking').click(function () {
+                window.location.href = '../Home/MainMap?projectCode=' + '@projectCode';
+             });
+        })
+
+
+    </script>
+}
+

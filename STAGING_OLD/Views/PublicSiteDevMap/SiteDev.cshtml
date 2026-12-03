@@ -1,0 +1,83 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Site Dev";
+    Layout = "~/Views/Shared/_PublicSiteDevMapLayout.cshtml";
+    String projectCode = ViewBag.ProjectCode;
+    String landOwnerCode = ViewBag.LandOwnerCode;
+}
+<div id="siteDevModel">
+    <div id="sidebar">
+    </div>
+
+    <div class="card public-sitedevmap-container center">
+        <div class="card-header">
+            <div class="breadcrumb-holder p-0 bg-transparent">
+                <div class="row">
+                    <div class="col-lg-10 mb-3">
+                        <ul class="angled-breadcrumbs ul-none p-0 m-0">
+                            <li class="mobile-view"><a href="@Url.Action("Index", "PublicSiteDevMap")" class="font-weight-bolder">MAP <i class="fa fa-arrow-circle-right"></i></a></li>
+                            <li class="mobile-view"><a v-bind:href="Breadcrumb.URL" class="font-weight-bolder">{{ Breadcrumb.SelectedParkLocation }} PARKS <i class="fa fa-arrow-circle-right"></i></a></li>
+                            <li class="mobile-view"><a v-bind:href="Breadcrumb.SiteParkURL" class="font-weight-bolder">{{ Breadcrumb.SelectedSitePark }} PARKS <i class="fa fa-arrow-circle-right"></i></a></li>
+                            <li><a href="javascript:void(0);" class="font-weight-bolder">{{ Breadcrumb.SelectedData }}</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2">
+                        <a v-bind:href="Breadcrumb.SiteParkURL" class="pull-right btn btn-primary font-weight-bolder p-1 w-100"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body bg-pastel-green">
+            <div class="row mb-2">
+                <div class="col">
+                    <label class="text-secondary font-weight-bold pull-left"><i class="fa fa-info-circle"></i> Click over the letter of your desired phase.</label>
+                </div>
+                <div class="col">
+                    <button class="btn btn-warning font-weight-bold pull-right" data-toggle="modal" data-target="#VicinityMap">
+                        <i class="fa fa-search-location"></i> Vicinity Map
+                    </button>
+                </div>
+            </div>
+
+            @*<img id="mapImage" :src="ImagePath" class="w-100" />*@
+
+            <center><img id="mapImage" :src="ImagePath" class="w-75" /></center>
+        </div>
+    </div>
+
+</div>
+
+<!-- Vicinity Map Modal -->
+<div class="modal fade" id="VicinityMap" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content mv-mt">
+            <div class="modal-header">
+                <h6 class="modal-title text-primary font-weight-bold" id="exampleModalLongTitle"><i class="fa fa-map"></i> Vicinity Map</h6>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe class="w-100 vicinity-map" height="500" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4663.1992001356075!2d122.9523037233826!3d10.636315519145322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDM4JzExLjMiTiAxMjLCsDU3JzEzLjIiRQ!5e0!3m2!1sen!2sph!4v1581492263157!5m2!1sen!2sph
+"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        var pc = '@projectCode';
+        var lo = '@landOwnerCode';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/ViewModels/PublicSiteDevViewModel.min.js")" type="text/javascript"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/ViewModels/PublicSiteDevViewModel.js")" type="text/javascript"></script>
+
+        }
+    }
+}

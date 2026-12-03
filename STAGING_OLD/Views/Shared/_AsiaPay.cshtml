@@ -1,0 +1,20 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    var asiapayURL = WebAuthObject.AsiaPayURL;
+}
+
+<form name="payFormCcard" ref="form" action="@asiapayURL" method="post">
+    <input id="merchantId" type="hidden" name="merchantId" />
+    <input id="amount" type="hidden" name="amount" />
+    <input id="orderRef" type="hidden" name="orderRef" />
+    <input id="currCode" type="hidden" name="currCode" />
+    <input id="mpsMode" type="hidden" name="mpsMode" />
+    <input id="successUrl" type="hidden" name="successUrl" />
+    <input id="failUrl" type="hidden" name="failUrl" />
+    <input id="cancelUrl" type="hidden" name="cancelUrl" />
+    <input id="payType" type="hidden" name="payType" />
+    <input id="lang" type="hidden" name="lang" />
+    <input id="payMethod" type="hidden" name="payMethod" />
+    <input id="secureHash" type="hidden" name="secureHash" />
+</form>

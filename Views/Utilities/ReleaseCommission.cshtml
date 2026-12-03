@@ -1,0 +1,176 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Release Commission";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+   
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+    
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+   
+    <div class="row text-left fieldset-body">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false"
+                        aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Surname">Date To</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy"
+                                                    name="DateTo" data-bind="value: DateTo, valueUpdate: 'afterkeydown'"
+                                                    required />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="PurchaseAgreementNumber">@Html.RenderStringResource("CAPTION_FPA_QUERY_PANO")</label>
+                                                <input type="text" class="form-control" placeholder="PA Number" name="PurchaseAgreementNumber"
+                                                    data-bind="value: PurchaseAgreementNumber" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Status">Agent Name</label>
+                                                <input type="text" class="form-control" placeholder="PA Number" name="PurchaseAgreementNumber"
+                                                    data-bind="value: AgentName" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Status">Agent Level</label>
+                                                <select class="form-control" name="Status" data-bind="options: AgentLevels, optionsText: 'Text', optionsValue: 'Value', value: AgentLevel">
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Status">Commission Type</label>
+                                                <select class="form-control" name="Status" data-bind="options: Statuses, optionsText: 'Text', optionsValue: 'Value', value: Status">
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_FPA_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                    @{
+    List<CustomActionModel> rowActions = new List<CustomActionModel>();
+
+    CustomActionModel releaseAction = new CustomActionModel
+    {
+        Title = "Release Commission",
+        DataBindAttributes = "value: CommissionIds, visible: !IsReleased",
+        IsPost = true
+    };
+
+    rowActions.Add(releaseAction);
+    
+                    }
+
+                    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+                    {
+                        ContainerAttributes = "visible: true",
+                        CustomRowActions = rowActions.Any() ? rowActions : null,
+                        TableId = "ReleaseCommissionTable",
+                        TemplateId = "ReleaseCommissionTableTemplate",
+                        CustomTableActions = new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "ReleaseCommission",
+                                Text = "Release Commission",
+                                DataBindAttributes = "click: ReleaseCommission"
+                            },
+                            new CustomActionModel
+                            {
+                                Title = "PrintVoucher",
+                                Text = "Print Voucher",
+                                DataBindAttributes = "click: PrintVoucher"
+                            }
+                        },
+                        TableColumns = new
+                        {
+                            PurchaseAgreementNumber = "PA No.",
+                            FullName = "Customer Name",
+                            LotDescription = "Lot Description",
+                            AgentName = "Agent Name",
+                            CollectionAmount = "Collection",
+                            ProjectedCommission = "Projected Commission",
+                            ShouldBeComm = "Should Be Comm",
+                            Released = "Released",
+                            ForReleaseThisCutOff = "For Release this Cutoff",
+                            Balance = "Balance"
+                        }
+                    })
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="dialog" id="commissionVoucherDialog" style="display: none;">
+        <div class="row" style="height: 100%">
+            <div class="col-lg-12" id="commissionVoucher">
+            </div>
+            <div class="col-lg-12">
+                <div class="buttons">
+                    <input type="button" id="releaseCommissionVoucher" class="primaryButton" value="Release Commission" />
+                    <input type="button" id="closeCommissionVoucher" class="primaryButton" value="Close" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+     
+    if (WebConfigApplicationSetting.GoLive)
+    {    
+    <script src="@Url.Content("~/ViewModels/Utilities/ReleaseCommissionViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Utilities/ReleaseCommissionViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    <script type="text/javascript">
+
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+        });
+
+    </script>
+}

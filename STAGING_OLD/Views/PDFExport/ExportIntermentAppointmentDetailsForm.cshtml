@@ -1,0 +1,306 @@
+﻿@model ForestLake.CoreLib.ViewModels.IntermentAppointmentDetailsViewModel
+
+@Styles.Render("~/Content/custom2.css")
+@Styles.Render("~/Content/interface.css")
+@{
+
+    Layout = null;
+}
+
+<!--Interment Appointment Details-->
+<div class="interment-details interment-details-div">
+    <div class="">
+        <div class="card-body">
+            <img src="~/Content/Images/logo.png" width="150" />
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="pull-left">
+                        <label class="text-black font-weight-bold m-0">Reference #:</label>
+                        <label class="text-primary font-weight-bold m-0">@Model.ReferenceNo</label>
+
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="pull-right">
+                        <label class="text-black font-weight-bold m-0">Status:</label>
+                        <label class="text-primary font-weight-bold m-0">@Model.StatusName</label>
+                    </div>
+                </div>
+            </div>
+            <hr class="casket-line" />
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Contract:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.PANo</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Lot:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.Lot</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Projects:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.ProjectDescription</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Balance:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.BalanceFormatted</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="row">
+                        <div class="col-lg-6 pr-0">
+                            <label class="font-weight-bold text-black m-0 mr-2">Appointment Date & Time:</label>
+                        </div>
+                        <div class="col-lg-6 pl-0">
+                            <label class="text-black m-0">@Model.AppointmentDateTime</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div v-show="IntermentFees.length > 0" class="row">
+                <div class="table-responsive mt-3 mb-3">
+                    <label class="m-0 font-weight-bold text-black">List of Interment Services</label>
+                    <table class="table table-bordered table-hover casket-border text-black">
+                        <thead>
+                            <tr class="text-center">
+                                <th>Interment Services</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @{
+                                foreach (var item in Model.IntermentFees)
+                                {
+                                    <tr>
+                                        <td>@item.NameOfFee</td>
+                                        <td class="text-right">@item.Amount.ToString("#,##0.00")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-1">
+                            <label class="font-weight-bold text-black m-0 mr-2">Note:</label>
+                        </div>
+                        <div class="col-lg-11">
+                            <label class="text-black m-0">@Model.Note</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="casket-line" />
+            <div class="row">
+                <div class="col">
+                    <label class="font-weight-bold text-primary m-0 mr-2">Deceased Information</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-5">
+                            <label class="font-weight-bold text-black m-0 mr-2">Name:</label>
+                        </div>
+                        <div class="col-lg-7">
+                            <label class="text-black m-0">@Model.NameOfDeceased</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <label class="font-weight-bold text-black m-0 mr-2">Date of Desired Interment:</label>
+                        </div>
+                        <div class="col-lg-5">
+                            <label class="text-black m-0">@Model.DateOfInterment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <label class="font-weight-bold text-black m-0 mr-2">Authorized Person:</label>
+                        </div>
+                        <div class="col-lg-5">
+                            <label class="text-black m-0">@Model.AuthorizedPerson</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-5">
+                            <label class="font-weight-bold text-black m-0 mr-2">Date of Birth:</label>
+                        </div>
+                        <div class="col-lg-7">
+                            <label class="text-black m-0">@Model.DateOfBirth</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <label class="font-weight-bold text-black m-0 mr-2">Date of Death:</label>
+                        </div>
+                        <div class="col-lg-5">
+                            <label class="text-black m-0">@Model.DateOfDeath</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Age:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.Age</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="casket-line" />
+            <div class="row">
+                <div class="col">
+                    <label class="font-weight-bold text-primary m-0 mr-2">Marble Details</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Epitaph:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.MarbleEpitaph</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Character:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.MarbleCharacter</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Message:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.MarbleMessage</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class=" mt-2 center">
+                        <div class="container">
+                            <div class="bg-marble center" id="marble">
+                                <div class="container">
+
+                                    <img class="marble-img" src="~/Content/Images/@String.Concat(Model.MarbleCharacter, ".png")" />
+                                    <div class="text-center">
+                                        <label class="marble-cursive m-0">@Model.MarbleEpitaph</label>
+                                    </div>
+                                    <div class="text-center">
+                                        <label class="marble-bold m-0">@Model.NameOfDeceased</label>
+                                    </div>
+                                    <div class="text-center">
+                                        <label class="marble-regular m-0">@Model.DateOfBirth - @Model.DateOfDeath</label>
+                                    </div>
+                                    <div class="text-center">
+                                        <label class="marble-cursive m-0">@Model.MarbleMessage</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="casket-line" />
+            <div class="row">
+                <div class="col">
+                    <label class="font-weight-bold text-primary m-0 mr-2">Funeral Home Details</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="font-weight-bold text-black m-0 mr-2">Name:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label class="text-black m-0">@Model.FuneralHomeName</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <label class="font-weight-bold text-black m-0 mr-2">Contact No:</label>
+                        </div>
+                        <div class="col-lg-8">
+                            <label class="text-black m-0">@Model.FuneralContactNo</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-1">
+                            <label class="font-weight-bold text-black m-0 mr-2">Address:</label>
+                        </div>
+                        <div class="col-lg-11">
+                            <label class="text-black m-0">@Model.FuneralContactNo</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

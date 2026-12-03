@@ -1,0 +1,118 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.Common.DialogSelectionModel
+
+<div id="@Model.DialogId" class="dialog" style="display: none;" data-model="@Model.ModelName">
+    <div class="dialogForm" style="font-size: 12px; padding: 20px; height: 100% !important;">
+        <div class="row" style="margin-bottom: 10px;">
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+            </div>
+            <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                <a class="btn btn-primary pull-right" data-toggle="collapse" href="#LotSelectionDialogQueryForm" aria-expanded="false" aria-controls="LotSelectionDialogQueryForm">Filter</a>
+
+            </div>
+        </div>
+        <div class="row collapse " id="LotSelectionDialogQueryForm">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                        <div class="form-group">
+                                            <label for="Fullname">Lot Description</label>
+                                            <input type="text" class="form-control" data-bind="value: Lot" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                        <div class="form-group">
+                                            <label>Phase</label>
+                                            <input type="text" class="form-control" data-bind="value: PhaseCode" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                        <div class="form-group">
+                                            <label>Sector</label>
+                                            <input type="text" class="form-control" data-bind="value: SectorCode" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                        <div class="form-group">
+                                            <label>Block</label>
+                                            <input type="text" class="form-control" data-bind="value: BlockCode" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                        <div class="form-group">
+                                            <label>Lot Class</label>
+                                            <input type="text" class="form-control" data-bind="value: LotClassCode" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="filter_body">
+                                    <div role="group" aria-label=".......">
+                                        <button class="btn btn-primary" data-toggle="collapse" data-target="#LotSelectionDialogQueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ADJUSTMENT_SEARCH_BUTTON")</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="height: 200px; overflow-x: scroll;">
+            <table class="table table-row" style="height:100%;">
+                <thead>
+                    <tr>
+                        <th style="text-align: center; width: 35%;">Lot Description</th>
+                        <th style="text-align: center; width: 25%;">NTP</th>
+
+                        <th style="text-align: center; width: 10%;">Phase</th>
+                        <th style="text-align: center; width: 10%;">Sector</th>
+                        <th style="text-align: center; width: 10%;">Block</th>
+                        <th style="text-align: center; width: 10%;">Lot Class</th>
+
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach: Lots">
+                    <tr>
+                        <td style="text-align: left; cursor: pointer; padding-left: 1em; padding-right: 1em;" data-bind="text: LotDescription, click: function () { return $root.Select($data); }"></td>
+                        <td style="text-align: right; cursor: pointer;" data-bind="text: NetTotalPrice.toCurrency(2, '.', ','), click: function () { return $root.Select($data); }"></td>
+
+                        <td style="text-align: left; cursor: pointer; padding-left: 1em; padding-right: 1em;" data-bind="text: PhaseCode, click: function () { return $root.Select($data); }"></td>
+                        <td style="text-align: left; cursor: pointer; padding-left: 1em; padding-right: 1em;" data-bind="text: SectorCode, click: function () { return $root.Select($data); }"></td>
+                        <td style="text-align: left; cursor: pointer; padding-left: 1em; padding-right: 1em;" data-bind="text: BlockCode, click: function () { return $root.Select($data); }"></td>
+                        <td style="text-align: left; cursor: pointer; padding-left: 1em; padding-right: 1em;" data-bind="text: LotClassCode, click: function () { return $root.Select($data); }"></td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row buttons" style="margin-top: 10px !important;">
+
+            <div class="col-lg-12">
+                <button type="button" class="btn btn-default btn-lg" data-bind="click: Cancel">Cancel</button>
+
+
+            </div>
+
+
+        </div>
+</div>
+
+</div>
+@if (ForestLake.PMS.Common.Web.Configurations.WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Shared/LotSelectionViewModel.min.js?v=" + ForestLake.PMS.Common.Web.Configurations.WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Shared/LotSelectionViewModel.js?v=" + ForestLake.PMS.Common.Web.Configurations.WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script> 
+}

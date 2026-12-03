@@ -1,0 +1,41 @@
+﻿
+@{
+    ViewBag.Title = "Regisration Success";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+
+<div class="signin-background pt-130">
+    <section class="container sign-body registration-success-outline">
+        <div class="center-sign">
+
+            <div class="panel panel-sign">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <i style="color:forestgreen;" class="fa fa-check-circle fa-10x"></i>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <h1 class="display-1 text-success">Registered!</h1>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <label style="font-size:20px;" class="text-primary"><i class="fas fa-info-circle"></i> Kindly use <b><i>@ViewBag.Username</i></b> as username for your login.</label>
+                        </div>
+                    </div>
+
+                    <br />
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <a href="~/Public/Login" class="btn btn-primary" name="redirectLoginPage">Go to Login Page <i class="fas fa-arrow-circle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

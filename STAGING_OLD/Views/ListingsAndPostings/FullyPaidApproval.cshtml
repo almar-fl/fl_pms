@@ -1,0 +1,250 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_LAP_FPA");
+    // Layout = "~/Views/Shared/PrivateLayout.cshtml";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+   
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+    
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+   
+    <div class="row text-left fieldset-body">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="PurchaseAgreementNumber">@Html.RenderStringResource("CAPTION_FPA_QUERY_PANO")</label>
+                                                <input type="text" class="form-control" placeholder="PA Number" name="PurchaseAgreementNumber" data-bind="value: PurchaseAgreementNumber" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="Surname">@Html.RenderStringResource("CAPTION_FPA_QUERY_SURNAME")</label>
+                                                <input type="text" class="form-control" placeholder="Surname" name="Surname" data-bind="value: Surname" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_FPA_QUERY_FIRST_NAME")</label>
+                                                <input type="text" class="form-control" placeholder="First Name" name="FirstName" data-bind="value: FirstName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_FPA_QUERY_MIDDLE_NAME")</label>
+                                                <input type="text" class="form-control" placeholder="Middle Name" name="MiddleName" data-bind="value: MiddleName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+
+                                            <div class="form-group">
+
+                                                <label for="Status">@Html.RenderStringResource("CAPTION_CONTRACT_ENTRY_QUERY_STATUS")</label>
+                                                <select class="form-control" name="Status" data-bind="options: Statuses, optionsText: 'Text', optionsValue: 'Value', value: Status"></select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    @*<div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+                                            <div class="btn-group" role="group" aria-label=".......">
+                                                <button class="btn btn-primary" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_FPA_SEARCH_BUTTON")</button>
+
+
+                                            </div>
+
+                                        </div>
+                                    </div>*@
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_FPA_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                    @{
+    List<CustomActionModel> rowActions = new List<CustomActionModel>();
+    if (ViewBag.PageModel.ElementBindings.Contains("FullyPaid"))
+    {
+        CustomActionModel postAction = new CustomActionModel
+        {
+            Title = "Post",
+            DataBindAttributes = "value: ComposedId, visible: !IsFullyPaid",
+            IsPost = true
+        };
+
+        rowActions.Add(postAction);
+    }
+
+    if (ViewBag.PageModel.ElementBindings.Contains("Print"))
+    {
+        CustomActionModel viewAction = new CustomActionModel
+        {
+            Title = "Print Record",
+            Icon = "viewIcon",
+            DataBindAttributes = "click: PrintRecord, visible: IsFullyPaid"
+        };
+        rowActions.Add(viewAction);
+    }
+                    }
+
+                    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+                    {
+                        ContainerAttributes = "visible: true",
+                        CustomRowActions = rowActions.Any() ? rowActions : null,
+                        CustomTableActions = ViewBag.PageModel.ElementBindings.Contains("FullyPaid") ? new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "Fully Paid",
+                                Text = "Fully Paid",
+                                DataBindAttributes = "click: FullyPaid"
+                            }
+                        } : null,
+                        TableId = "FullyPaidApprovalTable",
+                        TemplateId = "FullyPaidApprovalTableTemplate",
+                        TableColumns = new
+                        {
+                            CoNumber = "CO No.",
+                            CoDateToString = "CO Date",
+                            PurchaseAgreementNumber = "PA No.",
+                            FirstName = "First Name",
+                            Surname = "Surname",
+                            MiddleName = "Middle Name",
+                            Balance = "Outstanding Balance",
+                            Status = "Status"
+
+                        }
+                    })
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div data-model="PrintingFullyPaidModel" class="dialog" id="printFullyPaidMaintenance" style="display: none;">
+        <div class="well maintenance form-horizontal">
+            <div class="form-group">
+                <div class="col-lg-12 col-sm-12 col-xs-12 col-md-12">
+                    <label for="CoDate" class="col-sm-3 control-label" id="4"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_FP_CODATE")</label>
+                    <div class="col-sm-9">
+                        <input type="hidden" autofocus="autofocus" />
+                        <input type="text" class="form-control datetime_picker" id="CoDate" placeholder="MM/dd/yyyy" data-bind="value: CoDate, valueUpdate: 'afterkeydown'" required>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-lg-12 col-sm-12 col-xs-12 col-md-12">
+                    <label for="CoNumber" class="col-sm-3 control-label"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_FP_CONO")</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" id="CoNumber" data-bind="value: CoNumber">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 dialogFooter">
+                <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+                <button type="button" class="btn btn-primary" data-bind="click: Proceed">Proceed</button>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="dialog" id="fullyPaidPrinting" style="display: none;">
+        <div class="row" style="height: 100%">
+            <div class="col-lg-12" id="printFullyPaid">
+            </div>
+            <div class="col-lg-12">
+                <div class="buttons">
+                    <input type="button" id="closeFullyPaidPrinting" class="primaryButton" value="Close" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    if (WebConfigApplicationSetting.GoLive)
+    {    
+    <script src="@Url.Content("~/ViewModels/ListingsAndPostings/FullyPaidApprovalViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/ListingsAndPostings/FullyPaidApprovalViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    <script type="text/javascript">
+
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+            // $('.container').css('max-width', '100%').css('width', '100%');
+            //$('a[data-toggled]').on('click', function () {
+            //    var aHref = $(this);
+            //    var toggledValue = aHref.attr('data-toggled');
+            //    if (toggledValue == 'false') {
+            //        //aHref.text('Hide');
+            //        aHref.attr('data-toggled', true);
+            //        aHref.find("i.accord").switchClass("glyphicon-chevron-down", "glyphicon-chevron-down");
+            //    }
+            //    else {
+            //        //aHref.text('Show');
+            //        aHref.attr('data-toggled', false);
+            //        aHref.find("i.accord").switchClass("glyphicon-chevron-down", "glyphicon-chevron-down");
+            //    }
+
+            //});
+        });
+
+    </script>
+}

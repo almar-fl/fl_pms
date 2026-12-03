@@ -1,0 +1,83 @@
+﻿
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="metro4:init" content="false">
+    <title>Forest Lake Portal - @ViewBag.Title</title>
+
+    <link rel="stylesheet" href="~/Libraries/metro-ui/css/metro-all.css" />
+
+    @Scripts.Render("~/bundles/jquery")
+
+
+    @Styles.Render("~/libraries/leafletCSS")
+    @Styles.Render("~/libraries/owlCarouselCSS")
+    @Scripts.Render("~/scripts/imageViewer")
+    @Styles.Render("~/libraries/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+</head>
+<style>
+    body {
+        background-color: #e6fff5;
+    }
+</style>
+
+<body>
+
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+
+    @Scripts.Render("~/scripts/js")
+    @Scripts.Render("~/scripts/vue")
+    @Scripts.Render("~/scripts/linq")
+    @Scripts.Render("~/scripts/owlCarouselJS")
+    @Scripts.Render("~/scripts/leafletJS")
+    
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="/signalr/hubs"></script>
+
+    <script>
+        var holdOnOptions = {
+            theme: "sk-cube-grid",
+            message: 'Loading...',
+            backgroundColor: "#C6B7B7",
+            textColor: "white"
+        };
+
+        axios.interceptors.request.use(config => {
+            config.activity = Metro.activity.open({
+                type: 'simple',
+                overlayColor: '#f2f2f2',
+                overlayClickClose: false,
+                overlayAlpha: 0.6,
+                text: '<div class=\'mt-2 text-small\'>' + holdOnOptions.message + '</div>'
+            });
+
+            return config;
+        }, error => {
+            Metro.activity.close(error.config.activity);
+            return error;
+        });
+
+
+        axios.interceptors.response.use(response => {
+            Metro.activity.close(response.config.activity);
+            return response;
+        }, error => {
+            Metro.activity.close(error.config.activity);
+            return error;
+        });
+
+    </script>
+
+    @RenderSection("Scripts", required: false)
+
+
+</body>
+</html>

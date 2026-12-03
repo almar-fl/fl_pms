@@ -1,0 +1,7 @@
+﻿@{
+    var composedId = @ViewBag.ComposedId;
+}
+<div class="row">
+    <iframe id="iFrame" class="col-lg-12" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/AccountReceivables/DebitMemoEntryReport.aspx?parameter={0}", composedId))"></iframe>
+</div>
+

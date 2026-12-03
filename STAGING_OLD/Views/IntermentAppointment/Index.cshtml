@@ -1,0 +1,146 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Interment Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="intermentAppointmentModel ">
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
+                <div class="col">
+                    <h5 class="m-0 font-weight-bold text-primary">
+                        Interment Schedule
+                    </h5>
+                </div>
+                <div class="col">
+                    <button class="btn btn-primary pull-right font-weight-bold" v-on:click="RequestAppointment">
+                        <i class="fas fa-calendar-plus"></i>
+                        Request Schedule
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <nav>
+                <div class="nav nav-tabs nav-tabs" id="nav-tab" role="tablist">
+                    <a class="nav-item nav-link active font-weight-bolder" id="nav-home-tab" data-toggle="tab" href="#nav-myAppointment" role="tab" aria-controls="nav-home" aria-selected="true">My Schedules</a>
+                    @*<a class="nav-item nav-link font-weight-bolder" id="nav-profile-tab" data-toggle="tab" v-on:click="RequestAppointment" href="#nav-requestAppointment" role="tab" aria-controls="nav-profile" aria-selected="false">Request Appointment</a>*@
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active mt-2" id="nav-myAppointment" role="tabpanel" aria-labelledby="nav-home-tab">
+                    <div class="pull-right mb-2">
+                        <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetAppointmentList"></search-input>
+                    </div>
+
+                    <div class="pull-left mb-2">
+                        <div class="input-group">
+                            <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Reference No.</th>
+                                    <th class="text-center">Schedule Date & Time</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr v-for="item in Appointments">
+                                    <td>{{ item.ReferenceNo }}</td>
+                                    <td>{{ item.DateAndTimeOfAppointment }}</td>
+                                    <td>{{ item.Status.Name }}</td>
+                                    <td class="text-nowrap">
+                                        <button class="btn btn-primary" v-on:click="ViewAppointment(item)"><img src="~/Content/Images/view-appointment.png" width="40"></button>
+                                        <button class="btn btn-danger" v-if="item.IsCancelButtonShown" v-on:click="CancelAppointment(item)"><img src="~/Content/Images/cancel-appointment.png" width="40"></button>
+                                    </td>
+                                </tr>
+                                <tr v-if="Appointments.length == 0">
+                                    <td class="text-center" colspan="3">No records found in the database.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="tab-pane fade mt-2" id="nav-requestAppointment" role="tabpanel" aria-labelledby="nav-profile-tab">
+                    <div class="pull-right mb-2">
+                        <search-input v-model="RequestTableFilterModel.SearchTerm" v-on:search="GetRequestList"></search-input>
+                    </div>
+
+                    <div class="pull-left mb-2">
+                        <div class="input-group">
+                            <row-selector v-model="RequestTableFilterModel.NumberOfRows"></row-selector>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Purchase Agreement No.</th>
+                                    <th class="text-center">Lot</th>
+                                    <th class="text-center">Project</th>
+                                    <th class="text-center">Balance</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr v-for="item in RequestList">
+                                    <td>{{ item.PurchaseAgreementNumber }}</td>
+                                    <td>{{ item.LotDescription }}</td>
+                                    <td>{{ item.SiteLocation }}</td>
+                                    <td class="text-right">{{ item.BalanceFormatted }}</td>
+                                    <td class="text-center">
+                                        <p>
+                                            <button v-if="item.Balance == 0" v-on:click="RequestAppointment(item)" class="btn btn-primary"><img src="~/Content/Images/appointment.png" width="40"></button>
+                                            <a v-if="item.Balance > 0" href="#" class="btn btn-success"><img src="~/Content/Images/pay.png" width="40"></a>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr v-if="RequestList.length == 0">
+                                    <td class="text-center" colspan="5">No records found in the database.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table-pagination v-on:page-click="RequestTablePageClick" v-on:next-page="RequestTableNextPage" :totalrows="RequestTableFilterModel.TotalRows" :noofrows="RequestTableFilterModel.NumberOfRows" :pageindex="RequestTableFilterModel.PageIndex"></table-pagination>
+                        </div>
+                    </div>
+                </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var userPC = '@WebAuthObject.AuthenticatedUser.PC';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/ViewModels/IntermentAppointmentViewModel.min.js")" type="text/javascript"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/ViewModels/IntermentAppointmentViewModel.js")" type="text/javascript"></script>
+        }
+    }
+}

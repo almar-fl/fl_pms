@@ -1,0 +1,74 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_Classification");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+    @Html.Partial("Private/Filter")
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+    {
+        AddButtonAttributes = "click: Add",
+        ContainerAttributes = "visible: true",
+        DeleteButtonAttributes = "click: Delete",
+        EditButtonAttributes = "click: Edit",
+        HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+        HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+        TableId = "ClassificationTable",
+        TemplateId = "ClassificationTableTemplate",
+        TableColumns = new
+        {
+            Code = "Code",
+            Description = "Description"
+        }
+    })
+    <div data-model="MaintenanceModel" class="dialog" id="ClassificationMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_Classification_MAINTENANCE_CODE")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: Code" required/>
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_Classification_MAINTENANCE_DESCRIPTION")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: Description" required/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_Classification_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/ClassificationViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/ClassificationViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

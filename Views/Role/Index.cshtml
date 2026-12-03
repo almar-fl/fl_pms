@@ -1,0 +1,11 @@
+﻿@using ForestLake.PMS.Web.Extensions
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ROLE_INDEX");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+<div class="jumbotron">
+    <div class="container">
+        <h2>@Html.RenderStringResource("MESSAGE_ROLE_INDEX_HEADER")</h2>
+        <p>@Html.RenderStringResource("MESSAGE_ROLE_INDEX_CONTENT")</p>
+    </div>
+</div>

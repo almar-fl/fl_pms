@@ -1,0 +1,90 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Contract Adjustment Dashboard";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null)
+{
+
+    @section highStocks
+    {
+        @Scripts.Render("~/bundles/highstock")
+    }
+    
+
+    <div data-model="ContractAdjustmentModel">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-1">
+                    <label>Date From:</label>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" id="dateFrom" name="dateFrom" class="text-left datetime_picker"
+                        placeholder="MM/dd/yyyy" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'"
+                        required />
+                </div>
+                <div class="col-lg-1">
+                    <label>Date To:</label>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" id="dateTo" name="dateTo" class="text-left datetime_picker" placeholder="MM/dd/yyyy"
+                        data-bind="value: DateTo, valueUpdate: 'afterkeydown'" required />
+                </div>
+                <div class="col-lg-2">
+                    <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                </div>
+            </div>
+        </div>
+        <div class="row" data-bind="visible: IsDashboardLoaded">
+            <div class="col-lg-12">
+                <div class="col-lg-3">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Items
+                                </th>
+                                <th>No.
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: DashboardDetails">
+                            <tr>
+                                <td data-bind="text:ContractAdjustmentItem" style="text-align: left"></td>
+                                <td data-bind="text:NumberOfContractAdjusmentToString"></td>
+                            </tr>
+                        </tbody>
+                        <tfoot data-bind="visible: HasNoData">
+                            <tr>
+                                <td colspan="2" style="text-align: center">No data found.
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="col-lg-9">
+                    <div id="contractAdjustmentDashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/ContractAdjustmentDashboardViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/ContractAdjustmentDashboardViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+
+    <script type="text/javascript">
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66'});
+        });
+
+    </script>
+}

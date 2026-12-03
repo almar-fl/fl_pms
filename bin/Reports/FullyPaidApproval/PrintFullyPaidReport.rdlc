@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Textbox Name="Textbox6">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!ProspectName.Value</Value>
+                <Style>
+                  <FontStyle>Italic</FontStyle>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontSize>16pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+              <LineHeight>11.33pt</LineHeight>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox6</rd:DefaultName>
+        <Top>11.60119cm</Top>
+        <Left>3.00249cm</Left>
+        <Height>0.86458cm</Height>
+        <Width>15.78208cm</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox7">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!PurchaseAgreementNumber.Value</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+              <LineHeight>11.33pt</LineHeight>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>14.02477cm</Top>
+        <Left>7.89729cm</Left>
+        <Height>0.6cm</Height>
+        <Width>2.56933cm</Width>
+        <ZIndex>1</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox8">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Label>Day</Label>
+                <Value>=Day(Today)</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+              <TextRun>
+                <Value>=switch(int(Day(Today) mod 10)=1,"st",int(Day(Today) mod 10) = 2,"nd",int(Day(Today) mod 10) = 3,"rd",true,"th")</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+              <LineHeight>11.33pt</LineHeight>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>20.0102cm</Top>
+        <Left>6.6458cm</Left>
+        <Height>0.52062cm</Height>
+        <Width>1.86091cm</Width>
+        <ZIndex>2</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox9">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Label>Month</Label>
+                <Value>=CDate(Today).ToString("MMM")</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+              <TextRun>
+                <Value> - </Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                </Style>
+              </TextRun>
+              <TextRun>
+                <Label>Year</Label>
+                <Value>=Year(Today)</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+              <LineHeight>11.33pt</LineHeight>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>20.0102cm</Top>
+        <Left>9.76788cm</Left>
+        <Height>0.52062cm</Height>
+        <Width>2.53278cm</Width>
+        <ZIndex>3</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox10">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!ProjectAddress.Value</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Left</TextAlign>
+              <LineHeight>11.33pt</LineHeight>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>20.0102cm</Top>
+        <Left>13.4cm</Left>
+        <Height>0.52062cm</Height>
+        <Width>5.45301cm</Width>
+        <ZIndex>4</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox11">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!ParkManager.Value</Value>
+                <Style>
+                  <FontFamily>Arial Narrow</FontFamily>
+                  <FontSize>11pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+              <LineHeight>11.33pt</LineHeight>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>20.65cm</Top>
+        <Left>11.07437cm</Left>
+        <Height>0.59091cm</Height>
+        <Width>7.7102cm</Width>
+        <ZIndex>5</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+    </ReportItems>
+    <Height>9.19401in</Height>
+    <Style />
+  </Body>
+  <Width>7.42245in</Width>
+  <Page>
+    <PageHeight>13in</PageHeight>
+    <Style />
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="ForestLakePMSWeb">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>9e9839d4-0c7d-4c62-8970-1355ad310cf6</rd:DataSourceID>
+    </DataSource>
+    <DataSource Name="ForestLakePMSInfrastructureSqlServicesImplementations">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>5370c402-7f64-4a75-bcb3-2f88ad29052a</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="PrintFullyPaid">
+      <Query>
+        <DataSourceName>ForestLakePMSInfrastructureSqlServicesImplementations</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="CONumber">
+          <DataField>CONumber</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProspectName">
+          <DataField>ProspectName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PurchaseAgreementNumber">
+          <DataField>PurchaseAgreementNumber</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="LotDescription">
+          <DataField>LotDescription</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProjectAddress">
+          <DataField>ProjectAddress</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ParkManager">
+          <DataField>ParkManager</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>ForestLake.PMS.Infrastructure.Sql.Services.Implementations</rd:DataSetName>
+        <rd:TableName>ReportingService</rd:TableName>
+        <rd:ObjectDataSourceSelectMethod>GetFullyPaidData</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceSelectMethodSignature>System.Collections.Generic.IEnumerable`1[ForestLake.PMS.Domain.Models.Entities.Report.FullyPaidPrinting] GetFullyPaidData(System.String, System.String)</rd:ObjectDataSourceSelectMethodSignature>
+        <rd:ObjectDataSourceType>ForestLake.PMS.Infrastructure.Sql.Services.Implementations.ReportingService, ForestLake.PMS.Infrastructure.Sql, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportParameters>
+    <ReportParameter Name="Project">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <EmbeddedImages>
+    <EmbeddedImage Name="logo">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAAAHIAAABoCAIAAACi8jPXAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAADhtSURBVHhe7Z0HfFRF9/fPTUJLz+6mUQRUUAEfey+oQNpuNoUqkARI77vpoYTepWPoVZBepQcpitJ7FTCEnkAoCSE9O+9v7mxCQEAE9H18Pv/zGce5c+fOnfnOmTNnZncDsf9lMTBWxlg5YxVyGrEQpJFZWhlw+ZzlfxirYApqJXJAurogv4CxQsaKqt16bnz/Z7A+IREBGigRI12lv1WJ5yP/M1j/OJdL7xrOZRb8vP3KjDnH+oz8Oaz3j37BK9T+S126LvoieqVPn03dx+zWrfx97LXSA8Yn/k9bK6UKhDFRxK4evL125vGewevatJzxUuORFuZJRKFEgUQ9iALk0JWoc2VOIDUbVnfUvthiliNqeC7yb8daNXnzs4q2jzkQ89mMJg6DTEhHFEQUThRG1E0OQOknc+xO5C9fIg24CHK65/aujBUbK3tm+VdjNWroyTubw9e5vPiNJcXKyghwIg6R9TSUTGJJipDhAmJHOeasJQ4aoYtEncgq1fRIwRZR4bPLv1tbC9mVcYeiG4624AQxqUEzVLIcQI1m0gcbyGMftT9GbU+S/wXyO8fTX2VIzeaQVe/Kwl1IEmTbc4VdePFbY73PLP9irDmlJ70Xvkkx8kzvKpnoqOk88j4s6e5IA5k0ktE3jEYxGsdoBKPhjIbI8SAm6Yp4MeVgoq9lrNDrDmSipx23l8kVPwev4L8Kq5jUDyzHD1xCeM6d8kttF75NmNrQ0yip4Qz6OouDG80IQJEYxGgwo2FyQHqgnIm4H6MBcvj8RwnaynUWoRM1H+WUV3FGrh87BRH++OonlX+rtg76JYCi+aJkPZw0R6gXk4BvaCXB/ozS5ARyEIvQ8TS9MpuaTKfG6aQYQjX1MlAY2e4kdacx
+hyKMVRuZYgfx9GT/dVh5P4/f2m4/2ARrkcN4irpBY+VpDpRgB6zQx75yDG2FhiIAbu9yUgwl8iZqx6c8pr9xvYJX4E9mkRS4rtWGC7PusnMyzSJmEFif0iD8l2A1FLHrtyouXCs9fS5/99n8vafzd/2W/2t22fECdoGxu8ZSlTLi11AKJothFHyTM4UBBTiBtXrATJftgDScSVHXSYIJ5jQlgVI4WFIASXDFZK/LNII+m9gk/UhKKTsrA8U2DGSfRv4xrMbZJP/PmK5gd4/e2jbtyODQVZ4us5t9PKXxG2PrNR1q9fIw67oDLF4YbNFitONn01/suuyTAT8Gbb48R0bMxW/eBzCp2mOwpBLAQUPF3BcoEYAYAQmsUVi+hjDJfYdsSTHf4QPwZUrijm03khD4vkCiQEnARc1+y1rmlu/HPs3At7ng+0dT8Mec++Qf1lZja8rYtfnHh3l9975TWg2s4HzZiSTjmh5OZlFyAjHyg2WvPpRqJtH7U1+efKB3dvmPn3zzkk069auAnkoA2lu2pFXaKowAcpCAwZW5S80WyzRBkLOTmUJbkSOz5hYWahtIEvxcpLtQx8UfVrArMtmnsQP/H4zAr1eXen73ulkyZydFklksmerJNJpMEMLJJJJqxVKNWDIDZZANJ9OYSn8eIKLpjfH2lgl1Pt/B5z6YQiVBUHBEGpYUfIVtRQymCDAR0Tfoi6306nxSjiTz3lQjlcxSqGaqZKqXpCiSsPph/LBNgJWQTYRJBG26MtXY4r8u/zTWZWdGOgw0w+ayTjLV0HOIEpRR1kdkmiZRjWQyS5JqJSOQSSJRHBGW7BjZMgrljaeaA8jnJHdLoZuACIII/Q1GhRWs+xmor4GnYQeGGvgYYFkD4qQSismnsBsUep3CcqnzBeqaxYP2EL21lCxS5D0CdDmMRp3SY0+cU3zwt7xtuy4tX/vbrBWnJ2/Kmn3oZsaFwkNlLNvYpYfJP2pb92SvUPUnbDFr6KVa
+0RIYmcST80T6zxJq/RO1O07+mdTjIoVcptArFHSJelygzmeowwkJivbmcqnuJLIcRO77qfMlKfA6xzRQRgmIfeQYQagtLpHgNsEAxwu21egPIAdkEYP1SO6TcRuCfEF/BJPAWpnGpwX096PpDb1nvNVisKJeWh2bBKoZTWbxVCuJHPrWeGGA7Zczm007kVbGbhj7dr/8c9pqYIWdlr0PXTOPk9DEmin02iIKvsz7CVWaxOhbeV8EWFjcsTUS2ySEMTyH75qgfUl3sYPiCIRigp0I0FauoTLTXnIAWQShyMgUJgIlRSZe2p9JSIApiAuseAXqfHmqbG1D5SWu0iYY7S+mS6gcYI5wGUORm91LDLnGHlaTfw7r6ds7VQNMMOA1oiVMfPsx5HWc/H6noIsUfInCr0qJd/gKA4gIfOZWLjgAjQ4PZhJycAuxrF9SWuWsBx2hm1UEsYgBHxLI4XcNPEZh5IA40l0ypddX0ps/0KfbyGUnqXdLXgfIfSe9OAXTX3YJoJ5JZJlG1gPJordUO4nMYIvgP3SRTEK5RZKC5HVPT5suzTL2sJr8c1hXnUznJhIGVMdXJ7QSaxF3AOLINI7MEsm8L7XZRT2LOU3oL5QIQJEWQUxeEcvWUxIKiACICLglsHKOleqMNAoAMWIUEHcRq8bwDSvH9LVEAfCuZKsdLFFb7h4ov6EOv1PwbYq5S/pCisqXwm9Qj0v0+TZyGknYMWP9NIGtl72U2ScHGHtYTf4mrA9Ym7Jb7MKQX7pjHagRw5d4rPjwojDm2N7w9QqTC2ux7FRZDKSX55HvCc4FWgm1BVMkQBmYRMAtwQsBaQRwlFnzNGKUT6qgFLkY8sFRgEaMgMwG4+W9FrBiOiNAPbGRhfYFkGkk+V7gZwvCHMtv5yYII41MPPv2D1ydubfbnWok0fYbc429rCbPHauhGtKKM3d+St+f0nn+F2+OrgdLbxYhmcFLhdmC+w0dQQiVfckQvkRI0GXMLHQS
+tiyYPvmVg4CKIVRHJtJYrKoyhQojISY+zEWPq1K9CdRiLb8EGsS4BaCIhdnVHpLqTSS74VLtNL4Qwckzvvdr3gbniZLrPtTJzxnAEUy7ZdFnm6Uvtksfr5ecR/GTbwmq6keaBW8ylmfsbjX5u4zAoVvrozO8Gw614MooH2dwlQyXpDiqM5DsRknO47nKNEgn5QgyT5N4MehOsCQBMeB25V5UdCG3pwgCrmAHmkiLdQY56DYCwMEOABxAex4m+Gf8uDqA3s+glHKeD/dLYIUKpxh44Xg4s8UUdIO65kj+V8nrGH2wTnKCcUBLukiwsM2+p8QS3oBhBqo3FuZCRt9V3kGIzxQ606eTmq4/N/W24bSx25U69RyxGmu8WLxPv9nHfoAZbx8CRhX6GC3ZjaL3NlD7sxR+m5LLuNakMurJKLFMis4jzyPUYDI2ORJ8Rq4IGIl4qcct47kUgqApYgTkgCBoAjQYoTakEX+6Sd4poc+YCp3JfDSFFXC9A3owRUm8sSe3yzzgWU5cTkDHkUiskLzPUgMsXLAJ/tRoDn8XvD0TbEzQJFgJ6IcwHe2NZNG7N0Y1nHVisPyBrlGes7Yezd30/sS6/KOkKG49eWv0VG+apD1M8SVcxYBJmEtZ0YwujshBh5vOklsPI+tHNsNJX34PJXouVFUE5AglBRexuCeW0Stz5cdBBAoVRa+upPA8/qLe8otESZAFX7wLCTwuasBdGTHni3TPMnpxugwxkHzPkOsOonawp7KHAKAIeAsshtgNy8e1eF3vHT0qKk+F/hLWP7q9Qoz5eWVn3ptUF+pZI1HebmIn2pu+3I+mc5Mvpi3aLewjOiN65X6A3llHLZaCqWSdJKuD3NbPd3HcKA8W4ik8IhCAlMAhbCvipHJ65Tu5e+iqH9+qfXWQz3fcAj48gjfiEaQR8CDqxFwRt1CDqFmAxmAjHVtMDsP5KWLDOeR/SWowUaqDLW8SYafLvRfMJ9g0fjpTeR7mT7Bv
+6y7PFCgej1XwehTNB6X35i6Y9XCeamJXGkGmfcjrN76Agg56JWiiD2i6UFWkw2/JPgA/rOP2lAcYVuhCD2o4nTRHpdgSo8LiEfQWJhJpjBCelSvhl2mlfLPPnwXTjlKdNPK9xPURL4JvC93Eg3g7Lqv0FFgBHZcIAiuqEoV7MSlJXvc/WkXkSY7fCn2niDwKukadz5H2JA9tf5M8DkkfbaaXZso6BBUOpdjt7WUShr9mBIrY5RM3N675fdK3e/sM2B4z5cigBafGrs+ctSdn1Yn8H5oOVELX4DyZRnCr2uqAUUkFF3QMrUcTBRFcYrPoc0y2Uxh8zDjEGPyucg4UFuuGHxZr8j7FC4uAZ4UlQZ2oBHGvcnp5jmxJ8Xhnsh5CXa4gXwI4EOxr4O4toIhnEXN8sqoCK8ogXdUqJAR6bmEM5Dyaf0z79o9cLWCp8F4khvOZJyEhPt0RnnWnk/Kpmx/12hUgQD0h1sKtl+YlbezYMr2pKrGmGaiBAjoPIygfQVklUv2+ljUi+FIu/GQY+6qlhkM08BiNRusFVnRvCJNeXybJZkvmiAdlz5GvA2JmiYO7UProZ15ecEGMNBKoBGtRC3HiB6etG1n1l0Jv89NVUUboIDCJ8ohFY8Qt5CMTiar2iAQej82TuPp3IfOhFFpgVAuxSIJjfBH2CFKvMj5aqdi/GSjgNJnJrvf26/MErz/Hmlmwu+uyz82xdRPmGb0VFETgJqbyVqDsJANNKGmP840mWoNBRtOFIgjVQIw+yJ2U/M9JzeaR/Tiq2YdqpJBpIm8cFjp+DBgq88LgYXYnUpfr/DRAVCUQoLcfra9cQ7rzU76uV7lC4a54EQKKIQimIge3oKTiUp7yPI2qoHTAhN3UZ5vIsg9/te1wCrjC2y+PHy+DytsdI+tBZDWYHMdS/XRq8C18L6opfz8hYqtXObsjoD0Kq9Ge7sle+foIZ2PfxBqt45tl6/5k3Ydq96QaCbInLy/9/G5nMksm
+5QwKzpUwsAIr2l29V1VptBWdQbcTKij4FgVdp245UscsqfMF6pjFP/hrtohqxOO9XJ09j/GDKBTG46j2G0beJ+Q3Yjh7kGkC+WYavXfAQuVAKQojgRdhp4SnEJCDACuBwriEKQi7Q76n6NMf6IXx3EoCqJRELVZTTAHewj8bx3tRGFjRo483VE4muLFwjfmU4i7tK2NtbrH9Atqf2Nbc0uPNRiiEG2w3hN5cTepD1P2SFJZLCXkUf4eCr1P3q+SXRf7nqd1JyXWH1HQhuR6hsELSFXGg6BICWo+OoTNVZKsUFpfQEfQfioCmw9rCeIlJh4AcwOVND6euV7gtQ47oZMwtsoJOdZYkP8lUR67HeKa4i8dFDSKNhCCCWQxPS1dIITeow1lSH6TPN3NnuVaqrO+wNhHkOJ4+3kb+OXxsYA3AVG4/NgV8rqD+kMvU5Hvuftl/Q1aD+AzjH6r7k21KzZStftmlpzg4w2ONwJR9cZjRUjd6cQ71uE0Jcv/RODRxrBxkE25c6zHlYcUHyE1BT4AM7RA0heKIiYlLJJAjOoz8KrIYCb8rhIkclifFlRJ8gIgb9CGmeRdymMJnK7DiKTQAfcb6y3HLruV7W3mFKIANVXIppZZSIh4vosBrGG+pwxmp5a/S++up+UJSjZLM+5MZOMJJktcAmJpayeQ0UWq5g/yu8kpQP5qN9qCpooW4RCaYCrJ4FxqQUkoJBfwg3PcwP/+uBb5+9O6UF/bdWgd0D8UqLEBJ+9nvYvbBXNr1I2yEFQOp3jj49tRyL38NUOIFCHg3QpWmIEaDRAAyNEvkII3CgmxVo0UTxUr99mreT9gTi36k+oYUg/mZMbfjXanxXPpiN7XcRs1WU4sV1Hy2bMdD5KO5YMCi+tOo7mRSfMM9AZuh3Cya9+OHe/yThThurzGva/XGLpnsx5L9RGq6mD7dIbU+IHW6QBG3eQPQSAQBVDSparzRU0xN2Fm0WRRDgG6J02FoFUL4Fao3
+nrfqlYnK62UnqrACZfVTEiQz3xruyC0ATCr6hjkCUwIL6yupJnKHWZAS7RDswBQJwVrMdDHZUQY5SHCPpzLI84ufmfaR95FIv76QyKvyc3w49vAQYMXwdgR+YkDmyeYfTmzy8YSXuZZBVQO4WW++THpnNTVfym3UO2sJ6XdX0ftr+CB9tIW8DvIjAp9TFJxDUTcp7i5fu+GWYv+KQUWbgQwKgTQaKXqEvRZsBYLcL/RU0h4kxSAy0VGrnTTIwFVKPCsCHkcOZmpSgVR/BF/D52QOr66t9z5i3JPzQ8DSr0zhMKF76BX0Ak67TiLkhEmf7OTmT8BCQNVII4jGIRZ80Uqk0VAkUAw5mGJQBJGDW6KMOKXHg12yqPkSajSDHIeRzQCqk8Lfxb1XsVr6U9KvnbGVW31mIPfh5C3ji9/xSsT0xEtFq1AzArqK0Yor5wnRfygXSspt4xZTpmYsL4YfmWLIhULgbnIJvblQbgYU62uqMYRCCoxYUQ+GBNoqrDbS3zL6YAXXv4EHIqtjNc799AMJimQT9EQ5lj7cQB77yesE3y/5nuXDjjW6VwW33wKNaJbgKxLiyA53QRAtE4iRg46JziAWCERnRJ+x6UJVCHhKX06RxRSST76n6c0VUm2YLUyazvTplNcO3lzYefanwpkD7s9+Mp7FoE7EopOorXcF+Ryn+lOkt3dwhwRTAXdhmrH4YJbwcTXwBog3ym83NhW3MPERkI4toHqT5GmBTUoQ/wZNh0zqW8FfhLvoUdV2YDyjiYwCMsm6JzfZG7NnP2Bby4btjBR73leX88MLrIai26gIsRgWgQwxMhHQJQTcFVgRC3aIq8qg9SIW+UiIW6iwRzapT3HEuAW/RxRD91BMhMBseXsun8XZ9TKphUkjvOMAqt2XNMekXgb+eM8KirvD3ZJPf6QGY/nibjWCwm9LUFK8ZaiBtxCvQBCVV7UKDRZvR0JsbZHuXUYvpvOPs8S5KnbSCSV8cwWOgibs
+KRZtAMVQhedIrbfInkk3entGvdvs6n1Yf7o0vwYct67c5CeV8dbgTXgxZhOaApR4PdIyET7+otsCKIoNllUAaRRAi3ELCVwiiJICKypBbRjkhCJ6bzXVhGcaTC138kzxLIIoA6OBTqIP4TlUG64x7Ds2CFDVbhL24Mq0GtzIhpHVBHKeSnZwy3vLVjhAMkukVxZSWD5XVTRJqAXejpmE/R7SaMxnuygqnzcDabxFtBkJ0bYP4IF0lTjT7tRgOiVWgCbfi8P/Ex3vVUjdM8ljJ706m/vvvCUB9Hq604H8TSB5nxEIWNKGt7sLKUejdr4LRD/xGgTRW0BBm+Ak6wsp6DaftshBLJrOlUJuOsojXxRGQE9Eo5EDu4bhQW/DrpIKOihIYS8/geLK+FRAGTwOrQFTBKQFa/tB8oIpG1k8VTuRVl8bs+TEmI7ff/HmiAZ1+1g59bV8e/QLrw2wx92XFvKei48awUjEIqCFoBN+nShGar6cVy5eKspAXdA7/wvyR1Xy5s2qt4T9a3KR1O0ydT5NLjvo9cXUeDqpRkr8azjiSyHdyTpB6rZanXl3l0BZHWu5Ztab3DZ3I5NASXOc6znehBcj4H1oDQxTaC613k7WI6jNEX5XJsULCIjghUsQFGeXQpFFAQQwghriqcDzfJPGLaY/P1trOI/CbxonKZ5FeaAXkxGZqeX0+UZ5WwygIu5M705vWsHEJ8kFeRVnz9/9ObNgRwE7f/D6UlUiFhl6ZwPFF/A3gqPwgdB+pNHIsUzyPSIf6OipwzluduDtRt/mO9duV6nDKcl+GB9C/jlgEP9CxktTyLYf9wT4l+gxG2SzzidNBHdXXx3rELOx3a7sldXX/PuMwNi98dxmye4U/L62pympiFLL8FYp8qbkcYhe/o5qwA3sTDbjKK6QAwIFBIEM7UPTkZZNFTSdt1joKTIBCGnEkTfICk4l6CD0kN5Yzc+TUBVuYdgwy5DAg3gkOp9a7ZFPkqCk0FAd
+mYbLjoEf9dkZKTe5rHKlvSebzkz+aFQjbKZrDiXnKdRwFjVfTP9ZQW+spP+s4q7YW6vJcQL3hExCJPM+1HAG2Q4ls55kmiyDw9ISSGahlecSgCg8SwSQiSOLNHptrL3P/Pf7/9x90+Xp18uPGV/MxdiY+4xAiSGvZ0ZHbsVgKbBEhFONfmQ1hCwGyK8M5o6kdX/pwy1ib2o8chfKiDSUC5u8XkX0xmaKLeRohPbBCPSHUZPTfcrJWXwuhNHuIjVdjgf5qgI1F9z5snNO+uJnavE9WfaSp5h8OO31/UcjD4bWjDbBg1Isbc1dLrcZWEvkzoiEUV/yyn9f9Nuo6NXaLye9+s7Y+s79zC2TyCrFhIckU7uUGrap3GU0gdcINYqRLGJM7OJr2CXVskmoBZqm4RyrmY6ajFG+NbbBF1Oa+C9tFbZKM3BH+IIz4365sSKn9Dhj+eJdD5X7sMpx8drMSZ2Xfdp0pLJBP+vG/WwbDVI1GVbXvpc572E3emsT7z/mFDCBAgJgCf1CGMeo21k+AO9kgDXXVvGdHCSgj3gK01lWN05WNYwCb1H3a5LPSfLYK324iRpN44c43GbB4KIY1DmATCKkgb+GlrCbG89O5arkT46DrbLL5d035yhQIi79w9dRDcUs51bF2TP5O/ZdW70/Z83+a+v2X9tw5Prm/ddWfZLeVEzNVyc47c6dd+TaplM3fll0ZngdLKEwrN3py9mvXS39+Vb56UJ2uUoNn1D+iFVI4ZWyw1mFey4W7rtUdOx6xbkNF6ZhwHk/sbFZRAFXKbWiyjfgdhAxLsEOu28otWkCdb3MiesKKfA6hV3j3wtSH6Q6mAryLEZVlsmkgDUAKcxxsRZBMaHIwaRMMbGNr8m/YhZAlkmmp4v5UjBtb18+jTrSR9OaV7DboqFPLbMPp/FPUIJI2bvOxbK9InPp0ZGY+Hy9iqFZZ/uKzKeQB7A+bkxW/D7+vXEv8K+iAEE8KcZyy4VQfxY5Tyan
+yeQ4iZzTySwBu3V+QGOVRvXS+UEqN1joQOXhtwTvGtZK2AEgDiKzMLLQ0ctD7T6Z2qTbatdZhwYdvPlDwLIvuV2D+5lqeix/Gxowde9APmO+puB1Pn9RfaqUWgh/Nrtwf6P+5vy8OIjGHUkRN8IXu4kcx6G1L5b9Iuc99EV/8vb7lqzK0ohFeFBuVpxenzW5T0YXr1kfvje2SfMRTrYpZja9TGyTzWySTG1TzWzjTW2TJP6NIHAMINNoM7v4mnY60/o9rRv3V5kAN1B2J5vkWsGr3Ppu9h/xc8Si02M3XZq78+rSa6WHSvh0g4nk0nn+51x//aj+YOvrFSeQM3VXGgf9NfXdESbKPJn8sSMip7z9d/wsCUPVafVXuK5gdz4a24i/ojv5LvtI/v32o+QhcKrLA1ifVAzsTn7F1eulp4/f3Hr4RsbRmxlHcjcevrHh2I3Nu3JWvjmqLm9cAH3+3SvH8leeuJlxueDQojNDTTDfMf39KPGnDn/2S8gyz1lyn/3ok2mvlLFbyJqxdwA3Av40/kiyKPSM0icjgKt/AH008zVQvlF0tl6/OjwnmMYdTTAWeip5SqyPl/G747l/143qD7POZWJtYf03BQvtM08wOXRnlch8lJSzmx+MeZFjDaSoTe1E5sx9g7gZCaVJJ/qLnGeUeUdGCj/0ramNMUtO5G6x1PNhM0mijNz5xkJ/ppgPleeOlTdif26GRarsOcfTpmz+zS/Mr5bjX+F7qq703rSXyit/XPEouXz3yAu9anOs4TTrpHHpWHhsDHckI2nRucki5xll24VFtbHuh9I70xsB65Yzc/n62YNUg2tdKD9oLPRU8rdoa2FF7rtjX+B2IJSG7ItBTk7Rsfp9zPla14Vif+xY3cd8qPx8cRl3n4OoTi86mrdBZG48+x3vdjgty5whcp5R9l9ebZ7ItfXt9IZoUsbxmVwVgui1b50L/2zgHy9/C1ZI0Ao1xxpM3Td44PJQ9tpa/GsWfG+z
+JHO0XARu5iNl8JYo8aGI+4K3yvlf/+Cy99Ka2vIuaPG5p/+xRHU5cnWDFWZVd3pvUlMM8+ZTs/lLu9BHc5oY5G+vP7X8XVjH7UrkJ9/dyGPeh7jc9NsMbhb9yCLV9ERBhlwE+6I/CrchZYa8z8a9zMvH0oLMkVX55+/ud+xnhp4vypwkZz6r7MlZbdGbq6d2+ee43JG1hH803Z3azHvjj7+x+0vyd2FdcnoMdgSwU5/ObI7LRXu+4V6qH70yyj6P/SYXeSTWXy4vN8ezYfTiRPvcCvFZJs+/U3H+tRFKGJbvM9N55tMLrw2y/vxME9jWEOq1KxSXR69t4ufQQdRh5aePaN6Tyt+FdWPWzBrYlQVh5N/B5ZydA/kOqgN9Mv21cn7y9Lifk0at1PC9QwQNPqSXMwzMwAsbWMFn2HEG0+yzwow8q0za2wv7FCmJNuV8j8vM2zsd+5iizZ3WQnmf8meZQv4urBlZc82ANYy6rnbH5Xd7BnPD2p7a8umG9Ur8YZ+HSNadPc69asIuNxqryC574Ou4Br8FrTBJB+yJli+fVcJWqdHCxhNtr1ecxeXNwsymA62B1Ws1DNd/pbYuPT3OFPMrhtJ2RuFy4f7h3M3uQqEbhROKRj+wmzROzNQ1HdExPDv3zAiRU10G/BgKrKE/tjVeP6Xwd5UYct+dUB+1BW5WG3PYjY8nNEA7vVdii/VfiXX4jmh+DhBPC87x5eX7PUPEBmnAXu5vVUGsFOPlsdwMZWoNdCx0s9dDXQX+cxk/Ui+G7XuWScpfdzB3o2WSZJJCGderPP+y9t99gInSYcUz1v+3YQ3fqIEnZNnX5PidX3H5A3AAawANPxgvCtxPVqQrui/7EmXen9H0ekXWvWyj8IusvD1WetMmE+sWPJsDBNFntMP4fbGoRWm131SkrO8Ms9Bp1WePd6v/VP4mrMWt5rfAXG41q1m5fIL36+Wl/PAlkIYfSBQl7heObNGxCfDG6w+xPpy3uTKz
+Oleexm7tk4kv1UozOVtyROQ+nZwvOOg8wFTqSeuzq36sxuufe3gwmv3FwhbP+Meb/hasvxXsdupXE8OefqyPyLl893C9/nXgygw+GCtnoA8PqEO5br0X3K8t15caM+5jek8SN3aGR7z+SlWxp5GhP4dj9oT/BENvPDATcihnfU0dvT7jhRL5cOep5W/BOv1QH/S88XhFTrn4ozIwVPmfpb+M9SHmxy5yBpA9eJJfUJ6dU8oPAB8vq05PxjZh9JGBxutH0H+YoCQvfLHggGM/i8ZTHK5XnOO5slMs5G755RYjbey+qXW5QjjXTyl/B9ZijxncAvTae9+paI8FHvQ19VjnLespmFbH8eRo2JWCw6o+1CNDfEsf8oTPohifH4Vlt7Uz3zNNpnU3FhpvVMMK6Tr/C0qmPXlbjddPJc8f6y/Zy2rqqdEo+0ulwus0Nnrk1gT4rT5Lv5CX+OqfO6GACCJdFT9KilunN2n+bYOSyq8+P7FwrL9d39nsG8WEo1XK/qBM2pmKxXZZ1jOd5jx3rEVe896FazX99INe55rTU+FgfTTrP+V8uw1w1f2nKo5IPJ4pl/Rfe5mm0vGCPcbrJxVeebmhOKcEpklY9oe87sC1NaSnwbvj5KsHFoAnleeMde3vU7EF8P7hk1LjUcW9Rmfd3WsVb/LCMMUt45nbX3IM7+v8+bx9Vmn0zSF+mI2N7X1fIH1iedQzJYbrzUfauS1/r5Lp05B9nlizCg6+NNLqpXH1s4ofsvJUsMKW416rES+dKdxtzHh6qQhZ0bL7Bk/j1fOW5A0dPl/WFA02Xv91eZ5YV2SOe31KvV+u8W95y3L/WsCbGwDPdOv1RfLV06gYRDyWX3bpYiEGT1w9ZVWPktySzKzCQ/LAP2XNzxNrqaEgr+Ki8YLLg/q48ewcOF5T+a9uIc+ZxfOT6g37L8BaTXhrqps8kc4rvuDYt3bIuo4i89FSJv9IHyEfqlPGskrZ2SJ2qoidLGInitjR
+cnbewLIr2PVyllPGLsp/sAp7WTjwRX/RZP9d8oxYAat6EFKVeIgEr1Nr179exs4Us5N32M5stiqTTTvKRu5n8btY8HbWeRPzXse+WsZeX8z+s5S9vpA1mc0cpzPVdKacwhTTmSKd2cxj9RezJt+zpvPYy/NZ48XsldWGt9exdzNYq+1Ms4d12c+SDrEBxw3DL7K5uWxtMdtnMFySoT+5QX9cL/5UngXrk7z4JgjeZlsusDlHWf/dLGymoVm/8jpTmNMkZi7+lNBQ+bulExhNY2ZTWM3JrMZUVmcOc/iONfiO1Z/HXljAGs5ldWcxh6lMMZMpZzOH2cx2Mqs1wfg9Xl4D/wKdHPpXfjkMsfgq6wRmOo3ZLGNNN7GWW5h6P4s4x0ZdYyvu8l+nXa7+RwCeozxfI5Bfxn6/yTLOsW8PMt0WplnOXv2eKabJf49pOqNZzHwhc17D3tjAPv2ZtT3Mok+yfr+ziVfYgltsUxHbXcz2FrNdJexABctiLNvArhjYVXTewM6Vs7Ol7GQZO1nBfi9nJ4vZ/ny2/SZbdYXNOsOGHWNJu1jnzezjpazxNFZnjPw9uzSZLxJ95cSgyu93jpC/gjeds26xmbmdZAk32PJS/lGQ8bPIZ5dnwmpgufnswAW26AhL+5m128TeWMkUS5jlAma9iClXsUZbWMsDrFsm63ODTS9hmxnDvgt2EK1/pkPiR0seoBeyrVfZ1IMsfK3hndkGa4F4mKzXo+RYfMURMRCLb5FOZCbfM+cM1vogi7vC5pYw+Bj/xDH2vflezH67bJh1mCVuYR6rWJNFzHkZc17Nmm7hbQq+yEbmsx/K2FHGteze4BeWsFuFFedz83Zlntv226nFO39Z8uvOWZszhi9ZNnTZqiErfxjxw/Ihy5cMWbZ02PLlgxYuHrdm/dTNW6b+uPnbTevSN66ZuSVj+a49q/bsW7Hnlw1H9+47f+boxfNncq5m37lZWP6Y/t+E7l9ho3ewVguZJYCC
+poiHyj+vEgHQob8IsBtAPJrRDOawhbmfZ99gAt1vJcChKjxOnlRbS9iVS2zqAdZuO2u+htXdwj44yPzPsRE32JoKPrb3tucV5Sz7dvGBc1dX7j44fu3GxNkzAkZ/65Iy/GN92uuBSc6+oY5eIbbqHhau/hZfdTZv5V+7Tfc6rv7mLv512vSo0bpbndbd63zVzcIl0Mot2MYjyNItwFodaKsJU3gEOXqHKb1CbT0CX2gf0bhTdLPAuI9je3v3H+034duQSen9Fs6fuzVj64nD529mlz6oa3eL2Y+nWOxK5ghrDj0FXPFFZSSQA5QISCPAHAM0ECN/DlPuYJ45bDJj1R1HwfRxZJ8Qa8UNNvkk657Fht5h68q4Gbq3AykqZ8cuXVm1Z//Y1Rt0U+b4Dhj/YWT/xp10SjXQBNRp41/7y0Dzr4Is2gRYugbZuIXZuofZa8KtXIOs2wTbuobatAm2cQm0dw+0V4faqUOsWwcoXAMVrqFKt1B7jzCle6CtS5BKE61SR+BSpQ6zdg2ydOlm2aqrVWs/qzbdrNxCLHDZ2t/Cpau1xq9u+6A3Q+J9h44eu35jTgFctPs6j2l0kLUHQdgE6CmwAqIIoFyVkLWY/0oGCeSMZ7SGvXqe9WXMeM75p/LkRuC+ryMUVlQcuZT9/fZ98TMXe6SNesUv0dE3xso11Mol3MYlWuERp1LHqNzDlOogkFJ6RDh4RjmoIx000UqPSKV7uIMmSqmJVHhE27kBXLhSHeKojnDQROLS1iVY5YGcCIVHBEepCbV1DXbSxjh5xTqooxw0EQo1FDZY4RaidA1SunWzVwc7asId1KEKj+5QZBs3v9otu9AnnWzbBWw+LT5BQOOrwy05xPyEtRVGQCgsEsgBSqGzsMLIxCXGAGQxALDRi1nj39kQxuCr/Yk8BuuDSg6X72xu7oq9ewYuWK7uOa6JX5qdJtrCNdLGI07prrdWR6m89U5ecXU99Y5qvb061lEDKNCvCIV7
+uL1HuDPQaGM5RPdwO49wW3BUx6rAziPcXhOJBFjbuYZx0GoOVKXmlFWeoQ7aCCfPGCfPaAdttFIbaecZgWJKdaSNO0Yx0LJNoLVbmJVLsLmrn0Lj3/Dr0JYJafEzZm46erAU9ugPvYCcYckgyC1sJUQEEARHBKQFdKG8oCkWOuTAMiCxgrXIYTMr17SH1A+5h/Xh92X5LTtn+o87/MbOeTu6n0P7aAt1mLlbiI1a56DRqTRRTpqYuuoYzsIz0skL/YdmxTl4gizARdq6hGCmK9xCVZxRpEoT6egJVY2w84xWYmprou1AVhPjqI2210YqoIxu4M5HAjqOhK061FqDMYiydo+wdAu2dA80dwm0aO1v7RJs5x5Zv2Pkm+EpLr2HdR45auCSBUt3/3wgK/NG0aO+/15RzA6cYglT5eWruoYiRg4UE0ARuKtgMOYAK+CKAkgAMQqMZ9JhFiS7vQD3kCO0x2G9VVSwYteBsHFz3wgeYO+dYO2us3WLdvaOc/DSK4HSK76uNslBm+DgGe2k1dl7xjp6xmDuO6h1jp7x9h6x9q6RCtcwa5dQa9cQO5cQG9cQW7cwhXuEvXuEjWuouWtILZfQ2i5h5q1Da7UOtXQLAbWarQPqtOph7RoGTVRoIxzbRjbsGvN6aMrbYb3ej+qr7TsmYOTEhFmzR638YfyqdYt+2b0/69yFW9fvlBcZHrdnLcAuK5tN38e6zGcOoInlXvhYAIS0SCAGOORDJeF1CW1FYfGXE5AQaouAW/CCEW9lH1RwV+Eh8nAjcDn/9oQ1W75KGOnQNslSo3fQJtX1SnbwhA7qnLzinbXxdb0SHD31Dhp9Xe9kB7VepdHZe8UpPGMVGh2CvWeCCpluUbYuoTZukbbukUq3cCuXUIsvw82+DMHCZe8V1qB9dLOA1E8jh7RKGOk9YGynoelR6XN6zlmYPHveoIXLvtv+64r9B7ccP7Yv6/TvuVcu3My5eufmfR/mPU5KsIm4zX6+
+wKYcZmEb2IdzmQI7OmASEx9EwFHsFJBGjsCKAKxII0eoMGhi4wCsoIkYyosc0EdAGQzJVtasgh0yvraaPIj1RmHhxHVbWupHKjV6O41e6ZPs4JPs7JPiAAXUxIEjJj6wOnslOIGsV6LKM4FD9IxXecXbwXR6xym08UrPeAdtPErauMD8RWAds3WPqvllYIseqd3Gzxq+et3q/fv2/H4m8/q1G3fv3i4tKmLl5Y8zQo8RuCGXC9jhXLb6Iptyho3aw0IymMsK1nwyswAI0AEm9B8gQARkgQYByARHBHGrihceATIEpEETjyBHWAPESCNHFBOV7GRfGK1BNQFW9MfYpR+PnnRJnaDQxCvUCXW9Uhyhib4pDdr3sdcmKj2xuOuV7jEqTayDJsbeI8perXfSJiuAGwR9Eh18E5ReOjvPGIWnHpQVGr29RmfnGm7tGgkPoc5XwR2HpZ/JfYp/kwqzG37S1VJ25Cb75Rbbls3mnjYM2c8it7GO61irBazJJGY3mpmht1V6h1joHYLQR4EPZUAKCeQgXUW8KhOwEAQ1FEDA40JJkRYJ3EJtIh9pPHueJRkbWykCK/6rmLxu68td0qw8dA7auLrQUK9khTZB5ZNg76u394pXauKgv/YyLBu3UDt3rNRxSrUelgE5zm2T7H3i7DQxth5Rdu7RGAMl4Kpj7VxhAaKs3MPNW4dM3Wr8me2TSAnLusjmH2TJGcxzFXtvBXv1O6ZKZ+bprLb8W3NuAQFO7PSFQUQCQXRY6BHyBWJcQteElRQEBS/xrHhExFVMEYtLhNEGHuMRAbfqcUEZg7HW0KByv2BUUKMRmLR2k5Nvssqnj3Pbno5e2AulOHsnKbXxCm2co0+io3eiCirpjYmf6KiNt/WMscGK5AnzGl/POxGmoK53kkqjV2h1thqdrYcOCgs7q3SLVsBD0MbaqMOs3MNe9e85YtWGK3ef6DjjLOuZXrl6CIII6AkYoRuiz4hxiXzkCHYIQuOG
+yX89ALeQLygILghiZccl8lFYPIUAQCCOuKoSFECMGlD+gTciH0G0BHCnMbrD7vs6CMd6/Pz5Jv5pCt8+zj7JddumOnongSlIOfkkq0DNF+lkR68EZDprgTJO5ROv8II+xiHtiBwN1n2dEr69Z4y1R6wdtNgz3g4ugUeso3ecvZdeAf3VYLMQbe4e/kn8iEHLVx66fK78sefNZexCFkvfw/zWsLe+53rKFQ3dEJSFDgrc4i9k4xKqJ0AIFiiD8kIHBUdkAoFYeVCyiiNiBOAWQVAWKFEDgngcJRGLTIEYlY+Q/TDkX2b3/SlnjnXwgpWW6tj67dNe8O0JfXTQxDlq4kCwftsUrO9Qybo+SSDObagW3qhO6aW39YpVaOHMx9pr4rkd8IiGpwlH0lYdA4W108raCkOhibT3lr1UN5DVKbx1FjAIrkGNukZ3GjZxesa2PZnn8sv++G2n6svX9XJuVRecY0MPsuAt7NMV/OjaYSqrJf4hLNgBBPAVsbADAjpiIEC3Rc+RBlOAE3YAOSKAGpBVUROxoAl8qA2XAr1gjSAKi2dREomLrJexvbJwrL3mLLZzi2/QLrU+tNU7ERBhLrEFctLGO2rj4IdiscJMt/dOtPOKUXrG2nnqseir4KgarS3WLp29OkrhHsmDJtoWTD11tq5hCmxYfWKxDcWOwNY9VOXJ/TClmu+mrFyCrNThDbsktkodETd70eyftu09n5VX+qeHyncM/OB1/x2Wcc0w75zhm30sbDNzWcs+WMhenslsvpX/5QbgEAYEZIX2ATcQYCSEQUSa61olqVEGYyaCQIxHBC/EIkcUQGERI6AMasM4TWJ0i003NlAWjnXniRONO/V2btu3Xtt+Tl6pDTv0dfZJwKQGUGyWlO6xKqxXUEltgkKrt9XqbDxjsKzBzXICU8x0mAINX7iwRuFS6QH0epUWezC9Qg2+WLiwrw+Hn4txcvKMR2FeszaWO2QanaUr1rQohWdEY/9kl54j
++sxdtOTXfTt/P3/lzu0n9rqg77cM7Pdi9tMttuwqm3KSJfzK2mWwNqvZ2wtZg5nMYop8YgLiICW0GEFookBW5Z+KkRBABTsEQVwMgygvCgi7sYhZl9/7S3hcxJJlmLpha6OOfVVtezm0TW3QoVc9n54Oak4K/cesd4aqYrJr4p20WKD0Sm20ozcWeh1nxM0rT2MA4KiiMB7EEgeTCqzwCmxhBzxhIrA9he4nYGxgZHhJ2Fx5GLgJln0PlWeMlSbMRhut8o1r5N/zk8ShncdM6bNgxeJde345c/K3nCu5hXfL/9q3C2C+b5axU3c57gXZbPxplrifddnIvlzGmn3PHKexWkApMIEXMI00GAkCljDByARBFECOiEUCmaPkv4SAsTnINPyfpuJS6QlU7WcX/LT7nfAhduoklXcSVq36vqmwBthBASUWK8T2HtAyvZOGb7SgrXaaOOwFsDrxHYEG2yo4tjol1BMuGoZBGwcn1849ylIdCQ/BRg1/Fn5FPDwKOLz2ML7AqonFaoYA41DXK84JAwPbgnngE1fXOwEJO58ERTu9fafYBl30rwX1+Sx5bNcxM5Lnzv9u+47jV68WPMQoP6EUCkc4j629xNJPstidzG0Ne3UOs8BmDLzE7EZAGvEEWdOFXRZB2BlRYAmzLmUbjRU/4GAJOXrpcvy0Ja/16G3rAUxJjl5AFuvkmeDsiT5D1/T2njolKGiiHeByeacoARRloIBQT776x9rCH/DQgTJcWpU7rGq0tTrKSh2NpczeK0GFjRke9IpT8c0YVjYdjzXYm+kdvWOhv0qt3kYdibiub3Jdn0Rn3zgn33j7tnqlb6zKO8HOK85KG2WhjrD11b0S1te178iJGzfnFj3TD6gqBSN0oZDtgAE5yo31Z/OYHfDBQAMcmMJEACUC4ApbIRQZw3CFL1YPGqv7sAo5cvnCkKUbWiaMcG4bZ+mmM3eNUKh1jnzTBSj8aEqhibL3jed7ML4RAKYE7LLq
+tk2Cb6DwjLaHBwbf1gMrXpyDNwwoX+VQEttZBQy0T7zKJw6+hB1GyDvODjrLgw5ur51ntLUmGmlQttXGqLz12GKovOEv61TesQ4+2CvHO7bTO3bQK9sl2nnH2KojrTSR2qETbhY+p09P78EpKGH7L7IJO5j7PGZeNeuRgOaKS8x9xCfY1/L3Ex6U6lhR6z3LdbPwzvpDR2ImL3gvsn/d9nHW7olWLvEKrEieUfZeOkffRGcfWAb0OdGRe7spTj7xdt7cpXWEI+GVaIMNmE+cvbcOmLid9YiFO2EHrW+X5NA2AbCw01X6QGfjbDV6zo5jjYUHpvSBzuqs3SPhBcOdQKY19NcLuLEn1qFCVVu9nU889FfpnWDaOqR59OCLefe+/P/XpbqiPah0cKDvsjW7WEvQhMGF2kI9oa3w5KCwJ5iP/LWPh8hDtPUBycm7sf3oscHzV3r3G/9aj57Aau0WZavBrj8ORtYJ+7F2Peu164WlzKFdvFP7ZOe2qci058oFn1fe+Gr12HFhAeQ7CN8kaDo2xAovro+4pfDUOfjE22ui7OBLeCXYaaP5ztgjCgsdFjQVzIJntMo7GsMATw7m2EYTa+0RZQXXwitBM3DSjsxMY0Ofj/yRLOTaHvYVLCmACmd5MjM9w/TMcFPcftx5659KCSs7efXSkl9+TZ27oG3/Ce+EDKjnm4Qly9It1sYjzs4jCn1W8bMrrFfwBOA2wFWAOeZapnCPcgA+mFdtolILJY210/CPABy57dY7e8EZiIaV4Gc02hi+iMFJgPOLCrV64LbRxJh7RNT+Krh26yDnTvoPovr3GDtr0+FjxQ+F8FxFvKGALZ0p/4Fi6OxyVj/XMOMRA2CUv4C1upSzsgu3cjfsPZy+JqPfgh96jJ+rThvzqW5Qs4DU+u2TYEAV3tE2HuF2WLJcIizaRNRpE2nROhL7Vyv3GGu4By7h5q2CLF1CLFwjrN311ijmHmmjjrVwj62DW20QIs1dQq3U
+USqvmPrt9a/4JbqmDI+Z+v34dZu2/Xb82t1n+r3EU0gx2zFTdvv3s86l7LAx99FknxLrH6WgvDi74OahC+fX7D20dNehOdt3jFuzcdiidbqpCzoOmthuwLcdBqR3GDDJNWX0+1F93w7r9U5Y7/cj0j6MHvhezPAPYod8GDf0ff3gTxKHqNPGBY6ZFZu+MPzbeYOWrl28c/+2k6dOZV/IL3kuK/5TCGd3h23ezz6/xeZXW36ev7aixsdV+oCUGspLK8pLDRUlhoq8kuKrebcu3bpx+daNK7du5OTfzs7Pz867nV2Ql3M373rh7btlT/IhgGjAX2jDM4qB5TFD9Y/I/qQBz01b/yn551A+i/zrsP475P+w/g3C2P8Dj48DTWGeqegAAAAASUVORK5CYII=</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>bed36131-e67c-4ff8-87aa-8e7cb210a35d</rd:ReportID>
+</Report>

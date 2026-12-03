@@ -1,0 +1,516 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_IE_INTERMENT_ENTRY");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    if (ViewBag.PageModel.ElementBindings.Contains("View"))
+    {
+
+        @Html.Partial("Private/Tools/ProspectSelectionControl", new DialogSelectionModel
+   {
+       DialogId = "ProspectSelectionDialog",
+       ModelName = "ProspectSelectionModel"
+   });
+
+        @Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+   {
+       DialogId = "ContractEntrySelectionDialog",
+       ModelName = "ContractEntrySelectionModel"
+   });
+        <div class="container">
+
+            <!-------->
+            <div id="content" class="intermentEntryTab">
+                <ul id="tabs" class="nav nav-tabs" data-tabs="tabs">
+                    <li class="active"><a href="#buyerInformation" data-toggle="tab"><span class="glyphicon glyphicon-user"></span>Buyer Information</a></li>
+                    <li><a href="#intermentDetails" data-toggle="tab"><span class="glyphicon glyphicon-list-alt"></span>Interment Details</a></li>
+                    <li><a href="#orderOfPayment" data-toggle="tab"><span class="glyphicon glyphicon-pencil"></span>Order of Payment</a></li>
+                    <li><a href="#marbleMarkerDetails" data-toggle="tab"><span class="glyphicon glyphicon-picture"></span>Marble Marker Details</a></li>
+                </ul>
+                <div class="blockTabs"></div>
+                <div id="my-tab-content" class="tab-content">
+                    <div data-model="IntermentEntryModel" class="tab-pane active" id="buyerInformation">
+                        <h5 class="red" data-bind="visible: HasOverOutstandingBalance, text: OverOutsandingBalanceError"></h5>
+                        <h5 class="red" data-bind="visible: HasReachedMaximumTransaction, text: ReachedMaximumTransactionError"></h5>
+
+
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Transaction Date<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" data-bind="value: TransactionDate , valueUpdate: 'afterkeydown'" />
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>CO No.</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control" data-bind="value: CoNumber" readonly="true" />
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Interment Order Type<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <select class="form-control" data-bind="options: IntermentOrderTypes, optionsText: 'Text', optionsValue: 'Value', value: IntermentOrderType"></select>
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>Prospect ID</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control" data-bind="value: ProspectId, enable: false" />
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Lot Owner<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control" id="prospectName" data-bind="value: ProspectName, valueUpdate: 'afterkeydown'" />
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>Overdue</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control text-right" data-bind="value: Overdue, enable: false" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>PA No.<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control" id="paNo" data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown" />
+                                    <select class="form-control" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: ContractEntry, visible: !IsPaNumberSearchShown()"></select>
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>Penalty</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control text-right" data-bind="value: PenaltyAmount, numeric: PenaltyAmount, enable: false" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Lot Description</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control" data-bind="value: LotDescription, enable: false" />
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>Outstanding Balance</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control text-right" data-bind="value: OutstandingBalance, enable: false" />
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-5">
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>Total Balance</label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <input type="text" class="form-control text-right" data-bind="value: TotalBalance, enable: false" />
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rightAlign">
+                            <button class="btn btn-primary next btnBuyer" data-bind="click:Next">Next</button>
+                        </div>
+                    </div>
+
+                    <div data-model="IntermentDetailsModel" class="tab-pane" id="intermentDetails">
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <label>Date of Interment<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" data-bind="value: DateOfInterment, valueUpdate: 'afterkeydown'" />
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <label>Time of Interment<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <input type="text" class="form-control time_picker" data-bind="value: TimeOfInterment" />
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <label>Type of Day<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <select class="form-control" data-bind="options: TypesOfDay, optionsText: 'Text', optionsValue: 'Value', value: TypeOfDay"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <label>Senior Citizen</label>
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <input type="checkbox" data-bind="checked: IsSeniorCitizen" />
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <label>Senior ID #</label>
+                                </div>
+                                <div class="col-lg-2 col-md-2 col-sm-2">
+                                    <input type="text" data-bind="value: SeniorCitizenIdNumber, enable: IsSeniorCitizen"/>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <h5 class="red" data-bind="visible: HasNoData, text: HasNoIntermentDetailMessage"></h5>
+
+                                <table class="table" id="intermentDetailsTables">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 20%">Name of Deceased</th>
+                                            <th style="width: 7%">Date of Birth</th>
+                                            <th style="width: 7%">Date of Death</th>
+                                            <th style="width: 5%">Age</th>
+                                            @*<th style="width: 6%">Senior Citizen?</th>
+                                                <th style="width: 12%">Senior ID #</th>*@
+                                            <th>Address</th>
+                                            <th style="width: 6%">Remarks</th>
+                                            <th style="width: 3%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: IntermentDetails">
+                                        <tr>
+                                            <td>
+                                                <input type="text" class="text-left" data-bind="value: NameOfDeceased, enable: IsReadOnly" style="width: 100%" />
+                                            </td>
+                                            <td>
+                                                <input type="text" class="text-left datetime_picker intermentDateOfBirth" placeholder="MM/dd/yyyy" data-bind="value: DateOfBirth, enable: IsReadOnly, valueUpdate: 'afterkeydown'" style="width: 100%" />
+                                            </td>
+                                            <td>
+                                                <input type="text" class="text-left datetime_picker intermentDateOfDeath" placeholder="MM/dd/yyyy" data-bind="value: DateOfDeath, enable: IsReadOnly, valueUpdate: 'afterkeydown'" style="width: 100%" />
+                                            </td>
+                                            <td>
+                                                <input type="text" class="text-right age" data-bind="value: Age, enable: false" style="width: 100%" />
+                                            </td>
+                                            @*<td>
+                                                    <input type="checkbox" data-bind="checked: IsSeniorCitizen, enable: IsReadOnly" style="width: 100%" />
+                                                </td>
+                                                <td>
+                                                    <input type="text" data-bind="value: SeniorCitizenIdNumber, enable: IsReadOnly" style="width: 100%" />
+                                                </td>*@
+                                            <td>
+                                                <input type="text" data-bind="value: Address, enable: IsReadOnly" style="width: 100%" required />
+                                            </td>
+                                            <td>
+                                                <select class="" data-bind="options: IntermentBodyTypes, optionsText: 'Text', optionsValue: 'Value', value: IntermentBodyType , enable: IsReadOnly"></select>
+                                            </td>
+                                            <td>
+                                                <a href="#" class="deleteIcon" data-toggle="tooltip" data-placement="top" title="Delete" data-bind="click: Delete, visible: IsReadOnly"></a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="rightAlign">
+                            <button class="btn btn-primary" data-bind="click: Add, enable: HasNotReachedMaximumDetail">+ Add</button>
+                        </div>
+
+                        <div class="row marginTop">
+                            <div class="form-group">
+                                <div class="col-lg-6 col-sm-6 col-xs-6 col-md-6">
+                                    <label>Message on Headstone<span class="reqd">*</span></label>
+                                    <input type="text" class="form-control" data-bind="value: MessageOnHeadStone" />
+                                </div>
+                                <div class="col-lg-6 col-sm-6 col-xs-6 col-md-6">
+                                    <label>Remarks<span class="reqd">*</span></label>
+                                    <input type="text" class="form-control" data-bind="value: IntermentRemarks" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row marginTop">
+                            <div class="col-lg-12">
+                                <label>Interment Type</label>
+                                <div class="checkboxGroup">
+                                    <div class="col-lg-3">
+                                        <input type="checkbox" data-bind="checked: FirstInterment, enable: IsFirstInterment" />
+                                        <label>First Interment</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="checkbox" data-bind="checked: SecondInterment, enable: IsSecondInterment" />
+                                        <label>Second Interment</label>
+                                    </div>
+                                    <div class="col-lg-3">
+
+                                        <input type="checkbox" data-bind="checked: AboveGround" />
+                                        <label>Above Ground</label>
+                                    </div>
+                                    <div class="col-lg-3">
+
+                                        <input type="checkbox" data-bind="checked: TemporaryInterment" />
+                                        <label>Temporary Interment</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rightAlign" style="margin-top: 0.5em;">
+                            <button class="btn btn-primary previuos btnIntermentDetail" data-bind="click: Previous">Previous</button>
+                            <button class="btn btn-primary next btnIntermentDetail" data-bind="click: Next">Next</button>
+                        </div>
+                    </div>
+
+                    <div data-model="OrderOfPaymentModel" class="tab-pane" id="orderOfPayment">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <h5 class="red" data-bind="visible: HasNoData, text: HasNoIntermentFeeMessage"></h5>
+                                <table class=" table" id="intermentFeesTable">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 30%">Fees</th>
+                                            <th style="width: 15%">Amount</th>
+                                            <th style="width: 50%">Remarks</th>
+                                            <th style="width: 5%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: IntermentFees">
+                                        <tr>
+                                            <td>
+                                                <label data-bind="text:IntermentFeeName"></label>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="text-right" data-bind="value: Amount, numeric: Amount" style="width: 100%" />
+                                            </td>
+                                            <td>
+                                                <input type="text" class="text-left" data-bind="value: Remarks" style="width: 100%" />
+                                            </td>
+                                            <td>
+                                                <a href="#" class="deleteIcon" data-toggle="tooltip" data-placement="top" title="Delete" data-bind="click: Delete"></a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="rightAlign">
+                            <button class="btn btn-primary" data-bind="click: Add">+ Add</button>
+                        </div>
+
+                        <div class="row" id="notMandatoryIntermentFeesMaintenance" style="display: none;">
+                            <div class="col-lg-12">
+                                <table class="table" id="notMandatoryIntermentFeesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Fees</th>
+                                            <th>Amount</th>
+                                            <th style="width: 10%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: NotMandatoryAndDeletedFees">
+                                        <tr>
+                                            <td>
+                                                <label data-bind="text:IntermentFeeName"></label>
+                                            </td>
+                                            <td>
+                                                <label data-bind="text:Amount"></label>
+                                            </td>
+                                            <td>
+                                                <input type="checkbox" data-bind="click: AddNonMandatoryFee" style="width: 100%" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="col-lg-11">
+                                </div>
+                                <div class="col-lg-1">
+                                    <button class="btn btn-primary" data-bind="click: Cancel">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rightAlign" style="margin-top: 0.5em;">
+                            <button class="btn btn-primary previous btnOrderPayment" data-bind="click: Previous">Previous</button>
+                            <button class="btn btn-primary next btnOrderPayment" data-bind="click: Next">Next</button>
+                        </div>
+                    </div>
+
+
+
+                    <div class="tab-pane" id="marbleMarkerDetails" data-model="MarbleMarkerDetailsModel">
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Marble Lettering<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <select class="form-control" data-bind="options: MarbleLetterings, optionsText: 'Text', optionsValue: 'Value', value: MarbleLettering"></select>
+                                </div>
+                                <div class="col-lg-2">
+                                    <label>Marble Color<span class="reqd">*</span></label>
+                                </div>
+                                <div class="col-lg-3">
+                                    <select class="form-control" data-bind="options: MarbleColors, optionsText: 'Text', optionsValue: 'Value', value: MarbleColor"></select>
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+                        @*                    <div class="row labelInput inlineLabel">
+                                <div class="form-group">
+                                    <div class="col-lg-2">
+                                        <label>Name of Deceased<span class="reqd">*</span></label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" class="form-control" data-bind="value: NameOfDeceased, valueUpdate: 'afterkeydown'" />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <label>Message on Headstone<span class="reqd">*</span></label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <textarea class="form-control" data-bind="value: Message, valueUpdate: 'afterkeydown'"></textarea>
+                                    </div>
+                                    <div class="col-lg-2">
+                                    </div>
+                                </div>
+                            </div>*@
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Headstone Illustration</label>
+                                </div>
+                                <div class="col-lg-8">
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 intermentMarbleContainer">
+                                <div class="intermentMarble">
+                                    <div data-bind="foreach: NamesOfDeceased" class="row">
+                                        <div class="col-lg-8 col-centered text-center">
+                                            <h3 class="nameOfDeceased" data-bind="text: NameOfDeceased"></h3>
+                                            <p>
+                                                <span class="intermentDate" data-bind="text: DateOfBirth"></span>
+                                                <span>-</span>
+                                                <span class="intermentDate" data-bind="text: DateOfDeath"></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8 col-centered text-center">
+                                        <p><span data-bind="text: MessageOnHeadStone"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row labelInput inlineLabel">
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <label>Remarks</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <input type="text" class="form-control" data-bind="value: Remark" />
+                                </div>
+                                <div class="col-lg-2">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rightAlign" style="margin-top: 0.5em;">
+                            <button class="btn btn-primary previous btnMarbleDetail" data-bind="click: Previous">Previous</button>
+                            <button class="btn btn-primary" data-bind="click: Save">Save</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    <!-- container -->
+    }
+
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Sales/IntermentEntryViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Sales/IntermentEntryViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    <script type="text/javascript">
+
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-150:c+66' });
+
+        });
+
+        $(document).ready(function () {
+            $('.time_picker').ptTimeSelect();
+
+            //Marble Lettering
+            var defaultActionId = $('#marbleMarkerDetails select').val();
+            if (defaultActionId == "TimesNewRoman") {
+                $(".intermentMarble").addClass("TimesNewRoman");
+                $(".intermentMarble").removeClass("Italic");
+            } else if (defaultActionId == "Italic") {
+                $(".intermentMarble").addClass("Italic");
+                $(".intermentMarble").removeClass("TimesNewRoman");
+            }
+
+            $("#marbleMarkerDetails select").change(function () {
+                var actiondId = $(this).val();
+                if (actiondId == "TimesNewRoman") {
+                    $(".intermentMarble").addClass("TimesNewRoman");
+                    $(".intermentMarble").removeClass("Italic");
+                } else if (actiondId == "Italic") {
+                    $(".intermentMarble").addClass("Italic");
+                    $(".intermentMarble").removeClass("TimesNewRoman");
+                }
+            });
+
+            $(function () {
+                $('[data-toggle="tooltip"]').tooltip();
+            });
+
+
+        });
+
+    </script>
+}

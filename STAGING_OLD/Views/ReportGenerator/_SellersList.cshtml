@@ -1,0 +1,12 @@
+﻿@{
+    var dateFrom = ViewBag.DateFrom;
+    var dateTo = ViewBag.DateTo;
+    var agentCode = ViewBag.AgentCode;
+    var agentLevelCode = ViewBag.AgentLevelCode;
+    var agent = ViewBag.Agent;
+    var columnParam = ViewBag.ColumnParam;
+}
+@*<iframe id="iFrame" class="col-lg-12" style="height: 100%; min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SellerList.aspx?dateFrom={0}&dateTo={1}&agentCode={2}&agent={3}&columnParam={4}", dateFrom, dateTo, agentCode, agent, columnParam))"></iframe>*@
+
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SellerList.aspx?dateFrom={0}&dateTo={1}&agentCode={2}&agentLevelCode={3}&agent={4}&columnParam={5}", dateFrom, dateTo, agentCode, agentLevelCode, agent, columnParam))"></iframe>

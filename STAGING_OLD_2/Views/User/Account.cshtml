@@ -1,0 +1,314 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_ACCOUNT");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_ACCOUNT_QUERY_FIRSTNAME")</label>
+                                                <input type="text" class="form-control" placeholder="First Name" name="FirstName" data-bind="value: FirstName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_ACCOUNT_QUERY_MIDDLENAME")</label>
+                                                <input type="text" class="form-control" placeholder="Middle Name" name="MiddleName" data-bind="value: MiddleName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="LastName">@Html.RenderStringResource("CAPTION_ACCOUNT_QUERY_LASTNAME")</label>
+                                                <input type="text" class="form-control" placeholder="Last Name" name="LastName" data-bind="value: LastName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="UserName">@Html.RenderStringResource("CAPTION_ACCOUNT_QUERY_USERNAME")</label>
+                                                <input type="text" class="form-control" placeholder="Username" name="UserName" data-bind="value: UserName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="ProjectCode">@Html.RenderStringResource("CAPTION_ACCOUNT_QUERY_PROJECT")</label>
+                                                <select class="form-control" data-bind="options: Projects, optionsText: 'Text', optionsValue: 'Value', value: Project"></select>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+{
+    AddButtonAttributes = "click: Add",
+    ContainerAttributes = "visible: true",
+    DeleteButtonAttributes = "click: Delete",
+    EditButtonAttributes = "click: Edit",
+    HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+    HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+    HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+    TableId = "AccountTable",
+    TemplateId = "AccountTableTemplate",
+    TableColumns = new
+    {
+        //AccountStatusName = "Status",
+        FirstName = "FirstName",
+        MiddleName = "MiddleName",
+        LastName = "LastName",
+        UserName = "UserName",
+        //EmailAddress = "EmailAddress",
+        ProjectName = "Project"
+        //EffectivityDate = "Effectivity",
+        //ExpirationDateString = "Expiration",
+        //IsVerified = "Verified?",
+        //IsOriginalAccessCode = "OriginalPassword?",
+        //ResetRunningCount = "ResetCount",
+        //ChangePasswordRunningCount = "ChangePasswordCount",
+        //RequestResetRunningCount = "RequestResetCount",
+        //LockedRunningCount = "LockedCount",
+        //UnlockedRunningCount = "UnlockedCount"
+    },
+    CustomRowActions = ViewBag.PageModel.ElementBindings.Contains("ViewMap") ? new List<CustomActionModel> 
+        {        
+            new CustomActionModel
+            {
+                Title = "Get User Role",
+                Icon = "detailIcon",
+                DataBindAttributes = "click: GetMaps"
+            }        
+        } : null
+})
+
+    <div data-model="MaintenanceModel" class="dialog" id="accountMaintenance" style="display: none;">
+        <div class="well maintenance dialogBody">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="span6">
+                        <div class="row-fluid labelInput">
+                            <div class="span4">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_PROJECT")</label>
+                            </div>
+                            <div class="span8">
+                                <select class="span12 form-control" data-bind="options: ProjectCodes, optionsText: 'Text',optionsValue: 'Value', value: ProjectCode" required></select>
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span4">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_FIRST_NAME")</label>
+                            </div>
+                            <div class="span8">
+                                <input type="text" class="span12 form-control" maxlength="250" data-bind="value: FirstName" required />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span4">
+                                <label>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_MIDDLE_NAME")</label>
+                            </div>
+                            <div class="span8">
+                                <input type="text" class="span12 form-control" maxlength="250" data-bind="value: MiddleName" />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span4">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_LAST_NAME")</label>
+                            </div>
+                            <div class="span8">
+                                <input type="text" class="span12 form-control" maxlength="250" data-bind="value: LastName" required />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span4">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_BIRTH_DATE")</label>
+                            </div>
+                            <div class="span8">
+                                <input type="text" id="birthDate" class="form-control" placeholder="MM/dd/yyyy" data-bind="value: BirthDate" />
+                            </div>
+                        </div>
+
+                        <div class="row labelInput">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_EMAIL_ADDRESS")</label>
+                                <input type="email" class="form-control span12" maxlength="250" data-bind="value: EmailAddress" required />
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_USER_NAME")</label>
+                                <input type="text" class="span12 form-control" maxlength="250" data-bind="value: UserName" required />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="span6">
+                        <div class="row-fluid labelInput">
+                            <div class="span4">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_ACCOUNT_STATUS")</label>
+                            </div>
+                            <div class="span8">
+                                <select class="span12 form-control" data-bind="options: AccountStatuses, optionsText: 'Text',optionsValue: 'Value', value: AccountStatus" required></select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+    </div>
+
+    <div class="dialog" id="accountMap" style="display: none;">
+        @Html.Partial("Private/TableTemplate", new TableTemplateModel
+   {
+       AddButtonAttributes = "click: Add",
+       ContainerAttributes = "visible: true",
+       DeleteButtonAttributes = "click: Delete",
+       EditButtonAttributes = "click: Edit",
+       HasAddButton = ViewBag.PageModel.ElementBindings.Contains("CreateMap"),
+       HasEditButton = ViewBag.PageModel.ElementBindings.Contains("UpdateMap"),
+       HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("DeleteMap"),
+       TableId = "AccountMapTable",
+       TemplateId = "AccountMapTableTemplate",
+       ModelName = "AccountMapModel",
+       TableColumns = new
+       {
+           //LocationName = "Location",
+           RoleName = "Role",
+           IsPrimary = "Primary?",
+           //SkinNo = "Skin #",
+           //EffectivityDate = "Effectivity",
+           //ExpirationDateString = "Expiration"
+       }
+   })
+    </div>
+    <div data-model="MapMaintenanceModel" class="dialog" id="accountMapMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        @*                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAP_MAINTENANCE_LOCATION")</label>
+                                </div>
+                                <div class="span5">
+                                    <select class="form-control" data-bind="options: Locations, optionsText: 'Text',optionsValue: 'Value', value: Location"></select>
+                                </div>
+                            </div>
+                            <div class="row-fluid" data-bind="visible: IsLocationTreeVisible">
+                                <div class="overflowContainer-location">
+                                    <div class="span12" data-bind="html: TierLocations">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <div class="row-fluid">
+                                <div class="span3">
+                                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAP_MAINTENANCE_ROLE")</label>
+                                </div>
+                                <div class="span5">
+                                    <select class="form-control" data-bind="options: Roles, optionsText: 'Text',optionsValue: 'Value', value: Role"></select>
+                                </div>
+                            </div>
+                            @*                            <div class="row-fluid" data-bind="visible: IsRoleTreeVisible">
+                                <div class="overflowContainer-accountTree">
+                                    <div class="span12" data-bind="html: TierRoles">
+                                    </div>
+                                    <div class="span2">
+                                    </div>
+                                </div>
+                            </div>*@
+                            <div class="row labelInput">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <input type="checkbox" data-bind="checked: IsPrimary" />
+                                    <label>@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAP_MAINTENANCE_IS_PRIMARY")</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_ACCOUNT_MAP_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/User/AccountViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/User/AccountViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    
+    <script type="text/javascript">
+        $(function () {
+            $('#birthDate').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+65', maxDate: new Date().getFullYear() });
+        });
+
+        $('#birthDate').mask("99/99/9999");
+    </script>
+
+}

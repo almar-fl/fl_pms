@@ -1,0 +1,292 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_PROJECT");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Code">@Html.RenderStringResource("CAPTION_PROJECT_QUERY_CODE")</label>
+                                                <input type="text" class="form-control" placeholder="Code" name="Code" data-bind="value: Code" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Description">@Html.RenderStringResource("CAPTION_PROJECT_QUERY_DESCRIPTION")</label>
+                                                <input type="text" class="form-control" placeholder="Description" name="Description" data-bind="value: Description" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="CompanyName">@Html.RenderStringResource("CAPTION_PROJECT_QUERY_COMPANY")</label>
+                                                <input type="text" class="form-control" placeholder="Company" name="CompanyName" data-bind="value: CompanyName" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="NumberOfHoldDays">@Html.RenderStringResource("CAPTION_PROJECT_QUERY_NHD")</label>
+                                                <input type="text" class="form-control" placeholder="Number of Hold Days" name="NumberOfHoldDays" data-bind="numeric: NumberOfHoldDays, value: NumberOfHoldDays" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="NumberOfReservationDays">@Html.RenderStringResource("CAPTION_PROJECT_QUERY_NRD")</label>
+                                                <input type="text" class="form-control" placeholder="Number Of Reservation Days" name="NumberOfReservationDays" data-bind="numeric: NumberOfReservationDays, value: NumberOfReservationDays" />
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+{
+    AddButtonAttributes = "click: Add",
+    ContainerAttributes = "visible: true",
+    DeleteButtonAttributes = "click: Delete",
+    EditButtonAttributes = "click: Edit",
+    HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+    HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+    HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+    TableId = "ProjectTable",
+    TemplateId = "ProjectTableTemplate",
+    TableColumns = new
+    {
+        Code = "Code",
+        Description = "Description",
+        CompanyName = "Company",
+        NumberOfReservationDays = "No. of Reservation Days",
+        NumberOfHoldDays = "No. of Hold Days",
+    }
+})
+    <div data-model="MaintenanceModel" class="dialog" id="projectMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row">
+                <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Company"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_COMPANY")</label>
+                                <select class="form-control" id="Company" data-bind="options: Companies, optionsText: 'Text', optionsValue: 'Value', value: Company"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Code"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROVINCE_MAINTENANCE_CODE")</label>
+                                <input type="text" class="form-control" id="Code" placeholder="Code" data-bind="value: Code">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Description">@Html.RenderStringResource("CAPTION_ADMIN_PROVINCE_MAINTENANCE_DESCRIPTION")</label>
+                                <input type="text" class="form-control" id="Description" placeholder="Description" data-bind="value: Description">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="NumberOfHoldDays"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_NO_OF_H_DAYS")</label>
+                                <input type="text" class="form-control" id="NumberOfHoldDays" placeholder="Number Of Hold Days" data-bind="value: NumberOfHoldDays, numeric: NumberOfHoldDays">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="NumberOfReservationDays"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_NO_OF_R_DAYS")</label>
+                                <input type="text" class="form-control" id="NumberOfReservationDays" placeholder="Number Of Reservation Days" data-bind="value: NumberOfReservationDays, numeric: NumberOfReservationDays">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="Province"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_PROVINCE")</label>
+                                <input type="text" class="form-control" id="Province" placeholder="Province" data-bind="value: Province" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="TownOrCity"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_TOWN_OR_CITY")</label>
+                                <input type="text" class="form-control" id="TownOrCity" placeholder="Town/City" data-bind="value: TownOrCity" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="District">@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_DISTRICT")</label>
+                                <input type="text" class="form-control" id="District" placeholder="District" data-bind="value: District">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="Barangay"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_BARANGAY")</label>
+                                <input type="text" class="form-control" id="Barangay" placeholder="Barangay" data-bind="value: Barangay" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="PostalCode"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_POSTALCODE")</label>
+                                <input type="text" class="form-control" id="PostalCode" placeholder="Postal Code" data-bind="value: PostalCode" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="TinNumber"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_TIN_NUMBER")</label>
+                                <input type="text" class="form-control" id="TinNumber" placeholder="TIN" data-bind="value: TinNumber">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Street"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_STREET")</label>
+                                <input type="text" class="form-control" id="Street" placeholder="Street" data-bind="value: Street" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="ContactNumberOne"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_CONTACT_NUMBER_1")</label>
+                                <input type="text" name="MobileNumber" class="form-control" id="ContactNumberOne" placeholder="Contact #" data-bind="value: ContactNumberOne">
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="ContactNumberTwo">@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_CONTACT_NUMBER_2")</label>
+                                <input type="text" name="MobileNumber" class="form-control" id="ContactNumberTwo" placeholder="Contact #" data-bind="value: ContactNumberTwo">
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="ContactNumberThree">@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_CONTACT_NUMBER_3")</label>
+                                <input type="text" name="MobileNumber" class="form-control" id="ContactNumberThree" placeholder="Contact #" data-bind="value: ContactNumberTwo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="ParkManager"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_PARK_MANAGER")</label>
+                                <input type="text" class="form-control" id="ParkManager" placeholder="Park Manager" data-bind="value: ParkManager">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="SalesAdminSupervisor"><span class="reqd">*</span>@Html.RenderStringResource("CAPTION_ADMIN_PROJECT_MAINTENANCE_S_A_S")</label>
+                                <input type="text" class="form-control" id="SalesAdminSupervisor" placeholder="Sales Admin Supervisor" data-bind="value: SalesAdminSupervisor">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Promo">Promo</label>
+                                <textarea class="form-control" id="Promo" placeholder="Promo" data-bind="value: Promo"> </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Location"><span class="reqd">*</span>Location</label>
+                                <select class="form-control" id="Location" data-bind="options: Locations, optionsText: 'Text', optionsValue: 'Value', value: Location"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 dialogFooter">
+                <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+                <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+            </div>
+        </div>
+        @* <div class="buttons">
+                <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_PROVINCE_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+                <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+            </div>*@
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/ProjectViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/ProjectViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+
+    <script type="text/javascript">
+        $('input[name="MobileNumber"]').mask("0999-999-9999");
+    </script>
+}

@@ -1,0 +1,61 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="metro4:init" content="false">
+    <title>Forest Lake Portal - @ViewBag.Title</title>
+
+    <link rel="stylesheet" href="~/Libraries/metro-ui/css/metro-all.css" />
+
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/libraries/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+</head>
+<style>
+    body {
+        padding-bottom: 20%;
+        background-image: url("../Content/Images/background_login.png");
+        width: 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        bottom: 0;
+    }
+</style>
+@*<body class="h-vh-100 bg-cream">*@
+<div class="header">
+    <a><img src="~/Content/Images/logo1_white.png" width="170" /></a>
+    <div class="header-right">
+        <a href="https://www.forestlakememorialparks.com/about/" target="_blank">About ForestLake</a>
+    </div>
+</div>
+<body class="login_body" id="bg-login">
+
+    <div class="container-fluid h-100">
+        @RenderBody()
+    </div>
+
+
+
+    @Scripts.Render("~/scripts/js")
+    @Scripts.Render("~/scripts/vue")
+
+    <div class="dialog" data-role="dialog" id="appNotifier">
+        <div class="dialog-title fg-white pt-4 pb-4 text-center" v-bind:class="{ 'bg-red' : type=== 'error', 'bg-green' : type === 'success', 'bg-gray': type !== 'error' && type !== 'success' }">{{header}}</div>
+        <div class="dialog-content" v-html="message">
+
+        </div>
+        <div class="dialog-actions">
+            <button class="button js-dialog-close float-right">Close</button>
+        </div>
+    </div>
+    <script src="~/Libraries/application/Notifier.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+
+</body>
+</html>

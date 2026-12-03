@@ -1,0 +1,268 @@
+﻿@using ForestLake.CoreLib.Helpers
+@model ForestLake.CoreLib.ViewModels.UserSignUpViewModel
+
+@{
+    ViewBag.Title = "Sign Up";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<!-- start: page -->
+
+<div class="signin-background" style="background-image: url('../Content/Images/5.png');">
+
+    <div id="signupModel">
+        <div v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'valid-bg' : ResultMessage.IsSuccessful, 'invalid-bg' : !ResultMessage.IsSuccessful }" class="invalid-bg2">
+            <a class="close-announce text-danger" id="close_announcement"><i class="fa fa-times-circle"></i></a>
+            <!--header here-->
+            <label v-show="ResultMessage.IsSuccessful" class="text-gray-800 mb-5 text-success">✔️ Registration Successful</label>
+            <label v-show="!ResultMessage.IsSuccessful" class="text-gray-800 mb-5 text-danger">❌ Registration Failed</label>
+            <!--body here-->
+            <ul>
+                <li v-for="message in ResultMessage.Messages"><p v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</p></li>
+            </ul>
+        </div>
+        <div class="container sign-body2">
+            <!-- Nested Row within Card Body -->
+            <div>
+                <div class="row">
+                    <div class="col-sm-8 visible-lg zero-padding"><img src="~/Content/Images/signup.png" class=" signin-img" /></div>
+                    <div class="col-lg-4 visible-lg visible-md visible-sm visible-xs zero">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <img src="~/Content/Images/logo.png" height="100" class="signin-logo" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <div class="input-group input-group-icon">
+                                    <input type="text" name="EmailAddress" class="form-control input-lg" placeholder="Email Address" v-model="ExistingUser.Email" />
+                                    <span class="input-group-addon">
+                                        <span class="icon icon-lg">
+                                            <i class="fa fa-user"></i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>P.A No.</label>
+                                <div class="input-group input-group-icon">
+                                    <input type="number" name="PaNo" class="form-control input-lg" maxlength="7" placeholder="P.A No." v-model="ExistingUser.PANo" />
+                                    <span class="input-group-addon">
+                                        <span class="icon icon-lg">
+                                            <i class="fa fa-lock"></i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Site</label>
+                                <div class="input-group input-group-icon">
+                                    <select class="form-control mb-md" v-model="ExistingUser.Project">
+                                        <option v-for="option in ExistingUser.Projects" v-bind:value="option.Value">
+                                            {{ option.Text }}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox small">
+                                    <div class="checkbox-custom checkbox-default">
+                                        <input id="AgreeTerms" name="agreeterms" type="checkbox" v-model="HasAgreedToTermsAndAgreement"/>
+                                        <label for="AgreeTerms">I agree to <a href="" data-target="#terms" data-toggle="modal">terms and condtions</a></label>
+                                    </div>
+                                </div>
+                            </div><br />
+                            <button type="button" v-on:click="ValidateCustomerPMS" class="btn btn-success pull-right">Sign up</button><br /><br />
+
+                            <div class="text-center">
+                                <p class="text-center"><a href="~/Public/LogIn">Already have an account?</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><div class="signin-break"></div>
+    </div>
+</div>
+<!-- end: page -->
+
+<!-- modal terms and condition -->
+<div class="modal fade" id="terms" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <center>
+        <div class="modal-dialog">
+            <div class="terms-container">
+                <div class="modal-header">
+                    @*<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>*@
+                    <h3 class="modal-title text-custom-green">myForestLake Customer Portal Terms and Conditions</h3>
+                </div>
+                <div class="modal-body">
+
+                    <h4 class="text-left text-custom-green">Terms and Conditions</h4>
+
+                    <h5 class="text-left">You have entered the website of Forest Lake By using our website, you accept and agree to be bound by the terms and conditions herein below stated, which may be updated or revised any time.</h5>
+
+                    <h4 class="text-left text-custom-green">General Conditions of Use</h4>
+
+                    <h5 class="text-left indent">We operate this website from offices within the Philippines. We do not represent that the information in this website is available for use or applicable in other jurisdictions. The relevant laws of the Republic of the Philippines shall be applied in construing the terms and conditions of the use of this website.</h5>
+
+                    <h5 class="text-left indent">Forest Lake exercises reasonable efforts to provide accurate, complete and updated information on this website. However, it does not warrant the absence of errors or omissions, defects, viruses or other harmful components of any material or functions contained therein. The contents of the website may be changed from time to time without notice.</h5>
+
+                    <h5 class="text-left indent">Forest Lake does not warrant, expressly or impliedly, the merchantability or fitness of any material for any particular purpose. Forest Lake shall not be liable for any direct, indirect, consequential or punitive damages resulting from accessing or browsing this website or from using or downloading materials herein, even if Forest Lake or any of its authorized representative has been advised of the possibility of such damages. Those who access this website do so on their own initiative and at their own risk. Users are responsible for compliance with all applicable laws. The use of this website means that you understood and accept the terms and conditions of this website.</h5>
+
+                    <h5 class="text-left indent">This site is available 24 hours a day, 7 days a week, with the exception of a window of scheduled unavailability for system maintenance and/or upgrades. Any such schedule will be made with prior notice. If this system maintenance and/or upgrade is not required, this site will always be available for your access.</h5>
+
+                    <h4 class="text-left text-custom-green">myForestLake Customer Portal</h4>
+
+                    <h5 class="text-left">The following terms and conditions supplement the General Conditions of Use described above.</h5>
+
+
+
+
+                    <h5 class="text-left indent"><b class=" text-custom-green">myForestLake Customer</b> Portal is Forest Lake’s internet-based customer service facility accessible by its Policy Owners. They may apply for enrollment to <b class=" text-custom-green">myForestLake</b> Customer Portal over the counter, at selected Forest Lakebranch offices and through online registration.</h5>
+
+
+
+
+                    <h5 class="text-left indent">If you are a Policy Owner of <b class="text-custom-green">myForestLake</b> and decide to enroll in Forest Lake’s <b class="text-custom-green">myForestLake</b> Customer Portal, you will be required to enter an electronic identification which consists of a username, password, and other security codes. As a Policy Owner, you may access your policy information and/or may perform policy servicing transactions with Forest Lake upon submission of your updated personal information or any information related to the specific policy servicing transaction you will perform. However, as Insured or beneficiary, you will have limited access to your Customer Portal account.</h5>
+
+
+
+
+                    <h5 class="text-left indent">Forest Lake implements different tools, methods, and processes to protect your account information and online transactions. We employ security products, such as intrusion detection system and firewalls, and other internal controls which are meant to safeguard, physically and logically, all our servers and information systems, including the data stored in these systems. Access to <b class="text-custom-green">myForestLake</b> customer portal thru the Forest Lake website (https://www.forestlakememorialparks.com/ ) is secured which enables SSL for end-to-end encryption.</h5>
+
+
+
+
+                    <h5 class="text-left indent">By using this website to access your policy, you consent to the electronic transmission of your personal information and any other information you have provided related to the specific policy servicing transaction.</h5>
+
+
+
+
+                    <h5 class="text-left indent">It is agreed that your initial use of your electronic identifications in accessing Customer Portal is the legal equivalent to your written acceptance to the General Conditions of Use and that your identity as an authorized user of the Customer Portal shall thereafter be conclusively established by the presentment to us when required of said username, password and security codes.</h5>
+
+                    <h4 class="text-left text-custom-green">Your Responsibility to Prevent Unauthorized Access to Your Accounts</h4>
+
+                    <h5 class="text-left indent">You undertake to protect your username, password and security codes, and to be solely responsible for the confidentiality and use of such electronic identifications. You accept full responsibility for all transactions entered through your account.</h5>
+
+
+
+
+                    <h5 class="text-left indent">You agree to immediately notify us if you believe your username, password and security codes have been compromised, or if you become aware that these electronic identifications are being used in an unauthorized manner or if you receive any confirmation of a transaction that you did not enter, or if your received confirmation or a report containing conflicting or inconsistent information regarding your policy.</h5>
+
+
+
+
+                    <h5 class="text-left indent">Failure to notify us of one of the above conditions will release us and our employees and associates from any responsibility or liability to you or any other person or entity resulting from the management or loss of any transaction.</h5>
+
+
+
+
+                    <h5 class="text-left indent">We reserve the right to block electronic access to your account at any time. We further reserve the right to modify the information contained on this website or modify the availability of any transactions at any time. We may immediately and without notice terminate your access to your account information if you violate the conditions of use stated herein or if you endanger the use of the services provided through this website.</h5>
+
+                    <h4 class="text-left text-custom-green">Confidentiality</h4>
+
+                    <h5 class="text-left indent">We have in our custody the information you have indicated in your buyer application form and the information about your policy contract. myForestLake respects the privacy of your personal and policy information.</h5>
+
+
+
+
+                    <h5 class="text-left indent">We value our relationship with you and we ensure that this relationship is imbued with utmost good faith, trust and confidence. As such, we work hard to maintain your privacy. Moreover, we are very careful to preserve the fiduciary nature of our relationship with you. While the very nature of our business sometimes requires that we collect or share certain information about you with others, we make sure that you consent to our handling and protection of your personal and policy information.</h5>
+
+
+
+
+                    <h4 class="text-left text-custom-green">Our policies and procedures for collecting and disclosing personal information are detailed below.</h4>
+
+
+
+
+                    <h5 class="text-left text-custom-green">We may collect non-public personal information about you from</h5>
+
+                    <h5 class="text-left indent">- Applications or other forms, interviews, or by other means;</h5>
+
+                    <h5 class="text-left indent">- Your transactions (both personal and online) with us, or others;</h5>
+
+                    <h5 class="text-left indent">- Our Internet website.</h5>
+
+
+
+
+                    <h5 class="text-left text-custom-green">Any information we collect about you is used only:</h5>
+
+                    <h5 class="text-left indent">- To administer your policy or claim;</h5>
+
+                    <h5 class="text-left indent">- As permitted by law;</h5>
+
+                    <h5 class="text-left indent">- As authorized by you.</h5>
+
+
+
+
+                    <h5 class="text-left indent">Some disclosures may be limited to your name, contact details, transaction information with us and other policy information. We may disclose the information we collect with selected employees, agents and associates, and others who use these information to perform their functions to provide you policy services. We maintain physical, electronic and procedural safeguards that comply with legal standards to guard your personal information.</h5>
+
+
+
+
+                    <h5 class="text-left text-custom-green">We may also disclose the information we collect, within legal limitations, to:</h5>
+
+                    <h5 class="text-left indent">- Bureau of Internal Revenue;</h5>
+
+                    <h5 class="text-left indent">- Anti-Money Laundering Council;</h5>
+
+                    <h5 class="text-left indent">- Securities and Exchange Commission.</h5>
+
+
+
+
+                    <h5 class="text-left indent">We require anyone with whom we disclosed your personal information to protect it. We also require that they use it solely for the purpose for which it was disclosed. Otherwise, we do not share any personal information about our customers or former customers unless authorized by the customer or as permitted by law.</h5>
+
+                    <h5>For more details on data protection, you may access our full Privacy Policy statement at <a href="https://www.forestlakememorialparks.com/about/privacy-policy/" target="_blank">https://www.forestlakememorialparks.com/about/privacy-policy/</a>.</h5>
+
+                    <h4 class="text-left text-custom-green">Copyright</h4>
+
+                    <h5 class="text-left indent">All materials contained herein, including but not limited to the trademarks, service marks, trade names, logos, icons, and images are proprietary to Forest Lake, and are duly protected by the Intellectual Property laws of the Philippines. The use of the foregoing is strictly prohibited unless the prior written consent of Forest Lake is obtained for such purpose.</h5>
+
+
+
+
+                    <h5 class="text-left indent">This website may be linked to other websites to which Forest Lake may or may not give its approval or endorsement. Forest Lake does not warrant the absence of errors or omissions, defects, viruses or other harmful components of any material or functions contained in said websites, and neither shall it be held liable for any direct, indirect, consequential or punitive damages resulting from accessing or browsing said websites or from using or downloading materials therein.</h5>
+
+                    <h4 class="text-left text-custom-green">Liabilities</h4>
+
+                    <h5 class="text-left indent">You hold Forest Lake as well as any of their officers and representatives free and harmless, as well as indemnify them, from any and all liabilities, claims, damages, suits arising out of or in connection with the implementation of this agreement, including any and all errors inadvertently committed and any computer-related errors. If despite reasonable precautions that we at Forest Lake have taken, circumstances beyond our control such as failure of electronic or mechanical equipment or communication lines or other interconnection problems or severe natural calamities, or other such events, occur, we shall not be held liable for any losses.</h5>
+
+                    <h4 class="text-left text-custom-green">Declaration</h4>
+
+                    <h5 class="text-left indent">I declare that I have read, understood, and agree with the above Terms and Conditions. I also hereby certify that all the personal data contained herein are true and correct.</h5>
+
+                    <h5 class="text-left indent">I also understand that as a memorial park institution, Forest Lake is subject to existing and future government regulations. I therefore agree to be bound by all applicable domestic and international laws in relation to any matter including, but not limited to, anti-money laundering, tax monitoring and data privacy.</h5>
+
+                    <h5 class="text-left indent">In this connection, I authorize Forest Lake to process my personal and sensitive personal information including but not limited to its collection, use, retention, destruction or sharing to our subsidiaries, affiliates, agents and authorized third parties for any legitimate purpose including, but not limited to, underwriting and administration of policies, marketing and promotion of products, market research, data analytics and automated processing systems, internal and external audit.</h5>
+
+                    <h5 class="text-left">I hold Forest Lake free and harmless from any liability that may arise from any collection, use, destruction or sharing of said information.</h5>
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </center>
+</div>
+<!-- modal terms and condition -->
+
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/SignUpViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/SignUpViewModel.js"></script>
+
+        }
+    }
+}

@@ -1,0 +1,15 @@
+﻿@{
+    String phaseCode = ViewBag.PhaseCode;
+    String sectorCode = ViewBag.SectorCode;
+    String blockCode = ViewBag.BlockCode;
+    String lotClassCode = ViewBag.LotClassCode;
+    String lotStatus = ViewBag.LotStatus;
+    DateTime cutOffDate = ViewBag.CutOffDate;
+}
+
+@*<div class="row">
+        <iframe id="iFrame" class="col-lg-12" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/InventoryList.aspx?phaseCode={0}&sectorCode={1}&blockCode={2}&lotClassCode={3}&lotStatus={4}", phaseCode,sectorCode,blockCode,lotClassCode,lotStatus))"></iframe>
+    </div>*@
+
+<iframe id="i_frame" onload="" style="height:100%;min-height:400px; width:100%; border:0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/InventoryList.aspx?phaseCode={0}&sectorCode={1}&blockCode={2}&lotClassCode={3}&lotStatus={4}&cutOffDate={5}", phaseCode,sectorCode,blockCode,lotClassCode,lotStatus,cutOffDate))"></iframe>
+

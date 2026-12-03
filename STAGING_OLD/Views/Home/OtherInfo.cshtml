@@ -1,0 +1,227 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var pc = ViewBag.ProjectCode;
+    var pa = ViewBag.PANo;
+}
+
+<div id="otherInfoModel">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="m-0 font-weight-bold text-primary">Personal Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Name:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.LastName}}, {{PersonalInfo.FirstName}} {{PersonalInfo.MiddleName}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Email Address:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.EmailAddress}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Mobile:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.MobileNo}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="m-0 font-weight-bold text-primary">Account Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Contract No:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{AccountInfo.PANo}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Lot:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{AccountInfo.Lot}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Site:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{AccountInfo.Site}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h5 class="m-0 font-weight-bold text-primary">Statement of Account & Payments</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs nav-fill" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active soaPayments font-weight-bold" id="bills-tab" data-toggle="tab" href="#bills" role="tab" aria-controls="bills" aria-selected="true">Statement of Account</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link soaPayments font-weight-bold" v-on:click="GetLastPayments" id="payments-tab" data-toggle="tab" href="#payments" role="tab" aria-controls="payments" aria-selected="false">Payments</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="bills" role="tabpanel" aria-labelledby="bills-tab">
+                            <label class="font-weight-bolder mt-2 text-warning">Note: SOA shown is for the current year only.</label>
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Duedate</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in Bills">
+                                        <td class="text-center">{{ moment(item.DueDate).format('LL') }}</td>
+                                        <td class="text-center"><button v-on:click="OpenSOA(item)" class="btn btn-primary"><img src="~/Content/Images/view.png" width="40"></button></td>
+                                    </tr>
+                                    <tr v-if="Bills.length == 0">
+                                        <td colspan="2" class="text-center">No record was found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane fade" id="payments" role="tabpanel" aria-labelledby="payments-tab">
+                            <label class="font-weight-bolder mt-2 text-success">Last 3 payments posted.</label>
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">OR No.</th>
+                                        <th class="text-center">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in Payments">
+                                        <td class="text-center">{{ item.ORNo }}</td>
+                                        <td class="text-right">{{ item.AmountFormatted }}</td>
+                                    </tr>
+                                    <tr v-if="Payments.length == 0">
+                                        <td colspan="2" class="text-center">No record was found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h5 class="m-0 font-weight-bold text-primary">Documents</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Name of Document</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-show="HasBAF">
+                                <td class="">
+                                    <label class="font-weight-bold">Buyer's Application Form</label>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-danger" v-on:click="OpenDocument('BAF')"><i class="fas fa-file-pdf"></i> Download</button>
+                                </td>
+                            </tr>
+                            <tr v-show="HasPA">
+                                <td class="">
+                                    <label class="font-weight-bold">Purchase Agreement</label>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-danger" v-on:click="OpenDocument('PA')"><i class="fas fa-file-pdf"></i> Download</button>
+                                </td>
+                            </tr>
+                            <tr v-show="HasCO">
+                                <td class="">
+                                    <label class="font-weight-bold">Certificate of Rights</label>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-danger" v-on:click="OpenDocument('CO')"><i class="fas fa-file-pdf"></i> Download</button>
+                                </td>
+                            </tr>
+                            <tr v-show="!HasBAF && !HasPA && !HasCO">
+                                <td colspan="2" class="text-center">No documents found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var pc = '@pc';
+        var pa = '@pa';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/OtherInformationViewModel.min.js">
+
+            </script>
+        }
+        else
+        {
+            <script src="~/ViewModels/OtherInformationViewModel.js">
+
+            </script>
+
+        }
+    }
+}

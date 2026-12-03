@@ -1,0 +1,465 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Common.Web.Securities
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Common.Extensions
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Model
+@model ForestLake.PMS.Web.Model.PrivateModel
+<!DOCTYPE html>
+
+<html lang="en">
+<!--[if IE 8]><html class="ie8"  lang="en" dir="ltr"><![endif]-->
+<head>
+    <title>@Html.RenderStringResource("TITLE_BAR_MAIN") - @ViewBag.Title</title>
+    @Html.Partial("Meta")
+    @Styles.Render("~/Content/app", "~/Content/themes", "~/Content/bootstrap", "~/Content/pnotify", "~/Content/dropzonecss", "~/Content/bootstrapswitch", "~/Libraries/intl-mobile-no/intlTelInput.css")
+    @Scripts.Render("~/Scripts/jquery", "~/Scripts/jqueryui", "~/Scripts/bootstrap", "~/Scripts/knockout", "~/Scripts/modernizr", "~/Scripts/blockUI", "~/Scripts/pnotify", "~/Scripts/dropzonejs", "~/Scripts/momentjs", "~/Scripts/dinqyjs", "~/Scripts/bootstrapswitch", "~/Scripts/jqAutocomplete", "~/Scripts/app", "~/Scripts/jquerymaskedinput", "~/Scripts/autonumeric", "~/Scripts/uuid", "~/Scripts/uuid", "~/Scripts/vkbeautify", "~/Libraries/intl-mobile-no/intlTelInput.js", "~/Libraries/intl-mobile-no/utils.js")
+    @RenderSection("dataTables", required: false)
+    @RenderSection("highStocks", required: false)
+    @RenderSection("sideBar", required: false)
+
+
+    <script src="/Libraries/Autonumeric/1.9.12/autonumeric.min.js"></script>
+</head>
+<body>
+    @*<div class="line"></div>*@
+    @Html.Partial("MessageControl")
+    @if (WebAuthObject.IsAuthenticated && WebAuthObject.IsAuthDataNotNull && Model.IsSomething())
+    {
+        String activeMenuName = "";
+        var projectCode = WebAuthObject.AuthenticatedUser.P == "HO" ? null : @WebAuthObject.AuthenticatedUser.P;
+        <header>
+            <div class="header insideHeader marginCenter">
+                <div class="container">
+                    <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">
+                        <a href="@Url.Content("~/")" title="@Html.RenderStringResource("TOOLTIP_PRIVATE_LOGO")">
+                            <img src="@Url.Content(String.Format("~/Content/{0}/Images/logo.png", WebAuthObject.Skin))" class="left" />
+                        </a>
+                    </div>
+                    <div class="rightAlign col-lg-7 col-md-7 col-sm-7 col-xs-7 forlogout" data-model="PrivateModel">
+
+                        <p class="loginText no-margin">
+                            <span>Welcome</span> @String.Format("{0} [{1}]", WebAuthObject.AuthenticatedUser.N, WebAuthObject.AuthenticatedUser.L)
+                        </p>
+                        <p class="no-margin">
+                            Forest Lake Development, Inc - @WebAuthObject.AuthenticatedUser.P
+                        </p>
+                        <ul class="no-margin logInRight" role="menu">
+                            <li><a href="#" title="@Html.RenderStringResource("TOOLTIP_MENU_VIEW_PROFILE")" data-bind="click: SeeProfile">
+                                <i class="glyphicon glyphicon-user"></i>@Html.RenderStringResource("CAPTION_MENU_VIEW_PROFILE")</a>
+                            </li>
+                            <li><a href="../../Public/LogOff" title="@Html.RenderStringResource("TOOLTIP_MENU_LOG_OUT")">
+                                Log Out</a></li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+            <div class="line-blue"></div>
+            <div class="headerNav">
+                <nav role="navigation" class="navbar">
+                    <div class="navbar-header">
+                        <button type="button" data-target="#navbarCollapse" data-toggle="collapse" class="navbar-toggle">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        @*<a href="#" class="navbar-brand"><img src="@Url.Content(String.Format("~/Content/{0}/Images/logo.png", WebAuthObject.Skin))" class="left" /></a>*@
+                    </div>
+                    <div id="navbarCollapse" class="collapse navbar-collapse">
+                        @if (Model.WithMainMenu && Model.MainMenuList.IsSomething() && Model.MainMenuList.Any())
+                        {
+                            <ul class="nav navbar-nav navbar-menu">
+                                @foreach (MainMenuModel menu in Model.MainMenuList)
+                                {
+                                    List<string> masterFiles = new List<string>();
+                                    masterFiles.Add("Master Files");
+                                    masterFiles.Add("User");
+                                    masterFiles.Add("Roles");
+                                    masterFiles.Add("Head Office Reports");
+
+                                    if (projectCode.IsNothing())
+                                    {
+                                        if (masterFiles.Contains(menu.DisplayName))
+                                        {
+                                            if (menu.IsActive)
+                                            {
+                                                activeMenuName = menu.Name;
+
+                                    <li class="dropdown active"><a data-toggle="dropdown" class="dropdown-toggle" href="#">@menu.DisplayName</a>
+
+                                    </li>
+                                            }
+                                            else
+                                            {
+                                    <li class=" dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">@menu.DisplayName</a>
+
+                                    </li>
+                                            }
+                                        }
+
+                                    }
+                                    else
+                                    {
+                                        if (menu.DisplayName != "Master Files" && menu.DisplayName != "Head Office Reports")
+                                        {
+                                            if (menu.IsActive)
+                                            {
+                                                if (menu.DisplayName != "Dashboard")
+                                                { 
+                                    <li class="dropdown active"><a data-toggle="dropdown" class="dropdown-toggle" href="#">@menu.DisplayName</a>
+                                    </li>
+
+                                                }
+                                                else
+                                                {
+                                    <li class="active"><a href="@Url.Content(menu.Path)">@menu.DisplayName</a></li>
+
+                                                }
+                                            }
+                                            else if (menu.DisplayName == "Dashboard")
+                                            {
+
+                                    
+                                    <li><a href="@Url.Content(menu.Path)">@menu.DisplayName</a></li>
+                                            
+                                            }
+                                            else
+                                            {
+                                    <li class=" dropdown"><a data-toggle="dropdown" class="dropdown-toggle" href="#">@menu.DisplayName</a>
+
+                                    </li>
+                                            }
+                                        }
+                                    }
+                                }
+                            </ul>
+                        }
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <div id="wrapper" class="toggled">
+            <div id="sidebar-wrapper">
+                @if (Model.WithMainMenu && Model.MainMenuList.IsSomething() && Model.MainMenuList.Any())
+                {
+                    <ul class="sidebar-nav">
+                        <li class="sidebar-brand">
+                            <a href="#" class="sidebar-title">Master Files
+                            </a>
+                        </li>
+                        @foreach (MainMenuModel menu in Model.MainMenuList)
+                        {
+                            //if (menu.DisplayName.Contains("Master"))
+                            //{
+                            <li class="side-submenu active"><a class="has-dropdown" for="@menu.DisplayName" href="#">
+                            </a>
+                                <ul class="dropdown-submenu">
+                                    @if (Model.WithSubMenu && Model.SubMenuList.IsSomething() && Model.SubMenuList.Any())
+                                    {
+                                        foreach (SubMenuModel subMenu in Model.SubMenuList.Where(t => t.ParentName == menu.Name).OrderBy(t => t.DisplayOrder))
+                                        {
+                                            if (subMenu.DisplayName.Contains("•"))
+                                            {                                   
+                                        <li class="navC @(subMenu.IsActive ? "active" : "")" >
+                                            <a href="@Url.Content(subMenu.Path)">@subMenu.DisplayName.Replace("•", null)</a>
+                                        </li>
+                                            }
+                                            else if (subMenu.Path.Contains("#"))
+                                            {
+                                        <li class="navB"><a href="@Url.Content(subMenu.Path)">@subMenu.DisplayName<span class="caret"></span></a>
+                                        </li>
+                                            }
+                                            else
+                                            {
+                                        <li class="navA"><a href="@Url.Content(subMenu.Path)">@subMenu.DisplayName</a></li>
+                                            }
+                                        }
+                                    }
+
+
+                                </ul>
+                            </li>@*
+                            }
+                            else
+                            {
+                                if (menu.IsActive)
+                                {
+                            <li class="active side-submenu"><a for="@menu.DisplayName" href="@Url.Content(menu.Path)"></a>
+
+                                <ul>
+                                    @if (Model.WithSubMenu && Model.SubMenuList.IsSomething() && Model.SubMenuList.Any())
+                                    {
+                                        foreach (SubMenuModel subMenu in Model.SubMenuList.Where(t => t.ParentName == menu.Name).OrderBy(t => t.DisplayOrder))
+                                        {
+                                        <li class="@(subMenu.IsActive ? "active" : String.Empty)" >
+                                            <a href="@Url.Content(subMenu.Path)">@subMenu.DisplayName</a>
+                                        </li>
+                                        }
+                                    }
+                                </ul>
+                            </li> 
+                                }
+                                else
+                                {
+                            <li class="side-submenu"><a for="@menu.DisplayName" href="@Url.Content(menu.Path)"></a>
+                                <ul>
+                                    @if (Model.WithSubMenu && Model.SubMenuList.IsSomething() && Model.SubMenuList.Any())
+                                    {
+                                        foreach (SubMenuModel subMenu in Model.SubMenuList.Where(t => t.ParentName == menu.Name).OrderBy(t => t.DisplayOrder))
+                                        {
+                                        <li>
+                                            <a href="@Url.Content(subMenu.Path)">@subMenu.DisplayName</a>
+                                        </li>
+                                        }
+                                    }
+                                </ul>
+                            </li> 
+                                }
+                            }*@
+                        }
+                    </ul>
+                }
+            </div>
+
+            <div id="page-content-wrapper">
+                <div class="box-toggle-menu" id="menu-toggle">
+                    <a href="#" class="menu-title">Menu</a><a
+                        href="#" class="box-shadow-menu"></a>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            @RenderBody()
+                            @Html.Partial("Private/Profile")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="container" style="color: #f5f5f5;">
+                <span>Version: </span>@WebConfigApplicationSetting.ApplicationVersion
+                @*<span>&copy; 2014 - @Html.RenderStringResource("TITLE_BAR_MAIN"). Powered by <a href="http://www.primesoft.com">Primesoft</a></span>*@
+            </div>
+        </div>
+    }
+    @if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Private/PrivateViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Private/PrivateViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script> 
+    }
+
+    <script type="text/javascript">
+
+        //$('body').on('focus','.datetime_picker', function(){
+
+        //});​
+        $(document).on({
+            'focus': function () {
+
+                $(this).datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+            },
+            'blur': function () {
+
+
+                $(this).datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+            }
+        }, '.datetime_picker');
+        $(document).ready(function () {
+            //Set height for page content wrapper
+            //var bHeight = $(window).height() - 151;
+            //var pageWrapperHt = $(window).height() - 122;
+            //$("#sidebar-wrapper").css("height", bHeight);
+            //$("#page-content-wrapper").css("height", pageWrapperHt);
+            //$(window).resize(function () {
+            //    var rsBHeight = $(window).height() - 151;
+            //    var rsPageWrapperHt = $(window).height() - 122;
+            //    $("#sidebar-wrapper").css("height", rsBHeight);
+            //    $("#page-content-wrapper").css("height", rsPageWrapperHt);
+            //});
+
+
+            if ($("#navbarCollapse > ul > li.active a").text() == "Dashboard") {
+                $("div.box-toggle-menu").hide();
+            }
+
+            setSubMenu();
+            sideBarToggle();
+            checkActiveMenu();
+            toggleSubMenu();
+            //For IE Scroll
+            if ($("#wrapper").hasClass("toggled")) {
+                $("#wrapper div#sidebar-wrapper").hide();
+            }
+
+            $("#menu-toggle").click(function (e) {
+                checkActiveMenu();
+                $("#wrapper div#sidebar-wrapper").show();
+                $(".sidebar-title").click(function (e) {
+                    e.preventDefault();
+                    $("#wrapper").addClass("toggled");
+                    $("#menu-toggle").show();
+                    $("#wrapper div#sidebar-wrapper").hide();
+                    $(".sidebar-title").hide();
+                });
+            });
+
+        });
+
+        $(document).on({
+            'focus': function () {
+                $('.datetime_picker').mask("99/99/9999");
+            },
+            'blur': function () {
+                $('.datetime_picker').mask("99/99/9999");
+            }
+        }, 'body');
+
+        function checkActiveMenu() {
+            var activeMenu = $(".headerNav ul.navbar-menu > li.active").find("a").text();
+            $(".sidebar-brand a.sidebar-title").text(activeMenu);
+            $(".sidebar-title").show();
+            $("ul.sidebar-nav li.side-submenu").each(function () {
+                var menuList = $(this).find("a").attr("for");
+                if (activeMenu == menuList) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        }
+
+        function setSubMenu() {
+            $(".headerNav li a").click(function (e) {
+                if ($(this).text() != 'Dashboard') {
+                    $("#navbarCollapse").removeClass("in");
+                    $(".headerNav li a").parent().removeClass("active");
+                    $(this).parent().addClass("active");
+                    $("#wrapper").removeClass("toggled");
+                    $("#menu-toggle").hide();
+
+                    $(".sidebar-brand").show('slide', { direction: 'left' }, 400);
+                    $("#wrapper div#sidebar-wrapper").show();
+                    var clickedMenu = $(this).text();
+                    $(".sidebar-brand a.sidebar-title").text(clickedMenu);
+                    $(".sidebar-title").show();
+                    $(".sidebar-title").click(function (e) {
+                        e.preventDefault();
+                        $(".sidebar-title").hide();
+                        $("#wrapper").addClass("toggled");
+                        $("#menu-toggle").show();
+                        $(".sidebar-brand").hide('slide', { direction: 'left' }, 500);
+                        $("#wrapper div#sidebar-wrapper").hide();
+                    });
+                    $("ul.sidebar-nav li.side-submenu").each(function () {
+                        var menuList = $(this).find("a").attr("for");
+                        if (clickedMenu == menuList) {
+                            $(this).show();
+                        } else {
+                            $(this).hide();
+                        }
+                    });
+
+
+                }
+                //if ($("div.box-toggle-menu").length != 0) {
+                //    //alert("test");
+                //    $("#page-content-wrapper").click(function (e) {
+                //        e.stopPropagation();
+                //        //alert("test");
+                //        $("#wrapper").addClass("toggled");
+                //        $("#menu-toggle").show();
+                //        $(".sidebar-brand").hide('slide', { direction: 'left' }, 500);
+
+                //        $("#menu-toggle").click(function (i) {
+                //            i.preventDefault();
+                //            //alert("test");
+                //            $("#wrapper div#sidebar-wrapper").show();
+                //        });
+                //    });
+                //}
+            });
+
+
+        }
+
+        function sideBarToggle() {
+            //Menu Toggle
+            $("#menu-toggle").click(function (e) {
+                e.preventDefault();
+                $("#menu-toggle").hide();
+                //alert("dito");
+                $("#wrapper").removeClass("toggled");
+                $("#wrapper div#sidebar-wrapper").show();
+                $(".sidebar-brand").show('slide', { direction: 'left' }, 400);
+            });
+
+            $(".sidebar-title").click(function (e) {
+                e.preventDefault();
+                $("#wrapper").addClass("toggled");
+                $("#menu-toggle").show();
+                $(".sidebar-brand").hide('slide', { direction: 'left' }, 500);
+            });
+
+            //Animate Menu Toggle
+            $(".box-toggle-menu").hover(function () {
+                $(".box-toggle-menu").stop().animate({ "left": "19px" }, 200);
+                $(".box-shadow-menu").css("opacity", "1");
+            });
+            $(".box-toggle-menu").mouseleave(function () {
+                $(".box-toggle-menu").stop().animate({ "left": "-31px" }, 400);
+                $(".box-shadow-menu").css("opacity", "0.4");
+            });
+
+            //Hide Footer (Main Page)
+            if ($("div#wrapper").length != 0) {
+                $(".footer").hide();
+            }
+        }
+
+        function toggleSubMenu() {
+            $(".sidebar-nav ul li.navB > a").click(function (e) {
+                e.preventDefault();
+                $(this).parent("li").nextUntil(".navB").slideToggle(400);
+                //$(this).parent("li").toggleClass("dropup");
+            });
+
+            $(".sidebar-nav ul li.navC.active").nextUntil(".navB").show()
+            $(".sidebar-nav ul li.navC.active").show()
+            $(".sidebar-nav ul li.navC.active").prevUntil(".navB").show()
+        }
+
+        $(function () {
+            //var bHeight = $(window).height() - 151;
+            //var pageWrapperHt = $(window).height() - 122;
+            //$("#sidebar-wrapper").css("height", bHeight);
+            //$("#page-content-wrapper").css("height", pageWrapperHt);
+            //$(window).resize(function () {
+            //    var rsBHeight = $(window).height() - 151;
+            //    var rsPageWrapperHt = $(window).height() - 122;
+            //    $("#sidebar-wrapper").css("height", rsBHeight);
+            //    $("#page-content-wrapper").css("height", rsPageWrapperHt);
+            //});
+        });
+
+
+        $(document).ajaxComplete(function () {
+            var current_Url = window.location.href.substring(window.location.href.indexOf('/') + 1);
+            var className = current_Url.split("/");
+            var firstUrl = className[2];
+            var secUrl = className[3];
+            var final = ("/" + firstUrl + "/" + secUrl);
+            $('.leftMenu ul li ul li p a[href="' + final + '"]').addClass('active');
+            $('.leftMenu ul li ul li p a[href="' + final + '"]').closest("ul").siblings("p").addClass("active");
+            $('.leftMenu ul li ul li p a[href="' + final + '"]').closest("ul").show();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+﻿@using ForestLake.SMT.Helpers;
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="metro4:init" content="false">
+    <title>Forest Lake Portal - @ViewBag.Title</title>
+    @*<link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.1/dist/leaflet.css" />
+        <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css" media="screen">
+
+        <script type="text/javascript" src="https://unpkg.com/leaflet@1.3.1/dist/leaflet.js"></script>
+        <script type="text/javascript" src="http://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+        <script src="~/Libraries/imageViewer2/imgViewer2.js"></script>*@
+
+    <link rel="stylesheet" href="~/Libraries/metro-ui/css/metro-all.css" />
+
+    @Scripts.Render("~/bundles/jquery")
+
+
+    @Styles.Render("~/libraries/leafletCSS")
+    @Styles.Render("~/libraries/owlCarouselCSS")
+    @Scripts.Render("~/scripts/imageViewer")
+    @Styles.Render("~/libraries/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        body {
+            background-color: #e6fff5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shifted-content">
+        <header data-role="appbar" data-expand-point="lg" class="app-bar bg-cream fg-white pos-static" id="headers">
+            @*<button class="app-bar-item c-pointer" id="toggleSideBar">
+                    <span class="mif-apps mif-3x fg-white"></span>
+                </button>*@
+            <div class="company-name">
+                <a href="~/Home/Index"><img src="~/Content/Images/logo.png" class="logo" /></a>
+            </div>
+            <ul class="user">
+                <li>
+                    <a href="#" class="icon dropdown-toggle"><span class="mif-user icon"></span>@WebAuthObject.AuthenticatedUser.UN</a>
+                    <ul class="d-menu put-right" data-role="dropdown">
+                        <li><a href="javascript:void(0)" id="myProfileLink"><span class="mif-user icon"></span>My Profile</a></li>
+                        <li>
+                            @using (Html.BeginForm("LogOff", "Public", FormMethod.Post,
+                                          new { enctype = "multipart/form-data", id = "logoutForm" }))
+                            {
+                                <a href="#" id="logOutLink" onclick="document.getElementById('logoutForm').submit();"> <span class="mif-exit icon"></span>Logout</a>
+                            }
+
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </header>
+    </div>
+    <div class="bg-gold" style="height:3px; width:100%;"></div>
+
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+    @Scripts.Render("~/scripts/js")
+    @Scripts.Render("~/scripts/vue")
+    @Scripts.Render("~/scripts/linq")
+    @Scripts.Render("~/scripts/owlCarouselJS")
+    @Scripts.Render("~/scripts/leafletJS")
+
+
+    <div class="dialog" data-role="dialog" id="appNotifier">
+        <div class="dialog-title fg-white pt-4 pb-4 text-center" v-bind:class="{ 'bg-red' : type=== 'error', 'bg-green' : type === 'success', 'bg-gray': type !== 'error' && type !== 'success' }">{{header}}</div>
+        <div class="dialog-content" v-html="message">
+
+        </div>
+        <div class="dialog-actions">
+            <button class="button js-dialog-close float-right">Close</button>
+        </div>
+    </div>
+
+
+    <script>
+        var saveChangePasswordButton = [
+            {
+                html: "<span class='mif-floppy-disk'></span>",
+                cls: "bg-modified-green small",
+                onclick: "myProfileForm.SaveData(true)"
+            },
+        ]
+
+        var saveSecurityButton = [
+            {
+                html: "<span class='mif-floppy-disk'></span>",
+                cls: "bg-modified-green small",
+                onclick: "myProfileForm.Save(false)"
+            },
+        ]
+    </script>
+
+    <div class="dialog" data-role="dialog" data-width="800" id="myProfileDialog">
+        <div data-role="validator">
+            <div class="dialog-title dialog-header-style">My Profile</div>
+            <div class="dialog-content" id="profileForm">
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>First Name:</label>
+                    </div>
+                    <div class="cell-9">
+                        <input type="text" v-model="UserData.FirstName" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>Middle Name:</label>
+                    </div>
+                    <div class="cell-9">
+                        <input type="text" v-model="UserData.MiddleName" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>Last Name:</label>
+                    </div>
+                    <div class="cell-9">
+                        <input type="text" v-model="UserData.LastName" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>Password:</label>
+                    </div>
+                    <div class="cell-9">
+                        <input id="profilePassword" type="password" v-model="UserData.Password" data-validate="required" name="profilePassword" data-role="input" data-clear-button="false" data-reveal-button="false" data-custom-buttons="saveChangePasswordButton" />
+                        <span class="invalid_feedback">
+                            Password is required.
+                        </span>
+                    </div>
+                </div>
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>Confirm Password:</label>
+                    </div>
+                    <div class="cell-9">
+                        <input id="profileConfirmPassword" type="password" v-model="UserData.ConfirmPassword" data-validate="required" data-role="input" data-clear-button="false" data-reveal-button="false" name="profileConfirmPassword" />
+                        <span class="invalid_feedback">
+                            Password and Confirm Password did not match.
+                        </span>
+                    </div>
+                </div>
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>Security Question:</label>
+                    </div>
+                    <div class="cell-9">
+                        <select id="profileSecurityQuestions" data-role="select" disabled="UserData.IsFirstLogIn"></select>
+                    </div>
+                </div>
+                <div class="row pb-2">
+                    <div class="cell-3">
+                        <label>Security Answer:</label>
+                    </div>
+                    <div class="cell-9">
+                        <input id="profileSecurityAnswer" type="text" v-model="UserData.SecurityAnswer" disabled="UserData.IsFirstLogIn" data-validate="required" data-role="input" data-clear-button="false" data-reveal-button="false" data-custom-buttons="saveSecurityButton" />
+                        <span class="invalid_feedback">
+                            Security Answer is required.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-actions">
+                <button class="button js-dialog-close float-right" v-show="!UserData.IsFirstLogIn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Libraries/application/Notifier.js"></script>
+    <script src="~/ViewModels/MyProfileViewModel.js"></script>
+
+    <script>
+        var holdOnOptions = {
+            theme: "sk-cube-grid",
+            message: 'Loading...',
+            backgroundColor: "#C6B7B7",
+            textColor: "white"
+        };
+
+        axios.interceptors.request.use(config => {
+            config.activity = Metro.activity.open({
+                type: 'simple',
+                overlayColor: '#f2f2f2',
+                overlayClickClose: false,
+                overlayAlpha: 0.6,
+                text: '<div class=\'mt-2 text-small\'>' + holdOnOptions.message + '</div>'
+            });
+
+            return config;
+        }, error => {
+            Metro.activity.close(error.config.activity);
+            return error;
+        });
+
+
+        axios.interceptors.response.use(response => {
+            Metro.activity.close(response.config.activity);
+            return response;
+        }, error => {
+            Metro.activity.close(error.config.activity);
+            return error;
+        });
+
+        $(document).ready(function () {
+
+            $('#myProfileLink').click(function () {
+                myProfileForm.ShowProfile();
+            })
+
+            if ('@WebAuthObject.AuthenticatedUser.FL' == 'True') {
+                $('#myProfileLink').click();
+            }
+        })
+    </script>
+
+
+    @RenderSection("Scripts", required: false)
+
+
+</body>
+</html>

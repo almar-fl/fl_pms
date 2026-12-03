@@ -1,0 +1,440 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null)
+{
+
+    @section highStocks
+    {
+        @Scripts.Render("~/bundles/highstock")
+    }
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="col-lg-6">
+                <div class="dashboard-form">
+                    <div class="dashboard-title">Aging Dashboard</div>
+                    <div class="dashboard-body">
+                        <div data-model="AgingModel">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-2">
+                                        <label>Cut-off Date:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateFrom" class="text-left datetime_picker"
+                                            placeholder="MM/dd/yyyy" data-bind="value: CutOff, valueUpdate: 'afterkeydown'"
+                                            required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-4">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Items
+                                                    </th>
+                                                    <th>No.
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tr>
+                                                <td style="text-align: left">Last PA Used
+                                                </td>
+                                                <td data-bind="text: LastPAUsed" style="text-align: right"></td>
+                                            </tr>
+                                            <tbody data-bind="foreach: DashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text: AgingDescription" style="text-align: left"></td>
+                                                    <td data-bind="text: AgingCount"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div id="agingDashboard">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dashboard-form">
+                    <div class="dashboard-title">For Posting</div>
+                    <div class="dashboard-body">
+                        <div data-model="ForPostingModel">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-2">
+                                        <label>Date From:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateFrom" class="text-left datetime_picker"
+                                            placeholder="MM/dd/yyyy" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'"
+                                            required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <label>Date To:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateTo" class="text-left datetime_picker" placeholder="MM/dd/yyyy"
+                                            data-bind="value: DateTo, valueUpdate: 'afterkeydown'" required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-4">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Items
+                                                    </th>
+                                                    <th>No.
+                                                    </th>
+                                                    <th>Amount</th>
+                                                </tr>
+                                            </thead>
+                                            <tr>
+                                                <td style="text-align: left; background-color: #a9d08e; font-weight: bolder" colspan="3">
+                                                    SALES</td>
+                                            </tr>
+                                            <tbody data-bind="foreach: SalesModuleDashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text:PostingItem" style="text-align: left"></td>
+                                                    <td data-bind="text:NumberOfPostingItemToString"></td>
+                                                    <td data-bind="text:PostingAmountToString" style="text-align: right"></td>
+                                                </tr>
+                                            </tbody>
+                                            <tr>
+                                                <td style="text-align: left; background-color: #a9d08e; font-weight: bolder" colspan="3">
+                                                    A/R</td>
+                                            </tr>
+                                            <tbody data-bind="foreach: AccountsReceivableModuleDashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text:PostingItem" style="text-align: left"></td>
+                                                    <td data-bind="text:NumberOfPostingItemToString"></td>
+                                                    <td data-bind="text:PostingAmountToString" style="text-align: right"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div id="forPostingDashboard">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="col-lg-6">
+                <div class="dashboard-form">
+                    <div class="dashboard-title">Lot Inventory</div>
+                    <div class="dashboard-body">
+                        <div data-model="LotInventoryModel" style="margin:17px 0 18px;">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-12">
+                                    </div>                        
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-4">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Status
+                                                    </th>
+                                                    <th>No. of Lots
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: DashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text:LotStatus" style="text-align: left"></td>
+                                                    <td data-bind="text:NumberOfLotToString"></td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr style="background-color: #ddebf7">
+                                                    <td style="font-weight: bolder">TOTAL</td>
+                                                    <td style="text-align: right; font-weight: bolder" data-bind="text: TotalLot"></td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div id="lotInventoryDashboard">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dashboard-form">
+                    <div class="dashboard-title">Contract Adjustment</div>
+                    <div class="dashboard-body">
+                        <div data-model="ContractAdjustmentModel">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-2">
+                                        <label>Date From:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" class="text-left datetime_picker"
+                                            placeholder="MM/dd/yyyy" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'"
+                                            required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <label>Date To:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" class="text-left datetime_picker" placeholder="MM/dd/yyyy"
+                                            data-bind="value: DateTo, valueUpdate: 'afterkeydown'" required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-4">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Items
+                                                    </th>
+                                                    <th>No.
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: DashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text:ContractAdjustmentItem" style="text-align: left"></td>
+                                                    <td data-bind="text:NumberOfContractAdjusmentToString"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div id="contractAdjustmentDashboard">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="col-lg-12">
+                <div class="dashboard-form">
+                    <div class="dashboard-title">Sale Information</div>
+                    <div class="dashboard-body">
+                        <div data-model="SalesModel">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-2">
+                                        <label>Date From:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateFrom" class="text-left datetime_picker"
+                                            placeholder="MM/dd/yyyy" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'"
+                                            required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <label>Date To:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateTo" class="text-left datetime_picker" placeholder="MM/dd/yyyy"
+                                            data-bind="value: DateTo, valueUpdate: 'afterkeydown'" required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-12">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Items
+                                                    </th>
+                                                    <th>No.
+                                                    </th>
+                                                    <th>No. of Lots
+                                                    </th>
+                                                    <th>NTP 1
+                                                    </th>
+                                                    <th>Discount 1
+                                                    </th>
+                                                    <th>Discount 2
+                                                    </th>
+                                                    <th>NTP 2</th>
+                                                    <th>Commissionable NTP</th>
+                                                    <th>MCF Amount</th>
+                                                    <th>VAT</th>
+                                                    <th>LLP 1</th>
+                                                    <th>LLP 2</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: DashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text:SaleItem" style="text-align: left"></td>
+                                                    <td data-bind="text:NumberOfSaleToString" style="text-align: right"></td>
+                                                    <td data-bind="text:NumberOfLotToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleNTPOneToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleDiscountOneToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleDiscountTwoToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleNTPTwoToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleCommissionableNTPToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleMCFAmountToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleVATToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleLLPOneToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SaleLLPTwoToString" style="text-align: right"></td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot data-bind="visible: HasNoData">
+                                                <tr>
+                                                    <td colspan="12" style="text-align: center">No data found.
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    @*<div class="col-lg-7">
+                    <div id="salesDashboard">
+                    </div>
+                </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="col-lg-12">
+                <div class="dashboard-form">
+                    <div class="dashboard-title">Collection Information Dashboard</div>
+                    <div class="dashboard-body">
+                        <div data-model="CollectionModel">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-2">
+                                        <label>Date From:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateFrom" class="text-left datetime_picker"
+                                            placeholder="MM/dd/yyyy" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'"
+                                            required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <label>Date To:</label>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <input type="text" name="dateTo" class="text-left datetime_picker" placeholder="MM/dd/yyyy"
+                                            data-bind="value: DateTo, valueUpdate: 'afterkeydown'" required />
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-lg-12">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>OR Amount
+                                                    </th>
+                                                    <th>Net Commission
+                                                    </th>
+                                                    <th>Actual cash
+                                                    </th>
+                                                    <th>SPOT Cash
+                                                    </th>
+                                                    <th>Reservation
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: DashboardDetails">
+                                                <tr>
+                                                    <td data-bind="text:ORAmountCollectionToString" style="text-align: right"></td>
+                                                    <td data-bind="text:NetCommissionCollectionToString" style="text-align: right"></td>
+                                                    <td data-bind="text:ActualCashCollectionToString" style="text-align: right"></td>
+                                                    <td data-bind="text:SpotCashCollectionToString" style="text-align: right"></td>
+                                                    <td data-bind="text:ReservationCollectionToString" style="text-align: right"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    @*<div class="col-lg-7">
+                    <div id="collectionDashboard">
+                    </div>
+                </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/DashboardViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/DashboardViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+
+    <script type="text/javascript">
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+        });
+
+    </script>
+}

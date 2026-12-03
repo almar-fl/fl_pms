@@ -1,0 +1,177 @@
+﻿@using ForestLake.PMS.Web.Model.Common
+@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = Html.RenderStringResource("TITLE_BAR_UTILITIES_MCS");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+    
+    @Html.Partial("Private/Tools/ProspectSelectionControl", new DialogSelectionModel
+{
+    DialogId = "ProspectSelectionDialog",
+    ModelName = "ProspectSelectionModel"
+});
+    
+    @Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+{
+    DialogId = "ContractEntrySelectionDialog",
+    ModelName = "ContractEntrySelectionModel"
+});
+    
+  
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title pageTitlePanel text-left">Import Collection</h4>
+                </div>
+                <div class="panel-body form-horizontal">
+                    <div class="panel panel-default ">
+                        <div class="panel-body" data-model="QueryModel">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <div class="form-group">
+                                            <label for="TransactionDateFrom">@Html.RenderStringResource("CAPTION_UTILITIES_MCS_IC_TRANSACTION_DATE_FROM")</label>
+                                            <input type="text" class="form-control datetime_picker" placeholder="Transaction Date From" name="TransactionDateFrom" data-bind="value: TransactionDateFrom, valueUpdate: 'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <div class="form-group">
+                                            <label for="To">@Html.RenderStringResource("CAPTION_UTILITIES_MCS_IC_TRANSACTION_DATE_TO")</label>
+                                            <input type="text" class="form-control datetime_picker" placeholder="Transaction Date To" name="To" data-bind="value: TransactionDateTo, valueUpdate: 'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <div class="form-group">
+                                            <label for="Collector">@Html.RenderStringResource("CAPTION_UTILITIES_MCS_EIC_COLLECTOR")</label>
+                                            <select class="form-control" name="Collector" data-bind="options: Collectors, optionsText: 'Text', optionsValue: 'Value', value: Collector"></select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <div class="form-group">
+                                            <label>Customer Name</label>
+                                            <input type="text" id="prospectName" class="form-control" data-bind="value: ProspectName" />
+                                            <input type="hidden"  data-bind="value: Prospect"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <div class="form-group">
+                                            <label>PA No.</label>
+                                            <input type="text" id="paNo" class="form-control" data-bind="value: PurchaseAgreementNumber, visible: !IsPaSelectShown()" />
+                                            <select class="form-control" data-bind="options: PurchaseAgreementNumbers, optionsText: 'Text', optionsValue: 'Value', value: PurchaseAgreementNumber, visible: IsPaSelectShown"></select>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <div class="form-group">
+                                            <label>Payment Mode</label>
+                                            <select class="form-control" data-bind="options: PaymentModes, optionsText: 'Text', optionsValue: 'Value', value: PaymentMode"></select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="btn-group" role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                            @Html.Partial("Private/TableTemplate", new TableTemplateModel
+                                   {
+
+                                       ContainerAttributes = "visible: true",
+                                       CustomRowActions = new List<CustomActionModel>
+                                            {
+                                                new CustomActionModel
+                                                {
+                                                    Title = "Post",
+                                                    DataBindAttributes = "value: LotDescriptionOrNumber",
+                                                    IsPost = true
+                                                },
+                                            },
+                                       CustomTableActions = ViewBag.PageModel.ElementBindings.Contains("Import") ? new List<CustomActionModel>
+                                            {
+                                                new CustomActionModel
+                                                {
+                                                    Title = "Import",
+                                                    Text = "Import",
+                                                    DataBindAttributes = "click: ImportCollections"
+                                                }
+                                            } : null,
+                                       TableId = "MCSTable",
+                                       TemplateId = "MCSTableTemplate",
+                                       TableColumns = new
+                                       {
+                                           OrNumber = "OR No.",
+                                           PurchaseAgreementNumber = "PA #",
+                                           LotDescription = "Lot Description",
+                                           CustomerName = "Customer name",
+                                           AmountPaidString = "Amount Paid",
+                                           PaymentMode = "Payment Mode"
+                                       }
+                                   })
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+   
+   
+
+
+  if (WebConfigApplicationSetting.GoLive)
+  {
+    <script src="@Url.Content("~/ViewModels/Utilities/ImportCollectionViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+  }
+  else
+  {
+    <script src="@Url.Content("~/ViewModels/Utilities/ImportCollectionViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+  }
+    
+    
+    <script type="text/javascript">
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+            //$('.container').css('max-width', '100%').css('width', '100%');
+            $('[placeholder]').focus(function () {
+                var input = $(this);
+
+                if (input.val() == input.attr('placeholder')) {
+                    input.val('');
+                    input.removeClass('placeholder');
+                }
+            }).blur(function () {
+                var input = $(this);
+
+                if (input.val() == '' || input.val() == input.attr('placeholder')) {
+                    input.addClass('placeholder');
+                    input.val(input.attr('placeholder'));
+                }
+            }).blur();
+        });
+    </script>
+}

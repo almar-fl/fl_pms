@@ -1,0 +1,112 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = "Audit Trail";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="true" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse in" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Controller">Controller</label>
+                                                <select id="Controller" class="span12 form-control" data-bind="options: Controllers, optionsText: 'Text', optionsValue: 'Value', value: Controller"></select>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Project">Project</label>
+                                                <select id="Project" class="span12 form-control" data-bind="options: Projects, optionsText: 'Text', optionsValue: 'Value', value: Project"></select>
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                 
+
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+    {
+        AddButtonAttributes = "click: Add",
+        ContainerAttributes = "visible: true",
+        DeleteButtonAttributes = "click: Delete",
+        EditButtonAttributes = "click: Edit",
+        HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+        HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+        CustomRowActions = new List<CustomActionModel>(){
+        new CustomActionModel{
+            DataBindAttributes = "click: GetXML",
+            Title = "Get XML",
+            Icon = "detailIcon"
+        }},
+        TableId = "AuditTrailTable",
+        TemplateId = "AuditTrailTableTemplate",
+        TableColumns = new
+        {
+            HistoryId = "Id",
+            Key = "Key",
+            Action = "Action",
+            DateOfAction = "Date Of Action",
+            DoneBy = "Done By"
+        }
+    })
+    
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/AuditTrailViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/AuditTrailViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+}

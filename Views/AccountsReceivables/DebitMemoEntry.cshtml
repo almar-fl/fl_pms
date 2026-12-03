@@ -1,0 +1,199 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ACCOUNTS_RECEIVABLES_DEBIT_MEMO_ENTRY");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    if (ViewBag.PageModel.ElementBindings.Contains("View"))
+    {
+    
+      @Html.Partial("Private/Tools/ProspectSelectionControl", new DialogSelectionModel
+    {
+        DialogId = "ProspectSelectionDialog",
+        ModelName = "ProspectSelectionModel"
+    });
+    
+        @Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+    {
+        DialogId = "ContractEntrySelectionDialog",
+        ModelName = "ContractEntrySelectionModel"
+    });    
+        
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="debitMemoEntryMaintenance" style="" class="text-left fieldset-body addNewData">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="width: 100%">
+                        <div class="row" data-model="DebitMemoEntryModel">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                    <h4>Debit Memo Entry Form</h4>
+                                    <form role="form">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_PROSPECT_NAME")<span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" id="prospectName" data-bind="value: ProspectName" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_PROSPECTID")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" data-bind="value: ProspectId, enable: false" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_PANO") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" id="paNo" data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown" />
+                                                        <select class="form-control" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: ContractEntry, visible: !IsPaNumberSearchShown()"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DME_LOT_DESCRIPTION")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" data-bind="value: LotDescription, enable: false" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TRANSACTION_TYPE") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="DebitMemoType" data-bind="options: DebitMemoTypes, optionsText: 'Text', optionsValue: 'Value', value: DebitMemoType"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_COLLECTOR") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="CollectorDetail" data-bind="options: CollectorDetails, optionsText: 'Text', optionsValue: 'Value', value: CollectorDetail"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_INVOICE_DATE") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control datetime_picker2" readonly="readonly"  style="cursor:pointer;background-color:white"  data-bind="value: Date, valueUpdate: 'afterkeydown'" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_INVOICE_AMOUNT") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" id="amount" class="form-control text-right" data-bind="value: Amount, numeric: Amount" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_DISCOUNT_PLAN")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="DiscountPlan" data-bind="options: DiscountPlans, optionsText: 'Text', optionsValue: 'Value', value: DiscountPlan"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_DISCOUNT_AMOUNT")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control text-right" data-bind="value: Discount" readonly="readonly"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TAX") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="TaxSetup" data-bind="options: TaxSetups, optionsText: 'Text', optionsValue: 'Value', value: TaxSetup"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TAX_AMOUNT")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control text-right" data-bind="value: Tax" readonly="readonly"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_DUEDATE") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control datetime_picker2" style="cursor:pointer" readonly="readonly" placeholder="MM/dd/yyyy" data-bind="value: DueDate, valueUpdate: 'afterkeydown'" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_TOTAL_AMOUNT")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control text-right" data-bind="value: TotalAmount, enable: false" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_DMED_REMARKS")</label>
+                                                    </div>
+                                                    <div class="col-lg-10">
+                                                        <input type="text" class="form-control" data-bind="value: Remarks" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="buttons">
+                                    <input type="button" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_DME_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/AccountsReceivables/DebitMemoEntryViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/AccountsReceivables/DebitMemoEntryViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    
+    <script type="text/javascript">
+
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66'});
+
+        });
+
+    </script>
+}

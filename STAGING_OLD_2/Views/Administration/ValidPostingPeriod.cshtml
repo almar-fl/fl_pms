@@ -1,0 +1,176 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+
+@{
+    List<string> bindings = new List<string>();
+    bindings.Add("Update");
+    bindings.Add("Create");
+    ViewBag.PageModel.ElementBindings = bindings;
+    ViewBag.Title = "Valid Posting Period";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+    <div data-model="MaintenanceModel" class="dialog" id="ValidPostingMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row">
+                <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="proj"><span class="reqd">*</span>Site </label>
+                                <select class="form-control" id="proj" required data-bind="options: Projects, optionsText: 'Text', optionsValue: 'Value', value: Project, enable:true"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="dFrom"><span class="reqd">*</span>Effective Date</label>
+                                <input type="text" class="form-control datetime_picker" required id="dFrom" placeholder="MM/dd/yyyy" readonly="readonly" data-bind="value: DateFrom">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="dTo">End Date</label>
+                                <input type="text" class="form-control datetime_picker2" required id="dTo" placeholder="MM/dd/yyyy" readonly="readonly" data-bind="value: DateTo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <input type="checkbox" data-bind="checked: IsActive" />
+                                <label>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_IS_ACTIVE")</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 dialogFooter">
+                <button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>
+                <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+            </div>
+        </div>
+        @* <div class="buttons">
+                <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_PROVINCE_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+                <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+            </div>*@
+
+    </div>
+
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+{
+    AddButtonAttributes = "click: Add",
+    ContainerAttributes = "visible: true",
+    EditButtonAttributes = "click: Edit",
+    HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+    HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+    TableId = "ValidPostingPeriodTable",
+    TemplateId = "ValidPostingPeriodTableTemplate",
+    TableColumns = new
+    {
+
+        DateFrom = "EffectiveDateFrom",
+        DateTo = "EffectiveDateTo",
+        IsActive = "IsActive",
+        ProjectCode = "ProjectCode",
+        LastModifiedBy = "LastModifiedBy"
+    },
+    CustomRowActions = new List<CustomActionModel>
+     {
+        new CustomActionModel
+         {
+         Title = "View Request",
+         Icon = "detailIcon",
+         DataBindAttributes = "click: ShowRequests"
+         }
+    }
+});
+
+
+    <div class="dialog" id="accountMap" style="display: none;">
+          @Html.Partial("Private/TableTemplate", new TableTemplateModel
+     {
+         TableId = "PostingPeriodRequestTable",
+         TemplateId = "PostingPeriodRequestTableTemplate",
+         TableColumns = new
+         {
+             StringModules = "Modules",
+             StartingDate = "EffectiveDate",
+             EffectiveDateTo = "EffectiveDateTo",
+             Requestor = "User",
+             Message = "Message",
+             RequestStatus = "Status",
+             CreatedDate = "CreatedDate"
+         },
+         CustomRowActions = new List<CustomActionModel>
+        {
+            new CustomActionModel
+            {
+                Title = "Accept",
+                Icon = "glyphicon glyphicon-ok",
+                Text = "Accept",
+                DataBindAttributes = "click: Approved, visible: IsApprovable"
+            }, new CustomActionModel
+            {
+                Title = "Decline",
+                Text = "Decline",
+                Icon = "glyphicon glyphicon-remove",
+                DataBindAttributes = "click: Reject, visible: IsApprovable"
+            }
+         }
+     })
+         
+        <!--<div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 dialogFooter">-->
+                @*<button type="button" class="btn btn-primary" data-bind="click: Save">Save</button>*@
+                <!--<button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+            </div>
+        </div>-->
+    </div>
+
+
+
+    <script src="@Url.Content("~/ViewModels/Administration/ValidPostingPeriodViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+
+<script>
+
+    $('.datetime_picker').datepicker({
+        autoclose: true,
+        //maxDate: "currentDate",
+        changeYear: true,
+        changeMonth: true
+    }).on('changeDate', function (ev) {
+        $(this).datepicker('hide');
+    });
+
+
+    $('.datetime_picker2').datepicker({
+        autoclose: true,
+        changeYear: true,
+        changeMonth: true,
+        minDate: "currentDate"
+    }).on('changeDate', function (ev) {
+        $(this).datepicker('hide');
+    });
+
+
+</script>

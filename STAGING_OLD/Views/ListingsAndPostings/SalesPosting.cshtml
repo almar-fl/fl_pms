@@ -1,0 +1,669 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_LAP_LOT_SALES");
+    // Layout = "~/Views/Shared/PrivateLayout.cshtml";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+   
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+    
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+    <div class="row text-left fieldset-body">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="true" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse in" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="Surname">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_SURNAME")</label>
+                                                <input type="text" class="form-control" placeholder="Surname" name="Surname" data-bind="value: Surname" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="FirstName">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_FIRST_NAME")</label>
+                                                <input type="text" class="form-control" placeholder="First Name" name="FirstName" data-bind="value: FirstName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                            <div class="form-group">
+                                                <label for="MiddleName">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_MIDDLE_NAME")</label>
+                                                <input type="text" class="form-control" placeholder="Middle Name" name="MiddleName" data-bind="value: MiddleName" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <div class="form-group">
+                                                <label for="LotDescription">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_LOT_DESCRIPTION")</label>
+                                                <input type="text" class="form-control" placeholder="Lot Description" name="LotDescription" data-bind="value: LotDescription" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <div class="form-group">
+                                                <label for="SalesType">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_TYPE")</label>
+                                                <select class="form-control" name="SalesType" data-bind="options: SalesTypes, optionsText: 'Text', optionsValue: 'Value', value: SalesType"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <div class="form-group">
+                                                <label for="DatePosted">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_DATEPOSTED")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" name="DatePosted" data-bind="value: DatePosted, valueUpdate: 'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                            <div class="form-group">
+                                                <label for="PostStatus">@Html.RenderStringResource("CAPTION_SALES_POSTING_QUERY_STATUS")</label>
+                                                <select class="form-control" name="PostStatus" data-bind="options: PostStatuses, optionsText: 'Text', optionsValue: 'Value', value: PostStatus"></select>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @*<div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="btn-group" role="group" aria-label=".......">
+                                                <button class="btn btn-primary" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ADJUSTMENT_SEARCH_BUTTON")</button>
+                                            </div>
+                                        </div>
+                                    </div>*@
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ADJUSTMENT_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+                    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+                    {
+                        ContainerAttributes = "visible: true",
+                        DeleteButtonAttributes = "click: Delete, visible: !IsPosted",
+                        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+                        CustomRowActions = new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "Post",
+                                DataBindAttributes = "value: ComposedId + '|' + SalesType, visible: !IsPosted",
+                                IsPost = true
+                            },
+                            new CustomActionModel
+                            {
+                                Title = "View",
+                                Icon = "viewIcon",
+                                DataBindAttributes = "click: View"
+                            }
+                        },
+                        CustomTableActions = ViewBag.PageModel.ElementBindings.Contains("Post") ? new List<CustomActionModel>
+                        {
+                            new CustomActionModel
+                            {
+                                Title = "Post",
+                                Text = "Post",
+                                DataBindAttributes = "click: PostContracts"
+                            }
+                        } : null,
+                        TableId = "SalesPostingTable",
+                        TemplateId = "SalesPostingTableTemplate",
+                        TableColumns = new
+                        {
+                            PaNoRTrx = "PA No./Trx No.",
+                            ProspectName = "Customer Name",
+                            LotDescription = "Lot Description",
+                            SalesType = "Type",
+                            DatePostedString = "Date Posted",
+                            Status = "Status",
+                            ErrorMessage = "Post Status"
+
+                        }
+                    })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade text-left" id="ErrorMessageModal" tabindex="-1" role="dialog" aria-labelledby="ErrorMessageModalLabel" aria-hidden="true" data-model="ErrorModel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" aria-label="Close" data-bind="click: Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="ErrorMessageModalLabel">Post Status</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                            <p data-bind="text: Message"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: Close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div data-model="ContractEntryModel" class="dialog" id="ContractEntryDialog" style="display: none;">
+        <div class="dialogForm" style="height: 100%;">
+            <div class="row dialogContent">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 well maintenance">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 form-horizontal">
+                            <div class="form-group" >
+                                <label class="col-sm-4 col-lg-4 col-md-4  control-label" for="PurchaseAgreementNumber">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_PANO")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    @*<input type="text" class="form-control" name="PurchaseAgreementNumber" data-bind="value: PurchaseAgreementNumber, enable: false" />*@
+                                    <p class="form-control-static">
+                                        <strong style="font-size: 15px;" data-bind="text: PurchaseAgreementNumber"></strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4  control-label" for="ProspectName">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_PROSPECTNAME")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" placeholder="Search Prospect Name here..." name="ProspectName" data-bind="enable: false, value: ProspectName, jqAuto: { value: ProspectName, source: Prospects, inputProp: 'FullName', labelProp: 'FullName', valueProp: 'FullName', dataValue: ProspectData }" />
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4  control-label" for="ProspectCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_PROSPECTCODE")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" name="ProspectCode" data-bind="value: ProspectCode, enable: false" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="LotDescription">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_LOT_DESCTRIPTION")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" placeholder="Search Lot Description here..." name="LotDescription" data-bind="enable: false, value: LotDescription" />
+
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="NetTotalPriceOne">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_NTP1")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right" name="NetTotalPriceOne" data-bind="value: NetTotalPriceOne, enable: false" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="DiscountOne">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_DISCOUNT_ONE")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right numeric" name="DiscountOne" data-bind="enable: false, value: DiscountOne, numeric: DiscountOne" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="DiscountTwo">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_DISCOUNT_TWO")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right numeric" name="DiscountTwo" data-bind="enable: false, value: DiscountTwo, numeric: DiscountOne" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="NetTotalPriceTwo">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_NTP2")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right" name="NetTotalPriceTwo" data-bind="value: NetTotalPriceTwo, enable: false" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="McfReserved">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_MCF_RESERVED")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right" name="McfReserved" data-bind="value: McfReservedTwo, enable: false" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="VatAccrued">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_VAT_ACCRUED")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right" name="VatAccrued" data-bind="value: VatAccruedTwo, enable: false" />
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="LotListPrice">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_LOT_LIST_PRICE")</label>
+
+                                <div class="col-sm-4 col-lg-4 col-md-4">
+                                    <input type="text" class="form-control text-right" name="LotListPrice" data-bind="value: LotListPrice, enable: false" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6  form-horizontal">
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="ContractDate">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_CONTRACT_DATE")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+
+                                    <input type="text" class="form-control datetime_picker" name="ContractDate" data-bind="enable: false, value: ContractDate, valueUpdate: 'afterkeydown'" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="CollectorDetail">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_COLLECTOR")</label>
+
+                                <div class="col-sm-8 col-lg-8 col-md-8">
+                                    <select class="form-control" name="CollectorDetail" data-bind="enable: false, options: CollectorDetails, optionsText: 'Text', optionsValue: 'Value', value: CollectorDetail" required></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="CoDate">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_CO_DATE")</label>
+
+                                <div class="col-sm-8 col-lg-8 col-md-8">
+                                    <input type="text" class="form-control datetime_picker" name="CoDate" data-bind="value: CoDate, enable: false" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="Remarks">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_REMARKS")</label>
+
+                                <div class="col-sm-8 col-lg-8 col-md-8">
+                                    <textarea name="Remarks" class="form-control" rows="3" data-bind="enable: false, value: Remarks"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="AgentCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_AGENTID")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control input-sm" name="AgentCode" data-bind="value: AgentCode, enable: false" />
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="AgentCode">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_AGENT")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" name="AgentCode" placeholder="Search Agent Name here..." data-bind="enable: false, value: AgentName, jqAuto: { value: AgentName, source: Agents, inputProp: 'FullName', labelProp: 'FullName', valueProp: 'FullName', dataValue: AgentData }" />
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="AgentLevel">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_AGENTLEVEL")</label>
+
+                                <div class="col-sm-8  col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" name="AgentLevel" data-bind="value: AgentLevelCode, enable: false" />
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="PaymentPlan">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_PAYMENT_PLAN")</label>
+
+                                <div class="col-sm-8 col-lg-8 col-md-8">
+                                    <select class="form-control" name="PaymentPlan" data-bind="enable: false, options: PaymentPlans, optionsText: 'Text', optionsValue: 'Value', value: PaymentPlan" required></select>
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-4 col-lg-4 col-md-4 control-label" for="PaymentPlan">@Html.RenderStringResource("CAPTION_SALES_CONTRACT_ENTRY_MAINTENANCE_PP_DESCRIPTION")</label>
+
+                                <div class="col-sm-8 col-lg-8 col-md-8">
+                                    <input type="text" class="form-control" name="PaymentPlanDescription" data-bind="value: PaymentPlanDescription, enable: false" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="accordionContainer">
+                        <div class="row accordionHeader">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <h4 data-bind="visible: PaymentTermDetails() != null"></h4>
+                                <a class="" data-toggle="collapse" href="#paymentTermTable" aria-expanded="false" data-toggled="false" aria-controls="paymentTermTable">Payment Details<i class="accord glyphicon glyphicon-chevron-down"></i></a>
+                            </div>
+                        </div>
+                        <div class="row accordionBody">
+                            <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12  collapse in" id="paymentTermTable">
+                                <table class="col-lg-12 table" data-bind="visible: PaymentTermDetails() != null">
+                                    <thead>
+                                        <tr>
+                                            <th>Transaction Type
+                                            </th>
+                                            <th>Base
+                                            </th>
+                                            <th>Percent
+                                            </th>
+                                            <th>Installment
+                                            </th>
+                                            <th>Interval
+                                            </th>
+                                            <th>MCF Installment</th>
+                                            <th>Amount
+                                            </th>
+                                            <th>Interest (%)
+                                            </th>
+                                            <th>Start Date
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: PaymentTermDetails">
+                                        <tr>
+                                            <td data-bind="text: PaymentPlanDetailTransactionTypeCode"></td>
+                                            <td data-bind="text: PaymentPlanDetailBaseName"></td>
+                                            <td data-bind="text: PercentValue"></td>
+                                            <td data-bind="text: NumberOfInstallment"></td>
+                                            <td data-bind="text: Interval"></td>
+                                            <td data-bind="text: MCFInstallment"></td>
+                                            <td data-bind="text: AmountString"></td>
+                                            <td data-bind="text: InterestRate"></td>
+                                            <td data-bind="text: StartDate"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordionContainer">
+                        <div class="row accordionHeader">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <h4 data-bind="visible: BillingDetails() != null"></h4>
+                                <a class="" data-toggle="collapse" href="#billingDetailTable" aria-expanded="false" data-toggled="false" aria-controls="billingDetailTable">Billing Detail<i class="glyphicon glyphicon-chevron-down accord"></i></a>
+                            </div>
+                        </div>
+                        <div class="row accordionBody">
+                            <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12  collapse in" id="billingDetailTable">
+                                <table class="col-lg-12 table" data-bind="visible: BillingDetails() != null">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Transaction Type
+                                            </th>
+                                            <th>Due Date
+                                            </th>
+                                            <th>Amortization
+                                            </th>
+                                            <th>Principal
+                                            </th>
+                                            <th>Interest
+                                            </th>
+                                            <th>MCF</th>
+                                            <th>Balance
+                                            </th>
+                                            <th>Amount Paid
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: BillingDetails">
+                                        <tr>
+                                            <td data-bind="text: Number"></td>
+                                            <td data-bind="text: TransactionTypeCode"></td>
+                                            <td data-bind="text: DueDate"></td>
+                                            <td data-bind="text: AmortizationString"></td>
+                                            <td data-bind="text: PrincipalString"></td>
+                                            <td data-bind="text: InterestString"></td>
+                                            <td data-bind="text: MCFString"></td>
+                                            <td data-bind="text: BalanceString"></td>
+                                            <td data-bind="text: AmountPaidString"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row" style="height: 40px; padding-top: 5px;">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 dialogFooter">
+                    <div class="buttons">
+                        <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal fade text-left" id="PostingModal" tabindex="-1" role="dialog" aria-labelledby="PostingModalLabel" aria-hidden="true" data-model="IndexModel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" aria-label="Close" data-bind="click: Close, visible: (PostedItems() == SelectedItems())"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="PostingModalLabel">Posting....</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                            <div class="alert alert-info" role="alert">Posting Items....</div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" data-bind="style: Percent" style="width: 0%">
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-default" data-bind="click: Close, visible: (PostedItems() == SelectedItems())">Cancel</button>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade text-left" id="ReservedLotModal" tabindex="-1" role="dialog" aria-labelledby="ReservedLotModalLabel" aria-hidden="true" data-model="ReservedLotModel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="ReservedLotModalLabel">Reservation Entry Form</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row" data-bind="visible: ReservedLotIsEdit">
+                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="ReservedTransactionNumber">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_RESERVATIONTRANSACTIONNUMBER")</label>
+                                <input type="text" class="form-control" name="ReservedTransactionNumber" data-bind="value: ReservationTransactionNumber, enable: false" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="ProspectName">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_PROSPECTNAME")</label>
+                                <input type="text" class="form-control" placeholder="Search Prospect Name here..." name="ProspectName" data-bind=" value: ProspectName,enable: !IsView()" />
+
+                                @*<input type="text" class="form-control" name="ProspectName" data-bind="value: ProspectName, enable: false" />*@
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="ProspectCode">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_PROSPECTCODE")</label>
+                                <input type="text" class="form-control" name="ProspectCode" data-bind="value: ProspectCode, enable: false" />
+
+                                @*<input type="text" class="form-control" name="ProspectCode" data-bind="value: ProspectCode, jqAuto: { value: ProspectCode, source: Prospects, inputProp: 'ProspectId', labelProp: 'ProspectId', valueProp: 'ProspectId', dataValue: ProspectData }" />*@
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <div class="form-group">
+                                <label for="ReservedTransactionDate">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_RESERVATIONTRANSACTIONDATE")</label>
+                                <input type="text" class="form-control datetime_picker" name="ReservedTransactionDate" data-bind="value: ReservationTransactionDate, valueUpdate: 'afterkeydown', enable: !IsView()" />
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <div class="form-group">
+                                <label for="ExpirationDate">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_EXPIRATIONDATE")</label>
+                                <input type="text" class="form-control datetime_picker" name="ExpirationDate" data-bind="value: ExpirationDate, enable: false" />
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-3 col-md-3 col-xs-3">
+                            <div class="form-group">
+                                <label for="LotDescription">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_LOTDESCRIPTION")</label>
+                                <input type="text" class="form-control" name="LotDescription" data-bind="value: LotDescription, enable: false" />
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-3 col-md-3 col-xs-3">
+                            <div class="form-group">
+                                <label for="LotPrice">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_LOTPRICE")</label>
+                                <input type="text" class="form-control" name="LotPrice" data-bind="value: LotPrice, enable: false" />
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                            <div class="form-group">
+                                <label for="AgentName">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_AGENTNAME")</label>
+                                <input type="text" class="form-control" name="AgentName" data-bind="value: AgentName, enable: !IsView(), jqAuto: { value: AgentName, source: Agents, inputProp: 'FullName', labelProp: 'FullName', valueProp: 'FullName', dataValue: AgentData }" />
+
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-2 col-md-2 col-xs-2">
+                            <div class="form-group">
+                                <label for="AgentLevelCode">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_LEVEL")</label>
+                                <input type="text" class="form-control" name="AgentLevelCode" data-bind="value: AgentLevelCode, enable: false" />
+
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-sm-4 col-md-4 col-xs-4">
+                            <div class="form-group">
+                                <label for="AgentCode">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_AGENT")</label>
+                                <input type="text" class="form-control" name="AgentCode" data-bind="value: AgentCode, enable: false" />
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                            <div class="form-group">
+                                <label for="Remarks">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_REMARKS")</label>
+                                <textarea name="Remarks" class="form-control" rows="3" data-bind="value: Remarks,enable: !IsView()"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                            <div class="accordionContainer">
+                                <div class="accordionHeader">
+                                    <a class="" data-toggle="collapse" href="#orDetailForm" aria-expanded="true" aria-controls="orDetailForm">OR Details<i class="accord glyphicon glyphicon-chevron-down"></i></a>
+                                </div>
+                                <div class="accordionBody">
+                                    <form role="form" id="orDetailForm" class="collapse in">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <label for="OrNumber">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_ORNUMBER")</label>
+                                                    <input type="text" class="form-control" name="OrNumber" data-bind="value: OrNumber, enable: !IsView()" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <label for="OrDate">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_ORDATE")</label>
+                                                    <input type="text" class="form-control datetime_picker" name="OrDate" data-bind="value: OrDate, valueUpdate: 'afterkeydown', enable: !IsView()" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <label for="PaymentMode">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_PAYMENTMODE")</label>
+                                                    <select class="form-control" name="PaymentMode" data-bind="options: PaymentModes, optionsText: 'Text', optionsValue: 'Value', value: PaymentMode, enable: !IsView()" required></select>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <label for="AmountPaid">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_AMOUNTPAID")</label>
+                                                    <input type="text" class="form-control" name="AmountPaid" data-bind="value: AmountPaid, enable: !IsView()" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <label for="OrRemarks">@Html.RenderStringResource("CAPTION_SALES_RESERVED_LOT_MAINTENANCE_REMARKS")</label>
+                                                    <textarea class="form-control" name="OrRemarks" data-bind="value: OrRemarks, enable: !IsView()"></textarea>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bind="click: Save, visible: !IsView()">Save changes</button>
+                    <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    if (WebConfigApplicationSetting.GoLive)
+    {    
+    <script src="@Url.Content("~/ViewModels/ListingsAndPostings/SalesPostingViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/ListingsAndPostings/SalesPostingViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    <script type="text/javascript">
+
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+            // $('.container').css('max-width', '100%').css('width', '100%');
+
+        });
+
+    </script>
+}

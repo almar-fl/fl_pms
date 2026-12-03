@@ -1,0 +1,133 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_REPORT_SELLERS_LIST");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+    if (ViewBag.PageModel.ElementBindings.Contains("View"))
+    {
+        
+    <div class="row" style="height: 100%;">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12" style="height: 100%;">
+
+
+            <div class="" data-model="IndexModel">
+                <div class="row" style="margin-bottom: 10px;">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <h4 class="pageTitleCE">@ViewBag.Title</h4>
+                    </div>
+                    <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                        <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="true" aria-controls="QueryForm">Filter</a>
+
+                    </div>
+                </div>
+                <div class="row collapse in" data-model="IndexModel" id="QueryForm">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                    <div class="form-group">                                                        
+                                                        <label for="agentCode">Agent Code</label>
+                                                        <input type="text" id="agentCode" placeholder="Agent Code" class="form-control" name="AgentCode" data-bind="value:AgentCode,jqAuto: { value: AgentCode, source: AgentCodes, inputProp: 'AgentId', labelProp: 'AgentId', valueProp: 'AgentId', dataValue: AgentCodeData }" />
+                                                    </div>
+                                                    
+                                                    <div class="form-group">                                                        
+                                                        <label for="dateFrom">Date From</label>
+                                                        <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" id="dateFrom" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'" />
+                                                    </div>
+                                                    <div class="form-group">                                                        
+                                                        <label for="agentLevelCode">Agent Level Code</label>
+                                                        <input type="text" id="agentLevelCode" placeholder="Agent Level Code" class="form-control" name="AgentLevelCode" data-bind="value: AgentLevelCode" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6">
+                                                    <div class="form-group">                                                        
+                                                        <label for="agent">Agent</label>
+                                                        <input type="text" id="agent" placeholder="Agent" class="form-control" name="AgentName" data-bind="value:AgentName,jqAuto: { value: AgentName, source: Agents, inputProp: 'FullName', labelProp: 'FullName', valueProp: 'FullName', dataValue: AgentData }" />
+                                                    </div>
+                                                    <div class="form-group">                                                        
+                                                        <label for="dateTo">Date To</label>
+                                                        <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" id="dateTo" data-bind="value: DateTo, valueUpdate: 'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="filter_body">
+                                            <div role="group" aria-label=".......">
+                                                <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: GenerateReport">Generate Report</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="height: 100%;">
+                <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12 iframe" id="iFrame" style="height: 100%; min-height: 200px;"></div>
+            </div>
+        </div>
+    </div>
+    }
+
+
+
+    <script type="text/javascript">
+        $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+        var isLoaded = true;
+        $(function () {
+            $('#page-content-wrapper').css('overflow', 'hidden');
+        });
+
+        $(document).on({
+            'focus': function () {
+
+                resizeIframe();
+            },
+            'blur': function () {
+
+
+                resizeIframe();
+            }
+        }, 'iframe#i_frame');
+
+        function pageY(elem) {
+            return elem.offsetParent ? (elem.offsetTop + pageY(elem.offsetParent)) : elem.offsetTop;
+        }
+
+
+        var buffer = 0; //scroll bar buffer
+        function resizeIframe() {
+            var height = window.innerHeight || document.body.clientHeight || document.documentElement.clientHeight;
+
+            height -= pageY(document.getElementById('iFrame')) + buffer;
+            height = (height < 0) ? 0 : height;
+
+
+            document.getElementById('iFrame').style.height = height + 'px';
+        }
+
+        window.onresize = resizeIframe;
+        window.onload = resizeIframe;
+    </script>
+    if (WebConfigApplicationSetting.GoLive)
+    {    
+    <script src="@Url.Content("~/ViewModels/Reports/SellersListViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Reports/SellersListViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    
+}

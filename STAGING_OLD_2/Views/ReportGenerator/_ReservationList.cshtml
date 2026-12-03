@@ -1,0 +1,12 @@
+﻿@{
+    DateTime? dateFrom = ViewBag.DateFrom;
+    DateTime? dateTo = ViewBag.DateTo;
+    String prospect = ViewBag.Prospect;
+    String reservationTransactionNumber = ViewBag.ReservationTransactionNumber;
+}
+
+
+@*<iframe style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/ReservationList.aspx?dateFrom={0}&dateTo={1}&prospect={2}&reservationNumber={3}",dateFrom,dateTo,prospect,reservationTransactionNumber))"></iframe>*@
+
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/ReservationList.aspx?dateFrom={0}&dateTo={1}&prospect={2}&reservationNumber={3}",dateFrom,dateTo,prospect,reservationTransactionNumber))"></iframe>

@@ -1,0 +1,9 @@
+﻿@{ 
+    DateTime? dateFrom = ViewBag.dFrom;
+    DateTime? dateTo = ViewBag.dTo;
+    string Site = ViewBag.site;
+    string Sitename = ViewBag.siteName;
+}
+
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/HeadOfficeReports/PostingPeriodReportPage.aspx?dateFrom={0}&dateTo={1}&site={2}&siteName={3}",dateFrom,dateTo,Site,Sitename))"></iframe>

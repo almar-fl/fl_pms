@@ -1,0 +1,222 @@
+﻿@model ForestLake.PMS.Web.Model.TableTemplateModel
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Common.Extensions
+@using ForestLake.PMS.Web.Model
+
+@{
+    RouteValueDictionary tableColumnDictionary = new RouteValueDictionary(Model.TableColumns);
+    Boolean allowEdit = Model.HasEditButton;
+    Boolean allowDelete = Model.HasDeleteButton;
+    Boolean hasTableActions = allowEdit || allowDelete;
+    Boolean hasCustomTableActions = Model.CustomTableActions.IsSomething() && Model.CustomTableActions.Any();
+    Boolean hasCustomRowActions = Model.CustomRowActions.IsSomething() && Model.CustomRowActions.Any();
+}
+
+<script id="@Model.TemplateId" type="text/html">
+    @if (hasTableActions || hasCustomRowActions)
+    {
+        if (hasCustomRowActions)
+        {
+            if (Model.CustomRowActions.Any(t => t.IsPost))
+            {
+        <td>
+            @foreach (CustomActionModel action in Model.CustomRowActions.Where(t => t.IsPost))
+            {
+                <input type="checkbox" name="post" title="@action.Title" @Html.RenderDataBindAttributes(action.DataBindAttributes) />
+            }
+        </td>
+            }
+        }
+        if (hasTableActions || hasCustomRowActions)
+        {
+            if (hasTableActions || Model.CustomRowActions.Any(t => !t.IsPost))
+            {
+                <td>
+
+                    @if (allowEdit)
+                    {
+                        <a href="#" title="Edit" @Html.RenderDataBindAttributes(Model.EditButtonAttributes)><span class="@*glyphicon glyphicon-pencil*@  editIcon"></span></a>
+                    }
+
+                    @if (allowDelete)
+                    {
+                        <a href="#" title="Delete" @Html.RenderDataBindAttributes(Model.DeleteButtonAttributes)><span class="@*glyphicon glyphicon-trash*@ deleteIcon"></span></a>
+                    }
+
+                    @if (hasCustomRowActions)
+                    {
+                        foreach (CustomActionModel action in Model.CustomRowActions.Where(t => !t.IsPost))
+                        {
+
+                            <a href="#" title="@action.Title" @Html.RenderDataBindAttributes(action.DataBindAttributes)><span class="@(action.Icon ?? String.Empty)   @*detailIcon*@ ">@action.Text</span></a>
+
+                        }
+                    }
+                </td>
+            }
+        }
+    }
+    @foreach (String tableColumn in tableColumnDictionary.Keys)
+    {
+        if (tableColumn.IsSomething())
+        {
+        <td>@if (String.Compare(tableColumn.Substring(0, 2), "Is", true) == 0)
+            {
+            <input type="checkbox" data-bind="@String.Format("checked: {0}, enable: false", tableColumn)" />
+            }
+            else if (tableColumn.Contains("Code"))
+            {
+            <span class="" data-bind="@String.Format("text: {0}", tableColumn)"></span>
+            }
+            else if ((tableColumn.IndexOf("Price", StringComparison.OrdinalIgnoreCase) >= 0) || (tableColumn.IndexOf("Amount", StringComparison.OrdinalIgnoreCase) >= 0))
+            {
+            <span class="text-right" data-bind="@String.Format("text: {0}", tableColumn)"></span>
+            }
+            else if (tableColumn.Contains("ErrorMessage"))
+            {
+            <a href="#" title="ErrorMessage" data-bind="@String.Format("click: {0}, visible: ErrorMessageIsVisible", tableColumn)"><span class="glyphicon glyphicon-remove-circle"></span></a>
+                
+            }
+            else
+            {
+            <span class="" data-bind="@String.Format("text: {0}", tableColumn)"></span>
+            }
+        </td>
+        }
+    }
+</script>
+
+<div data-model="@Model.ModelName" @Html.RenderDataBindAttributes(Model.ContainerAttributes)>
+    <h4 class="pageTitle">@ViewBag.Title</h4>
+    <div class="btn-group" id="tableButtons" role="group" aria-label="...">
+        @if (Model.HasTempCreatePAButton)
+        {
+            <button type="button" class="btn btn-primary" style="margin-right:5px" @Html.RenderDataBindAttributes(Model.TempCreatePAButtonAttributes)>PA Assignment</button>
+        }
+
+        @if (Model.HasAddButton)
+        {
+            @*<input type="button" value="Add New" class="btn btn-default"  @Html.RenderDataBindAttributes(Model.AddButtonAttributes) />*@
+            <button type="button" class="btn btn-primary" @Html.RenderDataBindAttributes(Model.AddButtonAttributes)>Add New</button>
+        }
+        @if (Model.HasUploadButton)
+        {
+            <button type="button" class="btn btn-primary upload" @Html.RenderDataBindAttributes(Model.UploadButtonAttributes)>Upload</button>
+        }
+        @if (Model.HasDownloadButton)
+        {
+
+            <button type="button" class="btn btn-primary download" @Html.RenderDataBindAttributes(Model.DownloadButtonAttributes)>Download</button>
+            @* @Html.ActionLink("Download", "../Private/DownloadExcel", null, new {@class = "btn btn-default"}) *@
+        }
+
+        @if (Model.HasUpdateLotPriceButton)
+        {
+            <button type="button" class="btn btn-primary download" @Html.RenderDataBindAttributes(Model.UpdateLotPriceButtonAttributes)>Update Price/Discount</button>
+
+        }
+
+        @if (Model.HasUpdateLotPriceButton)
+        {
+            <button type="button" class="btn btn-primary download" @Html.RenderDataBindAttributes(Model.UpdatePOCButtonAttributes)>Update POC</button>
+
+        }
+
+
+
+        @*@if (Model.HasUpdateLotPriceButton) {
+            <button type="button" class="btn btn-primary download" @Html.RenderDataBindAttributes(Model.ImportLotPriceAttributes)>Import Lot Price</button>
+        }*@
+
+        @if (hasCustomTableActions)
+        {
+            foreach (CustomActionModel action in Model.CustomTableActions)
+            {
+                if (action.IsPost)
+                {
+                    <input type="checkbox" class="IsPost" @Html.RenderDataBindAttributes(action.DataBindAttributes) />
+                }
+                else
+                {
+                    <button id="@action.Title" type="button" class="btn btn-primary" @Html.RenderDataBindAttributes(action.DataBindAttributes)>@action.Text</button>
+
+                }
+            }
+        }
+    </div>
+
+    <div class="" style="">
+        <table id="@Model.TableId" data-table-type="dataTable" class="tableOverflow">
+            <thead>
+                <tr>
+                    @if (hasCustomRowActions)
+                    {
+                        if (Model.CustomRowActions.Any(t => t.IsPost))
+                        {
+                        <th style="text-align: center;">
+                            <input type="checkbox" title="PostAll" data-bind="checked: CheckAll" />
+                        </th>
+                        }
+
+                    }
+                    @if (hasTableActions || hasCustomRowActions)
+                    {
+                        if (hasTableActions || Model.CustomRowActions.Any(t => !t.IsPost))
+                        {
+                        <th style="text-align: center;" class="forThead">Actions</th>
+                        }
+                    }
+                    @foreach (Object tableColumn in tableColumnDictionary.Values)
+                    {
+                        <th style="text-align: center;">@tableColumn.ToString().SplitCamelCase()</th>
+                    }
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    $(document).ajaxComplete(function () {
+        $("table[data-table-type='dataTable']").wrap("<div class='tableOverflow'></div>");
+        $("table[data-table-type='dataTable'] span[data-bind='text: InventoryDiscount'], table[data-table-type='dataTable'] span[data-bind='text: NumberOfLots'], table[data-table-type='dataTable'] span[data-bind='text: NumberOfReservationDays'], table[data-table-type='dataTable'] span[data-bind='text: NumberOfHoldDays']").css({ "text-align": "right" });
+        $("table[data-table-type='dataTable'] span[data-bind='text: Hierarchy'], table[data-table-type='dataTable'] span[data-bind='text: Percentage'], table[data-table-type='dataTable'] span[data-bind='text: DiscountValue'], table[data-table-type='dataTable'] span[data-bind='text: ContactNumberOne']").css({ "text-align": "right" });
+        $("table[data-table-type='dataTable'] span[data-bind='text: Series'], table[data-table-type='dataTable'] span[data-bind='text: PercentValue'], table[data-table-type='dataTable'] span[data-bind='text: TinNumber'], table[data-table-type='dataTable'] span[data-bind='text: LotNumber']").css({ "text-align": "right" });
+        //$("table span[data-bind='text: Percentage'],table span[data-bind='text: EffectiveFrom'],table span[data-bind='text: EffectiveToString'],table span[data-bind='text: EffectiveDateFrom'],table span[data-bind='text: EffectiveDateToString'], table span[data-bind='text: EffectiveTo'], table span[data-bind='text: Hierarchy']").css({ "float": "right" });
+        $("table[data-table-type='dataTable'] > tbody > tr > td > span[data-bind='text: Code']").css({ "text-align": "center", "display": "block" });
+
+        //Tooltip
+        $("table[data-table-type='dataTable'] tbody td a[title='Edit'], table[data-table-type='dataTable'] tbody td a[title='Delete'], table[data-table-type='dataTable'] tbody td a[title='Get Collector Detail'], table[data-table-type='dataTable'] tbody td a[title='Get Maintenance Care Fund Detail'], table[data-table-type='dataTable'] tbody td a[title='Get Payment Plan Detail'], table[data-table-type='dataTable'] tbody td a[title='Add as Prospect'], table[data-table-type='dataTable'] tbody td a[title='View Contract'], table[data-table-type='dataTable'] tbody td a[title='Get Role Permissions'], table[data-table-type='dataTable'] tbody td a[title='Get User Role']").attr({
+            "data-toggle": "tooltip",
+            "data-placement": "top"
+        });
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        })
+
+        var wHeight = $(window).height();
+        //$("div.dialogBody").css("height", wHeight - 160);
+
+        //Show Close Button Modal
+        $("tbody td a").click(function (e) {
+            $("div#accountMap, div#collectorDetail, div#roleMap, div#paymentPlanDetail, div#maintenanceCareFundDetail").prev().find("button.ui-dialog-titlebar-close").css("display", "block");
+        });
+
+
+        //$('td[data-bind="text: AmortizationString"],td[data-bind="text: PrincipalString"],td[data-bind="text: InterestString"],td[data-bind="text: BalanceString"],td[data-bind="text: AmountPaidString"]').css({ "text-align": "right", "display": "absolute", "padding-right": "3px" });
+        //$("div#ContractEntryDialog > table > tbody > tr > td > span[data-bind='text: text: AmortizationString']").css({ "text-align": "right", "display": "block" });
+        $("#CommissionTable > tbody > tr > td > span").css({ "text-align": "center", "display": "block" });
+        $("#PaymentPlanDetailTable > tbody > tr > td > span").css({ "text-align": "center", "display": "block" });
+        $("#PdaTable > tbody > tr > td > span[data-bind='text: PdaId'],span[data-bind='text: EffectiveDateFrom'],span[data-bind='text: EffectiveDateToString']").css({ "text-align": "center", "display": "block" });
+        $("#DiscountPlanTable > tbody > tr > td > span[data-bind='text: ProjectCode'],span[data-bind='text: EffectiveFrom'],span[data-bind='text: EffectiveToString']").css({ "text-align": "center", "display": "block" });
+        $("#LotTable > tbody > tr > td > span[data-bind='text: ProjectCode'],span[data-bind='text: EffectiveDateFrom'],span[data-bind='text: EffectiveDateToString'],span[data-bind='text: LotStatusName'],span[data-bind='text: LotClassCode'],span[data-bind='text: BlockCode'],span[data-bind='text: SectorCode'],span[data-bind='text: PhaseCode']").css({ "text-align": "center", "display": "block" });
+        $("#AvailableLotTable > tbody > tr > td > span[data-bind='text: LotDescription'],span[data-bind='text: NumberOfLots']").css({ "text-align": "center", "display": "block" });
+        $("#BookLotTable > tbody > tr > td > span[data-bind='text: LotDescription']").css({ "text-align": "center", "display": "block" });
+        $("#HeldLotTable > tbody > tr > td > span[data-bind='text: LotDescription']").css({ "text-align": "center", "display": "block" });
+        
+        //$("#ContractEntryTable > tbody > tr > td > span[data-bind='text: AmortizationString'],span[data-bind='text: PrincipalString'],span[data-bind='text: InterestString'],span[data-bind='text: BalanceString'],span[data-bind='text: AmountPaidString']").css({ "text-align": "right", "display": "block" });
+       
+    });
+</script>
+

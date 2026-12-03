@@ -1,0 +1,292 @@
+﻿<div class="pdf-page default-font" v-cloak>
+    <div style="position: relative;display: -webkit-box;display: -ms-flexbox;display: flex;-webkit-box-orient: vertical;-webkit-box-direction: normal;-ms-flex-direction: column;flex-direction: column;min-width: 0;word-wrap: break-word;background-color: #fff;background-clip: border-box;width: 1000px; z-index:-100; position:fixed; top:0;">
+        <div style="-webkit-box-flex: 1;-ms-flex: 1 1 auto;flex: 1 1 auto;padding: 2rem;width: 1000px;" id="SOA">
+            
+            <img src="~/Content/Images/logo.png" width="160" />
+            <h4 style="color:black;"><strong>PAYMENT DUE REMINDER</strong></h4>
+
+            <div style="float:left; width:100%; margin-bottom:10px;">
+                <div style="float:left; width:50%;">
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Statement Date:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ moment(SOAHeader.CutOffDate).format('LL') }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="float:left; width:100%;">
+                <div style="float:left; width:50%;">
+                    <label class="text-black"><strong><u>Buyer's Information</u></strong></label>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Buyer's Name:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black"><strong>{{ SOAHeader.FullName }}</strong></small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Address:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ SOAHeader.FullAddress }}</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Contact No:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">-</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Collector Assigned:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">Derek Rose</small>
+                        </div>
+                    </div>
+                    <div class="spanner"></div>
+                </div>
+                <div style="float:left; width:50%;">
+                    <label class="text-black"><strong><u>Account's Information</u></strong></label>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">PA No:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ SOAHeader.PANo }}</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Lot Description:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ SOAHeader.LotDescription }}</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Net Contract Price:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ SOAHeader.NTP2 }}</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Contract Date:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ moment(SOAHeader.ContractDate).format('LL') }}</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Payment Term:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ SOAHeader.PaymentPlan }}</small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:40%;">
+                            <small class="text-black">Principal Balance:</small>
+                        </div>
+                        <div style="float:left; width:60%;">
+                            <small class="text-black">{{ PrincipalBalance }} </small>
+                        </div>
+                    </div>
+                    @*<div class="row">
+                    <div class="col-sm-6">
+                        <label>Remaining Amortization:</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>-</label>
+                    </div>
+                </div>*@
+                </div>
+            </div>
+            <hr style="float:left; width:100%; border-top:3px solid black;"/>
+            <label class="text-black m-0"><strong>Statement Summary</strong></label>
+            <hr class="m-0 mb-2 bg-dark" />
+            <div style="float:left; width:100%;">
+                <div style="float:left; width:100%;">
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <small class="text-black">Total Amount due from previous months:</small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                            <small class="pull-right text-black"> {{ SOAPastDue.PreviousMonthDueFormatted }} </small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <small class="text-black">Less Payments:</small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                            <small class="pull-right text-black"> {{ SOAPastDue.PreviousPaymentsFormatted  }} </small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <small class="text-black">Total Past Due:</small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                            <hr class="m-0 border-dark w-100" />
+                            <small class="pull-right text-black"> {{ TotalRemainingBalancePrevious }} </small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <small class="text-black">Add:</small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <span class="ml-3"></span>
+                            <small class="text-black">Due this month:</small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                            <small class="pull-right text-black"> {{ SOAHeader.CurrentMAP  }} </small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <span class="ml-3"></span>
+                            <small class="text-black">Penalties from Past Due:</small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                            <small class="pull-right text-black"> {{ SOAHeader.Penalty }} </small>
+                        </div>
+                    </div>
+                    <div style="float:left; width:100%;">
+                        <div style="float:left; width:50%;">
+                            <small class="text-black"><strong>Total Amount due:</strong></small>
+                        </div>
+                        <div style="float:left; width:30%;">
+                            <hr class="m-0 border-dark w-100" />
+                            <small class="pull-right text-black"><strong> {{ TotalAmountDue }} </strong></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-10">
+                    @*<div class="row">
+                    <div class="col-sm-6">
+                        <small class="text-black">Remaining Balance:</small>
+                    </div>
+                    <div class="col-sm-2">
+                        <small class="pull-right text-black">  </small>
+                    </div>
+                </div>*@
+                    @*<div class="row">
+                    <div class="col-sm-6">
+                        <small class="text-black ml-3">Principal:</small>
+                    </div>
+                    <div class="col-sm-2">
+                        <small class="pull-right text-black"> {{ RemainingPrincipal  }} </small>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <small class="text-black ml-3">Interest:</small>
+                    </div>
+                    <div class="col-sm-2">
+                        <small class="pull-right text-black"> {{ RemainingInterest }} </small>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <small class="text-black ml-3"><strong>TOTAL:</strong></small>
+                    </div>
+                    <div class="col-sm-2 border border-dark border-left-0 border-right-0">
+                        <small class="pull-right text-black"> {{ TotalRemainingBalance }} </small>
+                    </div>
+                </div>*@
+                </div>
+            </div>
+
+
+            @*<div class="row">
+            <div class="col-lg-12">
+                <h5 class="text-dark"><strong>Past Due Amortization Summary</strong></h5>
+
+                <div class="table-responsive">
+                    <table class="table table-borderless text-dark">
+                        <thead class="text-center">
+                            <tr>
+                                <th>Due Date</th>
+                                <th>Amount</th>
+                                <th>Penalty</th>
+                                <th>Total</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr v-for="item in SOAPastDue">
+                                <td class="text-center small text-dark">{{ moment(item.DueDate).format('L') }}</td>
+                                <td class="text-right small text-dark">{{ item.AmountFormatted }}</td>
+                                <td class="text-right small text-dark">0</td>
+                                <td class="text-right small text-dark">{{ item.AmountFormatted }}</td>
+                                <td class="text-center small text-dark">{{ item.TransactionTypeCode }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><hr />*@
+            <div class="spanner-10"></div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <label class=" text-black"><strong>Last 3 Payments Posted</strong></label>
+                    <div class="table-responsive">
+                        <table class="table table-hover text-black">
+                            <thead class="text-center">
+                                <tr>
+                                    <th><small><strong>Date</strong></small></th>
+                                    <th><small><strong>OR No.</strong></small></th>
+                                    <th><small><strong>Amount</strong></small></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr v-for="item in SOAPayment">
+                                    <td class="text-center small text-black">{{ moment(item.ORDate).format('L') }}</td>
+                                    <td class="text-center small text-black">{{ item.ORNo }}</td>
+                                    <td class="text-right small text-black">{{ item.ORAmountFormatted }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-dark m-0 mt-2 mb-2" />
+
+            <small class="text-black m-3">
+                Our records show that you have a total amount due for this month amounting to <strong> Php {{ TotalAmountDue }}</strong>. We strongly advise you to pay your due amortization as soon as possible to avoid penalty charges. Please be reminded also that continued incurrence of past due amortization will disqualify you from availing Waiver of Unpaid balance of Php 100,000. Consider this reminder as your <strong>FIRST NOTICE</strong>.
+            </small>
+            <div class="clearfix mt-3"></div>
+            <small class="text-black m-3">
+                Please disregard this notice if payment has been made. If you have clarifications on your account status, you may visit Forest Lake Office at 809 Address 1, Address 2, Address 3 or call 999-99-99 and 0999-99-99 should you want to arrange pickup collection with our authorized collectors
+            </small>
+
+            <div class="clearfix mt-3"></div>
+            <small><strong class="text-black">Respectfully yours,</strong></small>
+            <div class="clearfix mt-3"></div>
+            <small><strong class="text-black">Forest Lake</strong></small>
+        </div>
+    </div>
+</div>

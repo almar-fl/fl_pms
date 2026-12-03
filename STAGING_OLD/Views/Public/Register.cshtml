@@ -1,0 +1,683 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Sign Up";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<div id="registerModel">
+    <div class="signup-background">
+        <div class="container sign-body">
+            <ul class="nav nav-pills nav-justified mt-10 mb-5" id="pills-tab" role="tablist">
+                <li class="nav-item active" id="reg-tab-1">
+                    <a class="nav-link active reg-tab" id="registration-form-tab" data-toggle="pill" href="#registration-form" role="tab" aria-controls="registration-form" aria-selected="true">
+                        <img src="~/Content/Images/reg.png" width="50" />
+                        1. Registration Form
+                    </a>
+                </li>
+                <li class="nav-item" id="reg-tab-2">
+                    <a class="nav-link reg-tab" id="step-2-tab" data-toggle="pill" href="#step-2" role="tab" aria-controls="step-2" aria-selected="false">
+                        <img src="~/Content/Images/otp-icon.png" width="50" />
+                        2. Confirmation
+                    </a>
+                </li>
+            </ul>
+
+            <div v-cloak v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'valid-bg' : ResultMessage.IsSuccessful, 'invalid-bg' : !ResultMessage.IsSuccessful }">
+                <div class="row">
+                    <div class="col-lg-1">
+                        <center>
+                            <h1 v-show="ResultMessage.IsSuccessful" class="text-success m-0"><i class="fa fa-user-check fa-2x"></i></h1>
+                            <h1 v-show="!ResultMessage.IsSuccessful" class="text-danger m-0"><i class="fa fa-user-times fa-2x"></i></h1>
+                        </center>
+                    </div>
+                    <div class="col-lg-11">
+                        <!--header here-->
+                        <h1 v-show="ResultMessage.IsSuccessful" class="mt-0 mb-5 font-big text-success ml-5">Registration Successful</h1>
+                        <h1 v-show="!ResultMessage.IsSuccessful" class="mt-0 mb-5 font-big text-danger ml-5">Registration Failed</h1>
+                        <!--body here-->
+                        <h4 v-for="message in ResultMessage.Messages" class=" ml-5"><p v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</p></h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="pills-tabContent" style="height:auto; min-height:50px;">
+                <div class="tab-pane active mb-5 reg-tab-container" id="registration-form" role="tabpanel" aria-labelledby="registration-form-tab">
+                    <div class="register-break">
+                        <div class="col">
+                            <a href="~/Public/Login" class=" pull-right"><strong>Already have an account?</strong></a>
+                        </div>
+                        <div class="col">
+                            <h4 class="font-weight-bold">Please fill all required fields(<span class="text-red">*</span>)</h4>
+                        </div>
+
+                        <div class="signup-header"><strong>Account Information</strong></div>
+                        <div class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Username<label class="text-red">*</label></label>
+                                <input type="text" placeholder="Username" maxlength="20" class="form-control form__validate--focused" v-model="PersonalInfo.Username" required>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Username }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Password<label class="text-red">*</label></label>
+                                <input type="password" placeholder="Password" maxlength="20" class="form-control form__validate--focused" v-model="PersonalInfo.Password" required>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Password }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Confirm Password<label class="text-red">*</label></label>
+                                <input type="password" placeholder="Confirm Password" maxlength="20" class="form-control form__validate--focused" v-model="PersonalInfo.ConfirmPassword" required>
+                                <span class="text-red" v-cloak>{{ ErrorModel.ConfirmPassword }}</span>
+                            </div>
+                        </div>
+
+                        <div class="signup-header"><strong>Personal Information</strong></div>
+
+                        <div class="row mt-5 mb-5">
+                            <div class="col-sm-12">
+                                <div class="checkbox-custom">
+                                    <input id="existingCustomer" type="checkbox" class="form-check-input" v-model="ExistingCustomerInfo.IsCustomerExisting">
+                                    <label for="existingCustomer" class="form-check-label font-weight-bold mt-checkbox">Existing Customer?</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">First Name<label class="text-red">*</label></label>
+                                <input type="text" placeholder="First Name" class="form-control form__validate--focused text-uppercase" v-model="PersonalInfo.FirstName" required>
+                                <span class="text-red" v-cloak>{{ ErrorModel.FirstName }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Middle Name<label class="text-red">*</label></label>
+                                <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Middle Name" v-model="PersonalInfo.MiddleName" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.MiddleName }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Last Name<label class="text-red">*</label></label>
+                                <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="PersonalInfo.LastName" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.LastName }}</span>
+                            </div>
+                        </div>
+
+                        <div v-show="ExistingCustomerInfo.IsCustomerExisting">
+                            <b class="text-primary mb-5">Please complete the needed information in the form below for validation. All fields are mandatory. You only need to enroll one Purchase Agreement Number for registration.</b>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label class="pull-left m-0 mt-2">Site<span class="text-red">*</span></label>
+                                    <select class="form-control form__validate--focused" v-model="ExistingCustomerInfo.Project" required>
+                                        <option v-for="option in Projects" v-bind:value="option.Value">
+                                            {{ option.Text }}
+                                        </option>
+                                    </select>
+                                    <span class="text-red" v-cloak>{{ ExistingErrorModel.Project }}</span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="pull-left m-0 mt-2">Purchase Agreement No.<span class="text-red">*</span></label>
+                                    <input type="text" class="form-control form__validate--focused" maxlength="7" placeholder="Purchase Agreement No." v-model="ExistingCustomerInfo.PANo" required />
+                                    <span class="text-red" v-cloak>{{ ExistingErrorModel.PANo }}</span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="pull-left m-0 mt-2">Mobile Number<span class="text-red">*</span></label>
+                                    @*<input type="text" id="existingMobileNo" class="mobileNumber form-control form__validate--focused text-uppercase mobile-no" placeholder="Mobile Number" required />*@
+                                    <br /><input type="tel" class="form-control existingMobileNo" id="existingMobileNo" />
+
+                                    <span class="text-red" v-cloak>{{ ExistingErrorModel.MobileNo }}</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label class="pull-left m-0 mt-2">First Name<span class="text-red">*</span></label>
+                                    <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="ExistingCustomerInfo.FirstName" required />
+                                    <span class="text-red" v-cloak>{{ ExistingErrorModel.FirstName }}</span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="pull-left m-0 mt-2">Last Name<span class="text-red">*</span></label>
+                                    <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="ExistingCustomerInfo.LastName" required />
+                                    <span class="text-red" v-cloak>{{ ExistingErrorModel.LastName }}</span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="pull-left m-0 mt-2">Date of Birth<span class="text-red">*</span></label>
+                                    <input type="text" id="existingCustomerBirthdate" class="date form-control form__validate--focused" minLength="10" placeholder="MM/dd/yyyy" required />
+                                    <span class="text-red" v-cloak>{{ ExistingErrorModel.Birthdate }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Email Address</label>
+                                <input type="email" class="form-control" placeholder="Email Address" v-model="PersonalInfo.EmailAddress" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.EmailAddress }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Mobile Number<span class="text-red">*</span></label>
+                                @*<input type="text" id="personalMobileNo" class="mobileNumber form-control form__validate--focused" placeholder="Mobile Number" required />*@
+                                <br />
+                                <input type="number" class="form-control mobile-no" id="personalMobileNo" />
+
+                                <span class="text-red" v-cloak>{{ ErrorModel.MobileNo }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Date of Birth<span class="text-red">*</span></label>
+                                <input type="text" id="personalBirthdate" class="date form-control form__validate--focused" minLength="10" placeholder="MM/dd/yyyy" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.BirthDate }}</span>
+                            </div>
+
+                        </div>
+
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Civil Status<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-model="PersonalInfo.CivilStatus" required>
+                                    <option v-for="option in PersonalInfo.CivilStatuses" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.CivilStatus }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Gender<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-model="PersonalInfo.Gender" required>
+                                    <option v-for="option in PersonalInfo.Genders" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Gender }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Nationality<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-model="PersonalInfo.Nationality" required>
+                                    <option v-for="option in PersonalInfo.Nationalities" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Nationality }}</span>
+                            </div>
+
+                        </div>
+
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Country<label class="text-red">*</label></label>
+                                <select class="form-control form__validate" v-on:change="ChangeCountry(true)" v-model="PersonalInfo.Country" required>
+                                    <option v-for="option in Countries" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Country }}</span>
+
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Occupation<label class="text-red">*</label></label>
+                                <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Occupation" v-model="PersonalInfo.Occupation" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.Occupation }}</span>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Mailing Option<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-model="PersonalInfo.PostalAddressType" required>
+                                    <option v-for="option in PersonalInfo.PostalAddressTypes" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.PostalAddressType }}</span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-5" v-show="PersonalInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">Province<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-on:change="SetTownCity(true)" v-model="PersonalInfo.Province" required>
+                                    <option v-for="option in Provinces" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Province }}</span>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">City/Town<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-on:change="SetDistrictBarangay(true)" v-model="PersonalInfo.TownCity" required>
+                                    <option v-for="option in PersonalInfo.TownCities" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.TownCity }}</span>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">District<label class="text-red">&nbsp</label></label>
+                                <select class="form-control" v-model="PersonalInfo.District">
+                                    <option v-for="option in PersonalInfo.Districts" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">Barangay<label class="text-red">*</label></label>
+                                <select class="form-control form__validate--focused" v-model="PersonalInfo.Barangay" required>
+                                    <option v-for="option in PersonalInfo.Barangays" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                                <span class="text-red" v-cloak>{{ ErrorModel.Barangay }}</span>
+                            </div>
+                        </div>
+
+                        <div class="row" v-show="PersonalInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                            <div class="col-sm-12">
+                                <label class="pull-left m-0 mt-2">Street<span class="text-red">*</span></label>
+                                <input type="text" class="form-control form__validate--focused" placeholder="Street" v-model="PersonalInfo.Street" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.Street }}</span>
+                            </div>
+                        </div>
+
+                        <div class="row" v-show="!PersonalInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                            <div class="col-sm-12">
+                                <label class="pull-left m-0 mt-2">Address (Apartment/Building, City, State/Province/Region, Zip Code)<span class="text-red">*</span></label>
+                                <input type="text" class="form-control form__validate--focused" placeholder="Address" v-model="PersonalInfo.ForeignAddress" required />
+                                <span class="text-red" v-cloak>{{ ErrorModel.ForeignAddress }}</span>
+                            </div>
+                        </div>
+
+
+                        <hr />
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="signup-header"><strong>Billing Information</strong></div>
+
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mt-5 mb-5">
+                            <div class="col-sm-3">
+                                <div class="checkbox-custom" style="width:205px;">
+                                    <input id="HomeAddress" type="checkbox" v-model="BillingInfo.IsSameAddress" />
+                                    <label for="HomeAddress">Same as home address?</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">Country</label>
+                                <select class="form-control form__validate" v-on:change="ChangeCountry(false)" v-model="BillingInfo.Country" required>
+                                    <option v-for="option in Countries" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-5" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">Province</label>
+                                <select class="form-control " v-on:change="SetTownCity(false)" v-model="BillingInfo.Province">
+                                    <option v-for="option in Provinces" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">City/Town</label>
+                                <select class="form-control " v-on:change="SetDistrictBarangay(false)" v-model="BillingInfo.TownCity">
+                                    <option v-for="option in BillingInfo.TownCities" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">District</label>
+                                <select class="form-control " v-model="BillingInfo.District">
+                                    <option v-for="option in BillingInfo.Districts" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="pull-left mb-0">Barangay</label>
+                                <select class="form-control" v-model="BillingInfo.Barangay">
+                                    <option v-for="option in BillingInfo.Barangays" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                            <div class="col-sm-12">
+                                <label class="pull-left m-0 mt-2">Street</label>
+                                <input type="text" class="form-control text-uppercase" placeholder="Street" v-model="BillingInfo.Street" />
+                            </div>
+                        </div>
+
+                        <div class="row" v-show="!BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                            <div class="col-sm-12">
+                                <label class="pull-left m-0 mt-2">Address (Apartment/Building, City, State/Province/Region, Zip Code)</label>
+                                <input type="text" class="form-control" placeholder="Address" v-model="BillingInfo.ForeignAddress" />
+                            </div>
+                        </div>
+
+                        <hr v-show="!ExistingCustomerInfo.IsCustomerExisting" />
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="signup-header"><strong>Emergency Contact Information</strong></div>
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">First Name</label>
+                                <input type="text" class="form-control text-uppercase" placeholder="First Name" v-model="OtherInfo.FirstName" />
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Middle Name</label>
+                                <input type="text" class="form-control text-uppercase" placeholder="Middle Name" v-model="OtherInfo.MiddleName" />
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Last Name</label>
+                                <input type="text" class="form-control text-uppercase" placeholder="Last Name" v-model="OtherInfo.LastName" />
+                            </div>
+                        </div>
+                        <div v-show="!ExistingCustomerInfo.IsCustomerExisting" class="row mb-5">
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Relation</label>
+                                <input type="text" class="form-control text-uppercase" placeholder="Relation" v-model="OtherInfo.Relation" />
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Date Of Birth</label>
+                                <input type="text" id="otherInfoBirthDate" class="date form-control" placeholder="MM/dd/yyyy" />
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="pull-left mb-0">Contact No.</label>
+                                @*<input type="text" id="otherInfoMobileNo" class="mobileNumber form-control " placeholder="Contact No." />*@
+                                <br /><input type="number" class="form-control mobile-no" id="otherInfoMobileNo" />
+                                <span class="text-red" v-cloak>{{ ErrorModel.OtherInfoMobileNo }}</span>
+                            </div>
+                        </div>
+                        <br />
+                        <center>
+                            <div class="checkbox-custom" style="width:205px;">
+                                <input id="AgreeTerms" name="AgreeTerms" type="checkbox" v-model="HasAgreedToTermsAndAgreement" />
+                                <label for="AgreeTerms">I agree to <span style="text-decoration:underline; color:#C8B12F;">terms and condtions</span></label>
+                            </div>
+                        </center>
+
+                        @*<center class="bg-captcha-gray">
+                                <body>
+                                    <div class="captcha-div">
+                                        <div class="row">
+                                            <h4 class="text-left"><i class="fas fa-shield-alt"></i> Security check</h4>
+                                            <h5 class="text-left m-0">Enter the letters below to enable the sign up button. Letters given are case sensitive.</h5>
+                                        </div>
+                                        <div class="row">
+                                            <div class="formcontent" style="display:none;">
+                                                <strong class="text-success">CAPTCHA Successful! You may now sign up.</strong>
+                                            </div>
+                                            <div class="captache-error" style="display:none;">
+                                                <strong class="text-danger">CAPTCHA Failed! Please try again</strong>
+                                            </div>
+                                        </div>
+                                        <div class="row captcha-container mt-5">
+                                            <button class="btn btn-success btn-round pull-right p-5" id="refresh" onclick="Captcha();">
+                                                <h5 class="m-0"><i class="fas fa-sync-alt"></i></h5>
+                                            </button>
+                                            <span class="noselect captcha">
+                                                <input type="text" class="input-no-design captcha-input w-100 text-center" id="mainCaptcha" disabled="disabled" />
+                                            </span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6 p-0">
+                                                <strong class="pull-left mt-5 mb-0">Enter CAPTCHA here</strong>
+                                                <input type="text" id="input-captcha" class="form-control mt-5" oninput="ValidCaptcha();" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </body>
+                            </center>*@
+                        <div align="right">
+                            <a class="btn btn-primary nav-link" v-on:click="Proceed" onclick="scrollToTop()" id="step-2-tab" data-toggle="pill" href="" role="tab" aria-controls="step-2" aria-selected="false">Next <i class="fas fa-arrow-circle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane mb-5 reg-tab-container" id="step-2" role="tabpanel" aria-labelledby="step-2-tab">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h4 class="text-info mb-5">In order to complete your registration you need to activate your account using OTP. Click the button below to send OTP to your number.</h4>
+                            <h4 class="text-info mb-5" v-show="HasGeneratedOTP">
+                                Your OTP has been sent to your number <b>{{ PersonalInfo.MobileNo }}</b> and will expire in <b>{{ OTPExpiration }}</b> seconds. Please input OTP received in textbox below before it expires.
+                                If you haven't received your OTP kindly check if the mobile number supplied is correct and click Generate OTP.
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <span>&nbsp</span>
+                        </div>
+                        <div class="col-lg-4">
+                            <center>
+                                <div class="otp-border mb-5 mt-5">
+                                    <input type="text" class="otp-input mt-5 mb-5" placeholder="000000" v-model="OTP" maxlength="6" onkeyup="if(this.value.length == 6) this.blur()" />
+                                </div>
+                                @*<input type="button" :disabled="HasGeneratedOTP" class="form-control btn-primary" value="Generate OTP" v-on:click="GenerateOTP" />*@
+                                <button class="btn btn-success" v-on:click="GenerateOTP" :disabled="HasGeneratedOTP"><i class="fas fa-mobile-alt"></i> Generate OTP</button>
+                            </center>
+                        </div>
+                        <div class="col-lg-4">
+                            <span>&nbsp</span>
+                        </div>
+                    </div>
+                    <div align="right">
+                        <a class="btn btn-primary" v-on:click="Previous" id="registration-form-tab" data-toggle="pill" href="" role="tab" aria-controls="registration-form" aria-selected="true"><i class="fas fa-arrow-circle-left"></i> Previous</a>
+                        <a href="#" id="signup" v-on:click="SaveCustomer" class="btn btn-success" :disabled="!CanSaveForm"><i class="fas fa-edit"></i> Sign up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br /><br /><br /><br /><br />
+    </div>
+</div>
+<!-- modal existing memorial lot -->
+<div class="modal fade" id="existingMemorialLot" tabindex="-1" role="dialog" aria-labelledby="existingMemorialLotModalLabel" aria-hidden="true">
+    <center>
+        <div class="modal-dialog">
+            <div class="existingMemorialLotContainer">
+                <div class="modal-header" align="left">
+                    @*<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>*@
+                    <h3 class="modal-title text-primary">myForestLake Customer Portal</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-auto">
+                            <img src="~/Content/Images/existing-memorial-lot-icon.png" width="150" />
+                        </div>
+                        <div class="col-auto">
+                            <h3 class=" text-success">
+                                Do you have an existing memorial lot with Forest Lake?
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <button class="btn btn-success" type="button" data-dismiss="modal" id="existingMemorialLotYes"><i class="fas fa-check-circle"></i> Yes</button>
+                            <button class="btn btn-danger" type="button" data-dismiss="modal"><i class="fas fa-times-circle"></i> No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </center>
+</div>
+<!-- modal existing memorial lot -->
+
+<!-- modal terms and condition -->
+<div class="modal fade" id="terms" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <center>
+        <div class="modal-dialog">
+            <div class="terms-container">
+                <div class="modal-header">
+                    @*<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>*@
+                    <h3 class="modal-title text-custom-green">myForestLake Customer Portal Terms and Conditions</h3>
+                </div>
+                <div class="modal-body terms-conditions-overflow-y">
+
+                    <h4 class="text-left text-custom-green">Terms and Conditions</h4>
+
+                    <h5 class="text-left">You have entered the website of Forest Lake By using our website, you accept and agree to be bound by the terms and conditions herein below stated, which may be updated or revised any time.</h5>
+
+                    <h4 class="text-left text-custom-green">General Conditions of Use</h4>
+
+                    <h5 class="text-left indent">We operate this website from offices within the Philippines. We do not represent that the information in this website is available for use or applicable in other jurisdictions. The relevant laws of the Republic of the Philippines shall be applied in construing the terms and conditions of the use of this website.</h5>
+
+                    <h5 class="text-left indent">Forest Lake exercises reasonable efforts to provide accurate, complete and updated information on this website. However, it does not warrant the absence of errors or omissions, defects, viruses or other harmful components of any material or functions contained therein. The contents of the website may be changed from time to time without notice.</h5>
+
+                    <h5 class="text-left indent">Forest Lake does not warrant, expressly or impliedly, the merchantability or fitness of any material for any particular purpose. Forest Lake shall not be liable for any direct, indirect, consequential or punitive damages resulting from accessing or browsing this website or from using or downloading materials herein, even if Forest Lake or any of its authorized representative has been advised of the possibility of such damages. Those who access this website do so on their own initiative and at their own risk. Users are responsible for compliance with all applicable laws. The use of this website means that you understood and accept the terms and conditions of this website.</h5>
+
+                    <h5 class="text-left indent">This site is available 24 hours a day, 7 days a week, with the exception of a window of scheduled unavailability for system maintenance and/or upgrades. Any such schedule will be made with prior notice. If this system maintenance and/or upgrade is not required, this site will always be available for your access.</h5>
+
+                    <h4 class="text-left text-custom-green">myForestLake Customer Portal</h4>
+
+                    <h5 class="text-left">The following terms and conditions supplement the General Conditions of Use described above.</h5>
+
+
+
+
+                    <h5 class="text-left indent"><b class=" text-custom-green">myForestLake Customer</b> Portal is Forest Lake’s internet-based customer service facility accessible by its Policy Owners. They may apply for enrollment to <b class=" text-custom-green">myForestLake</b> Customer Portal over the counter, at selected Forest Lakebranch offices and through online registration.</h5>
+
+
+
+
+                    <h5 class="text-left indent">If you are a Policy Owner of <b class="text-custom-green">myForestLake</b> and decide to enroll in Forest Lake’s <b class="text-custom-green">myForestLake</b> Customer Portal, you will be required to enter an electronic identification which consists of a username, password, and other security codes. As a Policy Owner, you may access your policy information and/or may perform policy servicing transactions with Forest Lake upon submission of your updated personal information or any information related to the specific policy servicing transaction you will perform. However, as Insured or beneficiary, you will have limited access to your Customer Portal account.</h5>
+
+
+
+
+                    <h5 class="text-left indent">Forest Lake implements different tools, methods, and processes to protect your account information and online transactions. We employ security products, such as intrusion detection system and firewalls, and other internal controls which are meant to safeguard, physically and logically, all our servers and information systems, including the data stored in these systems. Access to <b class="text-custom-green">myForestLake</b> customer portal thru the Forest Lake website (https://www.forestlakememorialparks.com/) is secured which enables SSL for end-to-end encryption.</h5>
+
+
+
+
+                    <h5 class="text-left indent">By using this website to access your policy, you consent to the electronic transmission of your personal information and any other information you have provided related to the specific policy servicing transaction.</h5>
+
+
+
+
+                    <h5 class="text-left indent">It is agreed that your initial use of your electronic identifications in accessing Customer Portal is the legal equivalent to your written acceptance to the General Conditions of Use and that your identity as an authorized user of the Customer Portal shall thereafter be conclusively established by the presentment to us when required of said username, password and security codes.</h5>
+
+                    <h4 class="text-left text-custom-green">Your Responsibility to Prevent Unauthorized Access to Your Accounts</h4>
+
+                    <h5 class="text-left indent">You undertake to protect your username, password and security codes, and to be solely responsible for the confidentiality and use of such electronic identifications. You accept full responsibility for all transactions entered through your account.</h5>
+
+
+
+
+                    <h5 class="text-left indent">You agree to immediately notify us if you believe your username, password and security codes have been compromised, or if you become aware that these electronic identifications are being used in an unauthorized manner or if you receive any confirmation of a transaction that you did not enter, or if your received confirmation or a report containing conflicting or inconsistent information regarding your policy.</h5>
+
+
+
+
+                    <h5 class="text-left indent">Failure to notify us of one of the above conditions will release us and our employees and associates from any responsibility or liability to you or any other person or entity resulting from the management or loss of any transaction.</h5>
+
+
+
+
+                    <h5 class="text-left indent">We reserve the right to block electronic access to your account at any time. We further reserve the right to modify the information contained on this website or modify the availability of any transactions at any time. We may immediately and without notice terminate your access to your account information if you violate the conditions of use stated herein or if you endanger the use of the services provided through this website.</h5>
+
+                    <h4 class="text-left text-custom-green">Confidentiality</h4>
+
+                    <h5 class="text-left indent">We have in our custody the information you have indicated in your buyer application form and the information about your policy contract. myForestLake respects the privacy of your personal and policy information.</h5>
+
+
+
+
+                    <h5 class="text-left indent">We value our relationship with you and we ensure that this relationship is imbued with utmost good faith, trust and confidence. As such, we work hard to maintain your privacy. Moreover, we are very careful to preserve the fiduciary nature of our relationship with you. While the very nature of our business sometimes requires that we collect or share certain information about you with others, we make sure that you consent to our handling and protection of your personal and policy information.</h5>
+
+
+
+
+                    <h4 class="text-left text-custom-green">Our policies and procedures for collecting and disclosing personal information are detailed below.</h4>
+
+
+
+
+                    <h5 class="text-left text-custom-green">We may collect non-public personal information about you from</h5>
+
+                    <h5 class="text-left indent">- Applications or other forms, interviews, or by other means;</h5>
+
+                    <h5 class="text-left indent">- Your transactions (both personal and online) with us, or others;</h5>
+
+                    <h5 class="text-left indent">- Our Internet website.</h5>
+
+
+
+
+                    <h5 class="text-left text-custom-green">Any information we collect about you is used only:</h5>
+
+                    <h5 class="text-left indent">- To administer your policy or claim;</h5>
+
+                    <h5 class="text-left indent">- As permitted by law;</h5>
+
+                    <h5 class="text-left indent">- As authorized by you.</h5>
+
+
+
+
+                    <h5 class="text-left indent">Some disclosures may be limited to your name, contact details, transaction information with us and other policy information. We may disclose the information we collect with selected employees, agents and associates, and others who use these information to perform their functions to provide you policy services. We maintain physical, electronic and procedural safeguards that comply with legal standards to guard your personal information.</h5>
+
+
+
+
+                    <h5 class="text-left text-custom-green">We may also disclose the information we collect, within legal limitations, to:</h5>
+
+                    <h5 class="text-left indent">- Bureau of Internal Revenue;</h5>
+
+                    <h5 class="text-left indent">- Anti-Money Laundering Council;</h5>
+
+                    <h5 class="text-left indent">- Securities and Exchange Commission.</h5>
+
+
+
+
+                    <h5 class="text-left indent">We require anyone with whom we disclosed your personal information to protect it. We also require that they use it solely for the purpose for which it was disclosed. Otherwise, we do not share any personal information about our customers or former customers unless authorized by the customer or as permitted by law.</h5>
+
+                    <h5>For more details on data protection, you may access our full Privacy Policy statement at <a href="https://www.forestlakememorialparks.com/about/privacy-policy/" target="_blank">https://www.forestlakememorialparks.com/<br />about/privacy-policy/</a>.</h5>
+
+                    <h4 class="text-left text-custom-green">Copyright</h4>
+
+                    <h5 class="text-left indent">All materials contained herein, including but not limited to the trademarks, service marks, trade names, logos, icons, and images are proprietary to Forest Lake, and are duly protected by the Intellectual Property laws of the Philippines. The use of the foregoing is strictly prohibited unless the prior written consent of Forest Lake is obtained for such purpose.</h5>
+
+
+
+
+                    <h5 class="text-left indent">This website may be linked to other websites to which Forest Lake may or may not give its approval or endorsement. Forest Lake does not warrant the absence of errors or omissions, defects, viruses or other harmful components of any material or functions contained in said websites, and neither shall it be held liable for any direct, indirect, consequential or punitive damages resulting from accessing or browsing said websites or from using or downloading materials therein.</h5>
+
+                    <h4 class="text-left text-custom-green">Liabilities</h4>
+
+                    <h5 class="text-left indent">You hold Forest Lake as well as any of their officers and representatives free and harmless, as well as indemnify them, from any and all liabilities, claims, damages, suits arising out of or in connection with the implementation of this agreement, including any and all errors inadvertently committed and any computer-related errors. If despite reasonable precautions that we at Forest Lake have taken, circumstances beyond our control such as failure of electronic or mechanical equipment or communication lines or other interconnection problems or severe natural calamities, or other such events, occur, we shall not be held liable for any losses.</h5>
+
+                    <h4 class="text-left text-custom-green">Declaration</h4>
+
+                    <h5 class="text-left indent">I declare that I have read, understood, and agree with the above Terms and Conditions. I also hereby certify that all the personal data contained herein are true and correct.</h5>
+
+                    <h5 class="text-left indent">I also understand that as a memorial park institution, Forest Lake is subject to existing and future government regulations. I therefore agree to be bound by all applicable domestic and international laws in relation to any matter including, but not limited to, anti-money laundering, tax monitoring and data privacy.</h5>
+
+                    <h5 class="text-left indent">In this connection, I authorize Forest Lake to process my personal and sensitive personal information including but not limited to its collection, use, retention, destruction or sharing to our subsidiaries, affiliates, agents and authorized third parties for any legitimate purpose including, but not limited to, underwriting and administration of policies, marketing and promotion of products, market research, data analytics and automated processing systems, internal and external audit.</h5>
+
+                    <h5 class="text-left">I hold Forest Lake free and harmless from any liability that may arise from any collection, use, destruction or sharing of said information.</h5>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <button class="btn btn-success" type="button" data-dismiss="modal"><i class="fas fa-check-circle"></i> Accept</button>
+                            <button class="btn btn-danger" type="button" id="decline" data-dismiss="modal"><i class="fas fa-times-circle"></i> Decline</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </center>
+</div>
+<!-- modal terms and condition -->
+@section Scripts {
+    @if (WebAuthObject.IsProductionStage)
+    {
+        <script src="@Url.Content("~/ViewModels/RegisterViewModel.min.js")" type="text/javascript"></script>
+
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/RegisterViewModel.js")" type="text/javascript"></script>
+    }
+}

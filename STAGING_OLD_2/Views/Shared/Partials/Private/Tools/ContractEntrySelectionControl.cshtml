@@ -1,0 +1,85 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.Common.DialogSelectionModel
+
+<div id="@Model.DialogId" class="dialog" style="display: none;" data-model="@Model.ModelName">
+    <div class="dialogForm" style="font-size: 12px; overflow: hidden" >
+    <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#ContractEntrySelectionDialogQueryForm" aria-expanded="false" aria-controls="ContractEntrySelectionDialogQueryForm">Filter</a>
+                   
+                </div>
+            </div>
+            <div class="row collapse " id="ContractEntrySelectionDialogQueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+                                    <div class="row">
+
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <div class="form-group">
+                                                <label for="PANumber">Purchase Agreement Number</label>
+                                                <input type="text" class="form-control" placeholder="Search PA Number Here" name="PANumber" data-bind="value: ContractEntry"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <div class="form-group">
+                                                <label for="LotDescription">Lot Description</label>
+                                                <input type="text" class="form-control" placeholder="Search Lot Description Here" name="LotDescription" data-bind="value: LotDescription"/>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#ContractEntrySelectionDialogQueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ADJUSTMENT_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <table class="table">
+            <thead>
+                <tr>                    
+                    <th style="text-align: center">PA Number</th>
+                    <th style="text-align: center">Lot Description</th>
+                    <th style="text-align: center">Prospect ID</th>
+
+                    <th style="text-align: center">Prospect Name</th>
+                    
+                </tr>
+            </thead>
+            <tbody data-bind="foreach: ContractEntries">
+                <tr>
+                    <td style="text-align:left; cursor: pointer;" data-bind="text: PurchaseAgreementNumber, click: function () { return $root.Select($data); }"></td>
+                    <td style="text-align:left; cursor: pointer;" data-bind="text: LotDescription, click: function () { return $root.Select($data); }"></td>
+                    <td style="text-align:left; cursor: pointer;" data-bind="text: ProspectCode, click: function () { return $root.Select($data); }"></td>
+                    
+                    <td style="text-align:left; cursor: pointer;" data-bind="text: ProspectName, click: function () { return $root.Select($data); }"></td>
+                   
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="buttons">
+        <button type="button" class="btn btn-default" data-bind="click: Cancel">Cancel</button>
+    </div>
+</div>
+@if (ForestLake.PMS.Common.Web.Configurations.WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Shared/ContractEntrySelectionViewModel.min.js?v=" + ForestLake.PMS.Common.Web.Configurations.WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Shared/ContractEntrySelectionViewModel.js?v=" + ForestLake.PMS.Common.Web.Configurations.WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script> 
+}

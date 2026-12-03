@@ -1,0 +1,141 @@
+﻿@using ForestLake.PMS.Web.Extensions
+<div id="authenticationModal" class="dialog" data-model="AuthenticationModel" style="display: none;">
+    <div class="well maintenance">
+        <div class="row-fluid">
+            <div class="span3">
+                <label><i>*</i>@Html.RenderStringResource("CAPTION_PROFILE_PASSWORD")</label>
+            </div>
+            <div class="span5">
+                <input type="password" class="form-control" data-bind="value: AccessCode" required autofocus />
+            </div>
+        </div>
+    </div>
+    <div class="buttons">
+        <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_PROFILE_AUTHENTICATION_PROCEED")" data-bind="click: Proceed" />
+        <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+    </div>
+</div>
+<div id="profileModal" class="dialog" data-model="ProfileModel" style="display: none;">
+    <div class="well maintenance dialogBody">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row marginTop">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>@Html.RenderStringResource("CAPTION_PROFILE_EXPIRATION_DATE")</label>
+                            <input class="form-control" type="text" data-bind="value: ExpirationDate, enable: false" />
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>@Html.RenderStringResource("CAPTION_PROFILE_ROLE")</label>
+                            <input class="form-control" type="text" data-bind="value: RoleName, enable: false" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label>@Html.RenderStringResource("CAPTION_PROFILE_FULL_NAME")</label>
+                            <div class="enableEdit">
+                                <input class="form-control" type="text" data-bind="value: FullName, enable: false" />
+                                <a href="#" data-bind="click: EditBasic, visible: IsEditBasicVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_EDIT_BASIC_INFO")"><span class="glyphicon glyphicon-pencil"></span></a>
+                                <a href="#" data-bind="click: SaveBasic, visible: IsSaveBasicVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_SAVE_BASIC_INFO")"><span class="glyphicon glyphicon-floppy-disk"></span></a>
+                                <a href="#" data-bind="click: CancelBasic, visible: IsCancelBasicVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_CANCEL_BASIC_INFO")"><span class="glyphicon glyphicon-ban-circle"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" data-bind="visible: IsBasicVisible">
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_PROFILE_FIRST_NAME")</label>
+                            <input class="form-control" type="text" data-bind="value: FirstName, valueUpdate: 'afterkeydown'" required />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label>@Html.RenderStringResource("CAPTION_PROFILE_MIDDLE_NAME")</label>
+                            <input class="form-control" type="text" data-bind="value: MiddleName, valueUpdate: 'afterkeydown'" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_PROFILE_LAST_NAME")</label>
+                            <input class="form-control" type="text" data-bind="value: LastName, valueUpdate: 'afterkeydown'" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <div class="form-group">
+                            <label><i data-bind="visible: IsBasicVisible">*</i>@Html.RenderStringResource("CAPTION_PROFILE_BIRTH_DATE")</label>
+                            <input class="form-control" type="text" data-bind="value: BirthDate, enable: IsBasicVisible" required />
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                        <div class="form-group">
+                            <label><i data-bind="visible: IsEmailAddressVisible">*</i>@Html.RenderStringResource("CAPTION_PROFILE_EMAIL_ADDRESS")</label>
+                            <div class="enableEdit">
+                                <input class="form-control" type="email" data-bind="value: EmailAddress, enable: IsEmailAddressVisible" required autofocus />
+                                <a href="#" data-bind="click: EditEmail, visible: IsEditEmailVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_EDIT_EMAIL")"><span class="glyphicon glyphicon-pencil"></span></a>
+                                <a href="#" data-bind="click: SaveEmail, visible: IsSaveEmailVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_SAVE_EMAIL")"><span class="glyphicon glyphicon-floppy-disk"></span></a>
+                                <a href="#" data-bind="click: CancelEmail, visible: IsCancelEmailVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_CANCEL_EMAIL")"><span class="glyphicon glyphicon-ban-circle"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label>@Html.RenderStringResource("CAPTION_PROFILE_USER_NAME")</label>
+                            <input class="form-control" type="text" data-bind="value: UserName, enable: false" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label><i data-bind="visible: IsCredentialVisible">*</i>@Html.RenderStringResource("CAPTION_PROFILE_PASSWORD")</label>
+                            <div class="enableEdit">
+                                <input class="form-control" type="password" data-bind="value: AccessCode, enable: IsCredentialVisible" autofocus />
+                                <span class="add-on" style="border: 0px" id="passwordStrengthResult" data-bind="visible: IsCredentialVisible"></span>
+                                <a href="#" data-bind="click: EditCredential, visible: IsEditCredentialVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_EDIT_CREDENTIAL")"><span class="glyphicon glyphicon-pencil"></span></a>
+                                <a href="#" data-bind="click: SaveCredential, visible: IsSaveCredentialVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_SAVE_CREDENTIAL")"><span class="glyphicon glyphicon-floppy-disk"></span></a>
+                                <a href="#" data-bind="click: CancelCredential, visible: IsCancelCredentialVisible" title="@Html.RenderStringResource("TOOLTIP_PROFILE_CANCEL_CREDENTIAL")"><span class="glyphicon glyphicon-ban-circle"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" data-bind="visible: IsCredentialVisible">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_PROFILE_CONFIRM_PASSWORD")</label>
+                            <input class="form-control" type="password" data-bind="value: ConfirmAccessCode" />
+                            <span class="add-on" style="border: 0px" id="comparisonResult"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label><i data-bind="visible: IsCredentialVisible">*</i>@Html.RenderStringResource("CAPTION_PROFILE_SECURITY_QUESTION")</label>
+                            <input class="form-control" type="text" data-bind="value: SecurityQuestion, enable: IsCredentialVisible" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label><i data-bind="visible: IsCredentialVisible">*</i>@Html.RenderStringResource("CAPTION_PROFILE_SECURITY_ANSWER")</label>
+                            <input class="form-control" type="text" data-bind="value: SecurityAnswer, enable: IsCredentialVisible" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="buttons">
+        <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_PROFILE_CLOSE_BUTTON")" data-bind="click: Close" />
+    </div>
+</div>

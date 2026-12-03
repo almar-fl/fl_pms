@@ -1,0 +1,5 @@
+﻿@model ForestLake.PMS.Web.Classes.ReportControl
+<iframe id="i_frame" style="height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/CustomerLedger.aspx?paNumber={0}&isCancelled={1}&isFullInfo={2}",Model.PurchaseAgreementNumber, Model.IsCancelled, Model.IsFullInfo))"></iframe>
+
+
+

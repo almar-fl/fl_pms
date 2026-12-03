@@ -1,0 +1,38 @@
+﻿@using ForestLake.SMT.Helpers
+
+@{
+    ViewBag.Title = "Unauthorized Page";
+    if (WebAuthObject.AuthenticatedUser.HO)
+    {
+        Layout = "~/Areas/BackOffice/Views/Shared/_Layout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+}
+
+<div class="card">
+    <div class="card-header bg-red fg-white">
+        <div class="avatar text-center">
+            <span class="mif-warning mif-3x fg-white"></span>
+        </div>
+        <div class="name"><h4 class="pt-3 bold">Unauthorized</h4></div>
+    </div>
+    <div class="card-content p-2">
+        <p class="bold">
+            It appears that you don't have permission to access this page.
+            Please make sure you are authorized to view this content.
+            If you think you should be able to view this page, please contact your administrator.
+        </p>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            Metro.init();
+        })
+    </script>
+}

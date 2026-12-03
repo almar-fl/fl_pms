@@ -1,0 +1,5 @@
+﻿@{
+    var levelCode = ViewBag.LevelCode;
+}
+@*<iframe id="iFrame" class="col-lg-12" style="height: 100%; min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/SellerHierarchy.aspx?levelCode={0}", levelCode))"></iframe>*@
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 400px; width: 100%; border: 0px;"  src="@Url.Content(String.Format("~/Reports/SiteReports/SellerHierarchy.aspx?levelCode={0}", levelCode))"></iframe>

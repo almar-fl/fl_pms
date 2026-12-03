@@ -1,0 +1,15 @@
+﻿@{
+    var prospect = ViewBag.Prospect;
+    var lotDescription = ViewBag.LotDescription;
+    var paNumber = ViewBag.PANo;
+    var yearOfSale = ViewBag.YearOfSale;
+    var cutOffDate = ViewBag.CutOffDate;
+    var agingRange = ViewBag.AgingRange;
+    var forNoc = ViewBag.ForNoc;
+    var parkManager = ViewBag.ParkManager;
+    var collector = ViewBag.Collector;
+}
+
+<iframe id="i_frame" style="height: 100%;min-height: 400px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/SiteReports/StatementOfAccount.aspx?prospect={0}&lotDescription={1}&paNumber={2}&yearOfSale={3}&cutOffDate={4}&agingRange={5}&forNoc={6}&parkManager={7}&collector={8}", prospect, lotDescription, paNumber, yearOfSale, cutOffDate, agingRange, forNoc, parkManager, collector))"></iframe>
+
+

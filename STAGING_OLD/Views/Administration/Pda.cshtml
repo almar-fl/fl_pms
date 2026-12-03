@@ -1,0 +1,209 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_PDA");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="PdaId">@Html.RenderStringResource("CAPTION_PDA_QUERY_PDAID")</label>
+                                                <input type="text" class="form-control" placeholder="PDA ID" name="PdaId" data-bind="value: PdaId" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="PdaSerialNumber">@Html.RenderStringResource("CAPTION_PDA_QUERY_PDA_SERIALNUMBER")</label>
+                                                <input type="text" class="form-control" placeholder="PDA Serial Number" name="PdaSerialNumber" data-bind="value: PdaSerialNumber" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="BirPermitNumber">@Html.RenderStringResource("CAPTION_PDA_QUERY_PDA_BIRPERMITNUMBER")</label>
+                                                <input type="text" class="form-control" placeholder="BIR Permit Number" name="BirPermitNumber" data-bind="value: BirPermitNumber" />
+                                            </div>
+
+                                        </div>
+                                         <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="EffectiveDateFrom">@Html.RenderStringResource("CAPTION_PDA_QUERY_EFF")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" name="EffectiveDateFrom" data-bind="value: EffectiveDateFrom, valueUpdate: 'afterkeydown'" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="EffectiveDateTo">@Html.RenderStringResource("CAPTION_PDA_QUERY_EFT")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" name="EffectiveDateTo" data-bind="value: EffectiveDateTo" />
+                                            </div>
+
+                                        </div>
+                                       
+                                    </div>
+                                    
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+    {
+        AddButtonAttributes = "click: Add",
+        ContainerAttributes = "visible: true",
+        DeleteButtonAttributes = "click: Delete",
+        EditButtonAttributes = "click: Edit",
+        HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+        HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+        HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+        TableId = "PdaTable",
+        TemplateId = "PdaTableTemplate",
+        TableColumns = new
+        {
+            PdaId = "PDA ID",
+            PdaSerialNumber = "PDA Serial No.",
+            BirPermitNumber = "BIR Permit No.",
+            IsActive = "Active",
+            EffectiveDateFrom = "Effective From",
+            EffectiveDateToString = "Effective To"
+        }
+    })
+    <div data-model="MaintenanceModel" class="dialog" id="pdaMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_PDAID")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: PdaId" required/>
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_PDASERIALNUMBER")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: PdaSerialNumber" required />
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_BIRPERMITNUMBER")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: BirPermitNumber" required/>
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_MIN")</label>
+                        </div>
+                        <div class="span9">
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: Min" required/>
+                        </div>
+                    </div>
+                    <div class="row labelInput">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_PRINTERMODEL")</label>
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: PrinterModel" required/>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_PRINTERSERIAL")</label>
+                            <input type="text" class="span12 form-control" maxlength="50" data-bind="value: PrinterSerial" required/>
+                        </div>
+                    </div>
+                    <div class="row labelInput">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_E_FROM")</label>
+                            <input type="text" id="effectiveDateFrom" placeholder="MM/dd/yyyy" class="span12 form-control datetime_picker" maxlength="50" data-bind="value: EffectiveDateFrom, valueUpdate: 'afterkeydown'" required/>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_E_TO")</label>
+                            <input type="text" id="effectiveDateTo" placeholder="MM/dd/yyyy" class="span12 form-control datetime_picker" maxlength="50" data-bind="value: EffectiveDateTo, valueUpdate: 'afterkeydown'"/>
+                        </div>
+                    </div>
+                    <div class="row labelInput">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <input type="checkbox" data-bind="checked: IsActive" />
+                            <label>@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_ISACTIVE")</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="btn-group" role="group" aria-label="..." style="float: right;">
+            <button type="button" class="btn btn-primary" data-bind="click: Save">@Html.RenderStringResource("CAPTION_ADMIN_PDA_MAINTENANCE_SAVE_BUTTON")</button>
+            <button type="button" class="btn btn-default" data-bind="click: Cancel">@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")</button>
+           
+        </div>
+
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/PdaViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/Administration/PdaViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    
+        <script type="text/javascript">
+            $(function() {
+                $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: '1950:2080'});
+            });
+
+        </script>
+}

@@ -1,0 +1,277 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@using ForestLake.PMS.Web.Model.Common
+
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ACCOUNTS_RECEIVABLES_CREDIT_MEMO_ENTRY");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    if (ViewBag.PageModel.ElementBindings.Contains("View"))
+    {
+    
+    @Html.Partial("Private/Tools/ProspectSelectionControl", new DialogSelectionModel
+    {
+        DialogId = "ProspectSelectionDialog",
+        ModelName = "ProspectSelectionModel"
+    });
+    
+        @Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+    {
+        DialogId = "ContractEntrySelectionDialog",
+        ModelName = "ContractEntrySelectionModel"
+    });
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="creditMemoEntryMaintenance" style="/*width: 100%; min-width: 825px; */" class="text-left fieldset-body addNewData">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="width: 100%">
+                        <div class="row" data-model="CreditMemoEntryModel">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                    <h4>Payment Information</h4>
+                                    <form role="form">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_PROSPECT_NAME")<span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" id="creditMemoEntryProspectName"  class="form-control" name="ProspectName" data-bind="value: ProspectName" />
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_PROSPECTID")</label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" data-bind="value: ProspectId, enable: false" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row labelInput inlineLabel">
+                                                <div class="form-group">
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_PANO") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <input type="text" class="form-control" id="creditMemoEntryPANumber" data-bind="value: PurchaseAgreementNumber, visible: IsPaNumberSearchShown" />
+                                                        <select class="form-control" data-bind="options: Contracts, optionsText: 'Text', optionsValue: 'Value', value: ContractEntry, visible: !IsPaNumberSearchShown()"></select>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CME_CREDIT_MEMO_TYPE") <span class="reqd">*</span></label>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <select class="form-control" name="CreditMemoType" data-bind="options: CreditMemoTypes, optionsText: 'Text', optionsValue: 'Value', value: CreditMemoType"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="">
+                                    <fieldset>
+                                        <legend class="">OR Details</legend>
+                                        <form role="form">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                                <div class="row labelInput inlineLabel">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-2">
+                                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_ORNO") <span class="reqd">*</span></label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <p class="form-control-static">
+                                                                <strong>System Generated</strong>
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-2">
+                                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_ORDATE") <span class="reqd">*</span></label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <input type="text" class="form-control datetime_picker2"  style="cursor:pointer;background-color:white" readonly="readonly" placeholder="MM/dd/yyyy" data-bind="value: Date, valueUpdate: 'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row labelInput inlineLabel">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-2">
+                                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_COLLECTOR") <span class="reqd">*</span></label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <select class="form-control" name="CollectorDetail" data-bind="options: CollectorDetails, optionsText: 'Text', optionsValue: 'Value', value: CollectorDetail"></select>
+                                                        </div>
+                                                        <div class="col-lg-2">
+                                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_AMOUNT_PAID") <span class="reqd">*</span></label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <input type="text" class="form-control text-right" data-bind="value: Amount, numeric: Amount" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row labelInput inlineLabel">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-2">
+                                                            <label>@Html.RenderStringResource("CAPTION_ACCOUNT_RECEIVABLES_CMED_REMARKS")</label>
+                                                        </div>
+                                                        <div class="col-lg-10">
+                                                            <input type="text" class="form-control" data-bind="value: Remarks" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </fieldset>
+                                </div>
+
+                                <div class="clearfix"></div>
+                                <div class="">
+                                    <fieldset>
+                                        <legend class="">Payment Details</legend>
+                                        <form role="form">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 padding">
+                                                <div class="row labelInput inlineLabel">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-2">
+                                                            <label>Filter Date</label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" id="filterDate" />
+                                                        </div>
+                                                        <div class="col-lg-2">
+                                                            <label>Allocation</label>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <select class="form-control" name="Allocation" data-bind="options: Allocations, optionsText: 'Text', optionsValue: 'Value', value: Allocation"></select>
+                                                        </div>
+                                                    </div>
+                                                 </div>
+                                                <div class="">
+                                                    <table class="col-lg-12 table" id="paymentTable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Seq.</th>
+                                                                <th>Due Date</th>
+                                                                <th>PA No.</th>
+                                                                <th>Invoice No.</th>
+                                                                <th>Principal</th>
+                                                                <th>Interest</th>
+                                                                <th>MCF</th>
+                                                                <th>Penalty</th>
+                                                                <th>Discount</th>
+                                                                <th>Waived?</th>
+                                                                <th>Total Due</th>
+                                                                <th>Previous Paid Amount</th>
+                                                                <th>Paid Amt.</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach: OrEntryDetails">
+                                                            <tr>
+                                                                <td data-bind="text: SequenceNumber"></td>
+                                                                <td data-bind="text: DueDate"></td>
+                                                                <td data-bind="text: PurchaseAgreementNumber"></td>
+                                                                <td data-bind="text: InvoiceNumber"></td>
+                                                                <td data-bind="text: PrincipalString" class="text-right subPrincipal"></td>
+                                                                <td data-bind="text: InterestString" class="text-right subInterest"></td>
+                                                                <td data-bind="text: MCFString" class="text-right subInterest"></td>
+                                                                <td data-bind="text: PenaltyString, visible: !IsSetPenaltyAmount() " class="text-right"></td>
+                                                                <td data-bind="visible: IsSetPenaltyAmount">
+                                                                    <input type="text" class="text-right subPenalty" data-bind="value: Penalty, numeric: Penalty" style="width: 100%" />
+                                                                </td>
+                                                                <td data-bind="text: DiscountString, visible: !IsSetAmounts()" class="text-right"></td>
+                                                                <td data-bind="visible: IsSetAmounts">
+                                                                    <input type="text" class="text-right subDiscount" data-bind="value: Discount, numeric: Discount" style="width: 100%" />
+                                                                </td>
+                                                                <td data-bind="visible: IsSetPenalty">
+                                                                    <input type="checkbox" class="text-center" data-bind="checked: IsWaived, click: IsWaivedFunction" />
+                                                                </td>
+                                                                <td data-bind="visible: !IsSetPenalty()"></td>
+                                                                <td data-bind="text: TotalDueString" class="text-right subTotalDue"></td>
+                                                                <td data-bind="text: PreviousAmountPaidString" class="text-right subPreviousAmountPaid"></td>
+                                                                <td data-bind="text: AmountPaidString, visible: IsAutomatic" class="text-right paidAmount"></td>
+                                                                <td data-bind="visible: !IsAutomatic()">
+                                                                    <input type="text" class="text-right totalPaid paidAmount" data-bind="value: AmountPaid, numeric: AmountPaid" style="width: 100%" />
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <th> </th>
+                                                                <th> </th>
+                                                                <th> </th>
+                                                                <th> </th>
+                                                                <th data-bind="text: SubtotalPrincipal" class="text-right"> </th>
+                                                                <th data-bind="text: SubtotalInterest" class="text-right"> </th>
+                                                                <th data-bind="text: SubtotalMCF" class="text-right"> </th>
+                                                                <th data-bind="text: SubtotalPenalty" class="text-right"> </th>
+                                                                <th data-bind="text: SubtotalDiscount" class="text-right"> </th>
+                                                                <th> </th>
+                                                                <th data-bind="text: SubtotalTotalDue" class="text-right"> </th>
+                                                                <th data-bind="text: SubtotalPreviousAmountPaid" class="text-right"> </th>
+                                                                <th data-bind="text: SubtotalAmountPaid" class="text-right"> </th>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+
+                                                <div class="row labelInput inlineLabel">
+                                                    <div class="form-group">
+                                                        <div class="col-lg-6">
+                                                            <input type="button" class="btn btn-primary" value="Set Penalty/Discount/Paid Amt." data-bind="click: SetAmount, visible: !IsApplyShown()" />
+                                                            <input type="button" class="btn btn-primary" value="Apply" data-bind="click: Apply, visible: IsApplyShown" />
+                                                            <input type="button" class="btn btn-primary" value="Reset Allocation" data-bind="click: Reset" />
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </fieldset>
+                                </div>
+
+
+                                <div class="buttons">
+                                    <input type="button" class="btn btn-primary" value="@Html.RenderStringResource("CAPTION_CME_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/AccountsReceivables/CreditMemoEntryViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/AccountsReceivables/CreditMemoEntryViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+
+<script type="text/javascript">
+
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66' });
+
+        });
+        $("tfoot > tr > th").css({
+            fontSize: "12px",
+            color: "rgb(0, 0, 0)",
+            height: "28px !important",
+            'vertical-align': "middle"
+        });
+
+        $("table tfoot > tr > th").css({
+            'background-color': "rgb(228, 228, 228)"
+        });
+
+
+</script>
+}

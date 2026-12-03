@@ -1,0 +1,159 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@{
+            List<string> bindings = new List<string>();
+            bindings.Add("Update");
+
+            if (ViewBag.RoleName == "Sales Admin Supervisor" || ViewBag.RoleName == "Power User" || ViewBag.RoleName == "Collection Assistant" || ViewBag.RoleName == "Sales Admin Asst. and CNC" || ViewBag.RoleName == "TeleCollector")
+    {
+        bindings.Add("Create");
+    }
+    ViewBag.PageModel.ElementBindings = bindings;
+    ViewBag.Title = "Posting Period";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+
+@*@ViewBag.RoleName*@
+
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+
+    <div data-model="MaintenanceModel" class="dialog" id="postingPeriodMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="span12">
+                        <div class="row labelInput">
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label><i>*</i>Effective From</label>
+                                <input type="text" id="effectiveDateFrom" style="background-color: white; cursor: pointer " placeholder="MM/dd/yyyy" readonly="readonly" class="span12 form-control datetime_picker2" data-bind="value: StartingDate, valueUpdate: 'afterkeydown'" required />
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label>Valid Until</label>
+                                <input type="text" id="effectiveDateTo" style="background-color: white; cursor: pointer " placeholder="MM/dd/yyyy" readonly="readonly" class="span12 form-control datetime_pickerEffectiveTo" data-bind="value: EffectiveDateTo, valueUpdate: 'afterkeydown'" required />
+                                @*<span class="validationMessage" data-bind="validationMessage: EffectiveDateTo"></span>*@
+                            </div>
+                        </div>
+                        @*<div class="row labelInput">
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <input type="checkbox" data-bind="checked: ARModule" />
+                                    <label>AR Encoding</label>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <input type="checkbox" data-bind="checked: ContractModule" />
+                                    <label>Contract Entry</label>
+                                </div>
+                            </div>
+                            <div class="row labelInput">
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <input type="checkbox" data-bind="checked: CMModule" />
+                                    <label>Credit Memo</label>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <input type="checkbox" data-bind="checked: DMModule" />
+                                    <label>Debit Memo</label>
+                                </div>
+                            </div>*@
+                        <div class="row labelInput">
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label>Modules</label>
+                                <select class="span12 form-control" id="selectedService" multiple="multiple" height="5" data-bind="foreach: Modules">
+                                    <option data-bind="click: $parent.AddModule, text: $data"></option>
+                                </select>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label>SelectedModule</label>
+                                <select class="span12 form-control" id="selectedService" maxlength="2000" multiple="multiple" height="5" data-bind="foreach: SelectedModules">
+                                    <option data-bind="click: $parent.RemoveModule, text: $data"></option>
+                                </select>
+
+                                <span class="validationMessage" data-bind="validationMessage: SelectedModules"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row-fluid labelInput">
+                        <div class="span3">
+                            <label><i>*</i>@Html.RenderStringResource("CAPTION_REQUEST_MESSAGE")</label>
+                        </div>
+                        <div class="span9">
+                            <textarea class="span12 form-control" maxlength="2000" data-bind="value: Message" required>
+                    </textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_SAVE_REQUEST_PERIOD")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+    </div>
+
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+{
+    AddButtonAttributes = "click: Add",
+    ContainerAttributes = "visible: true",
+    EditButtonAttributes = "click: Edit, visible: IsEditable && !IsApprover",
+    HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+    HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+    TableId = "PostingPeriodTable",
+    TemplateId = "PostingPeriodTableTemplate",
+    TableColumns = new
+    {
+        //Requestor = "Requestor",
+        Message = "Message",
+        StringModules = "Modules",
+        StartingDate = "EffectiveDate",
+        EffectiveDateTo = "EffectiveDateTo",
+        RequestStatus = "Status",
+        ApprovedRejectBy = "ApprovedRejectBy",
+        CreatedDate = "CreatedDate"
+    },
+    CustomRowActions = new List<CustomActionModel>
+    {
+          new CustomActionModel
+            {
+                Title = "Accept",
+                Icon = "glyphicon glyphicon-ok",
+                Text = "Accept",
+                DataBindAttributes = "click: Approved, visible: IsApprover && IsApprovable"
+            }, new CustomActionModel
+            {
+                Title = "Decline",
+                Text = "Decline",
+                Icon = "glyphicon glyphicon-remove",
+                DataBindAttributes = "click: Reject, visible: IsApprover && IsApprovable"
+            },
+           new CustomActionModel
+           {
+                Title = "Delete",
+                Icon = "deleteIcon",
+                DataBindAttributes = "click: Delete, visible: !IsApprover"
+                //DataBindAttributes = "click: AddAsProspect, visible: IsAgentProspect && IsActive"
+           }
+    }
+});
+
+    <input type="hidden" id="hiddenUsername" />
+    <script type="text/javascript">
+        $(function () {
+            var rlname = '@ViewBag.RoleName';
+            var UName = '@ViewBag.UserN';
+            $('#hiddenUsername').val(UName);
+            });
+    </script>
+
+    <script src="@Url.Content("~/ViewModels/Utilities/PostingPeriodSite.js?")" type="text/javascript"></script>
+
+
+}
+
+

@@ -1,0 +1,250 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "My Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- Page Heading -->
+<div id="myProfileModel">
+    <form>
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h4 class="m-0 font-weight-bold text-primary">My Profile</h4>
+            </div>
+            <div v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'valid-bg' : ResultMessage.IsSuccessful, 'invalid-bg' : !ResultMessage.IsSuccessful }">
+                <!--header here-->
+                <h1 v-show="ResultMessage.IsSuccessful" class="lead text-gray-800 mb-5 font-big text-success">✔️ Profile Update Successful</h1>
+                <h1 v-show="!ResultMessage.IsSuccessful" class="lead text-gray-800 mb-5 font-big text-danger">❌ Profile Update Failed</h1>
+                <!--body here-->
+                <ul>
+                    <li v-for="message in ResultMessage.Messages"><p v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</p></li>
+                </ul>
+            </div>
+
+            <div class="card-body">
+
+                <div class="profile-header"><strong>Personal Information</strong></div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="text-red">Note: When you change your <u>EMAIL ADDRESS</u>, you will be redirected to Log In page and re-enter your credentials.</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left">First Name</label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="First Name" v-model="PersonalInfo.FirstName" required />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left">Middle Name</label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Middle Name" v-model="PersonalInfo.MiddleName" required />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left">Last Name</label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Last Name" v-model="PersonalInfo.LastName" required />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label class="pull-left">Province</label>
+                        <select class="form-control form__validate--focused" v-on:change="SetTownCity(true)" v-model="PersonalInfo.Province" required>
+                            <option v-for="option in Provinces" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">City/Town</label>
+                        <select class="form-control form__validate--focused" v-on:change="SetDistrictBarangay(true)" v-model="PersonalInfo.TownCity" required>
+                            <option v-for="option in PersonalInfo.TownCities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">District</label>
+                        <select class="form-control" v-model="PersonalInfo.District">
+                            <option v-for="option in PersonalInfo.Districts" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Barangay</label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.Barangay" required>
+                            <option v-for="option in PersonalInfo.Barangays" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="pull-left">Street</label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Street" v-model="PersonalInfo.Street" required />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label class="pull-left">Email Address</label>
+                        <input type="email" class="form-control form__validate--focused" placeholder="Email Address" v-model="PersonalInfo.EmailAddress" required />
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Mobile Number</label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Mobile Number" v-model="PersonalInfo.MobileNo" required />
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Date of Birth</label>
+                        <input type="text" id="personalBirthdate" class="form-control form__validate--focused" minLength="10" placeholder="MM/dd/yyyy" required />
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Occupation</label>
+                        <input type="text" class="form-control form__validate--focused" placeholder="Occupation" v-model="PersonalInfo.Occupation" required />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label class="pull-left">Civil Status</label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.CivilStatus" required>
+                            <option v-for="option in PersonalInfo.CivilStatuses" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Gender</label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.Gender" required>
+                            <option v-for="option in PersonalInfo.Genders" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Nationality</label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.Nationality" required>
+                            <option v-for="option in PersonalInfo.Nationalities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Mailing Option</label>
+                        <select class="form-control form__validate--focused" v-model="PersonalInfo.PostalAddressType" required>
+                            <option v-for="option in PersonalInfo.PostalAddressTypes" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr />
+                <div class="profile-header"><strong>Office Information</strong></div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="pull-left">Name</label>
+                        <input type="text" class="form-control" placeholder="Name" v-model="OfficeInfo.Name" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label class="pull-left">Province</label>
+                        <select class="form-control" v-on:change="SetTownCity(false)" v-model="OfficeInfo.Province">
+                            <option v-for="option in Provinces" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">City/Town</label>
+                        <select class="form-control" v-on:change="SetDistrictBarangay(false)" v-model="OfficeInfo.TownCity">
+                            <option v-for="option in OfficeInfo.TownCities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">District</label>
+                        <select class="form-control" v-model="OfficeInfo.District">
+                            <option v-for="option in OfficeInfo.Districts" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="pull-left">Barangay</label>
+                        <select class="form-control" v-model="OfficeInfo.Barangay">
+                            <option v-for="option in OfficeInfo.Barangays" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label class="pull-left">Street</label>
+                        <input type="text" class="form-control" placeholder="Street" v-model="OfficeInfo.Street" />
+                    </div>
+                </div>
+
+                <hr />
+                <div class="profile-header"><strong>Contact Information</strong></div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left">First Name</label>
+                        <input type="text" class="form-control" placeholder="First Name" v-model="OtherInfo.FirstName" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left">Middle Name</label>
+                        <input type="text" class="form-control" placeholder="Middle Name" v-model="OtherInfo.MiddleName" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left">Last Name</label>
+                        <input type="text" class="form-control" placeholder="Last Name" v-model="OtherInfo.LastName" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label class="pull-left">Relation</label>
+                        <input type="text" class="form-control" placeholder="Relation" v-model="OtherInfo.Relation" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left">Date Of Birth</label>
+                        <input type="text" id="otherInfoBirthDate" class="form-control" placeholder="MM/dd/yyyy" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="pull-left">Contact No.</label>
+                        <input type="text" class="form-control" placeholder="Contact No." v-model="OtherInfo.ContactNo" />
+                    </div>
+                </div>
+                <hr />
+
+                <div class="profile-save pull-right">
+                    <button type="button" v-on:click="UpdateProfile" class="btn btn-primary">Save</button>
+                </div>
+
+
+            </div>
+        </div>
+    </form>
+
+
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/MyProfileViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/MyProfileViewModel.js"></script>
+
+        }
+    }
+}

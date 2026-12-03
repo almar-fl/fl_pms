@@ -1,0 +1,446 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    /**/
+
+    ViewBag.Title = "Book Lot";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var lotIdKey = ViewBag.LotIdKey;
+    var projectCode = ViewBag.ProjectCode;
+}
+
+<div id="bookLotModel">
+    @Html.Partial("_PurchaseAgreement")
+    <div class="card mb-4 table-responsive">
+        <div class="card-header">
+            <h5 class="m-0 font-weight-bold text-primary">Lot Booking</h5>
+        </div>
+        <div class="card-body">
+            <nav>
+                <div class="appointment-nav nav nav-pills nav-justified mb-2 m-0 p-0 b-0" id="nav-tab" role="tablist">
+                    <div class="nav-item nav-link active pl-0 pr-0" id="header1" role="tab" aria-controls="nav-1" aria-selected="true">
+                        <label id="label1" class="btn btn-circle btn-outline-light no-hover font-weight-bold p-0 m-0 mb-1">
+                            <i class="fas fa-handshake"></i>
+                        </label><br />
+                        <h6 class=" font-weight-bold hover-none text-left m-0 ml-3 mr-3">STEP 1 <i class="fa fa-arrow-circle-right"></i></h6>
+                        <h6 class="text-left description-font m-0 ml-3 mr-3">Accept and Agree to our Policy</h6>
+                    </div>
+                    <div class="nav-item nav-inactive pl-0 pr-0" id="header2" role="tab" aria-controls="nav-2" aria-selected="false">
+                        <label id="label2" class="btn btn-circle btn-outline-light no-hover font-weight-bold p-0 m-0 mb-1">
+                            <i class="fa fa-user"></i>
+                        </label><br />
+                        <h6 class=" font-weight-bold hover-none text-left m-0 ml-3 mr-3">STEP 2 <i class="fa fa-arrow-circle-right"></i></h6>
+                        <h6 class="text-left description-font m-0 ml-3 mr-3">Personal Information Summary</h6>
+                    </div>
+                    <div class="nav-item nav-inactive pl-0 pr-0" id="header3" role="tab" aria-controls="nav-3" aria-selected="false">
+                        <label id="label3" class="btn btn-circle btn-outline-light no-hover font-weight-bold p-0 m-0 mb-1">
+                            <i class="fa fa-calendar-check"></i>
+                        </label><br />
+                        <h6 class=" font-weight-bold hover-none text-left m-0 ml-3 mr-3">STEP 3 <i class="fa fa-arrow-circle-right"></i></h6>
+                        <h6 class="text-left description-font m-0 ml-3 mr-3">Lot Information and Payment Schedule</h6>
+                    </div>
+                    <div class="nav-item nav-inactive pl-0 pr-0" id="header4" role="tab" aria-controls="nav-4" aria-selected="false">
+                        <label id="label4" class="btn btn-circle btn-outline-light no-hover font-weight-bold p-0 m-0 mb-1">
+                            <i class="fa fa-money-bill-wave"></i>
+                        </label><br />
+                        <h6 class=" font-weight-bold hover-none text-left m-0 ml-3 mr-3">STEP 4 <i class="fa fa-arrow-circle-right"></i></h6>
+                        <h6 class="text-left description-font m-0 ml-3 mr-3">Payment Selection</h6>
+                    </div>
+                </div>
+            </nav>
+            <hr />
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="nav-1-tab">
+                    <div class="card mb-3">
+                        <div v-if="LotInfo.NumberOfLots == 1">
+                            <div class="card-header">
+                                <h6 class="m-0 font-weight-bold text-primary"><i class="far fa-map"></i> Lawn Lot Policy</h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-gray-700"> 1.	Only underground interment is allowed with only one (1) flat marble marker with outside dimension of 15” x 24” and 3” thick in size per lot installed flush on the ground or at least one (1) inch below the grass level. Lawn lot dimensions are 1m x 2.44m.</p>
+                                <p class="text-gray-700"> 2.	No metal lettering or any protruding materials from the surface of the marble marker shall be allowed to protect the marker and lawn mower from being damage when trimming the green.</p>
+                                <p class="text-gray-700"> 3.	Lawn lots can be used for new interments or for transfer of remains from other cemeteries.  All interments are permanent; however, transfer of remains/vaults may be allowed under certain conditions considered by the Company.</p>
+                                <p class="text-gray-700"> 4.	Opening of vault (after interment) shall not be permitted unless required by law or any government authority by virtue of a court order or the like.</p>
+                                <p class="text-gray-700"> 5.	Each of the lot may be used in any of the following ways:</p>
+                                <p class="text-gray-700 ml-4"> a. Two (2) full interments and a maximum of four (4) sets of remains</p>
+                                <p class="text-gray-700 ml-4"> b. One (1) full interment and a maximum of five (5) sets of remains</p>
+                                <p class="text-gray-700 ml-4"> c. Maximum of six (6) sets of remains</p>
+                                <p class="text-gray-700"> 6.	Ornamental plants or trees shall not be allowed on any plot, except those planted by the Company.</p>
+                                <p class="text-gray-700"> 7.	Marking lines through edging of the grass or placement of stones, pebbles and plastic on any side of the lot shall not be allowed.</p>
+                                <p class="text-gray-700"> 8.	Only one (1) flower vase or two (2) small candleholders made of clay are allowed in the gravesite.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-if="LotInfo.NumberOfLots > 1">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h6 class="m-0 font-weight-bold text-primary"><i class="fa fa-university"></i> Legacy/Estate Policy</h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-gray-700">1.	Purchasers in the legacy/estate area are allowed to put up mausoleum.</p>
+                                <p class="text-gray-700">2.	Construction of mausoleum must commence six (6) months after first interment or earlier.</p>
+                                <p class="text-gray-700">3.	Mausoleum should not exceed a maximum height of five (5) meters (legacy lots) and four (4) meters (estate lots) measured from the existing road level fronting the mausoleum. The location of such mausoleum should occupy the area specified in the map designed and approved by Forest Lake. Mausoleum should be located within the boundaries of the buildable area of the block subject to required easements approved by Forest Lake. Mausoleum lots have the following dimensions.</p>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Estate Lots</th>
+                                                <th></th>
+                                                <th>Legacy Lots</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>9-Lotter</td>
+                                                <td>3m x 7.50mm</td>
+                                                <td>18-Lotter</td>
+                                                <td>6m x 7.50mm	</td>
+                                            </tr>
+                                            <tr>
+                                                <td>12-Lotter</td>
+                                                <td>4m x 7.50mm	</td>
+                                                <td>24-Lotter</td>
+                                                <td>8m x 7.50mm</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <p class="text-gray-700 mt-5">4.	For Easements and Preservations, the following easements shall be observed:</p>
+
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Location (from property line)</th>
+                                                <th>Mini Mausoleum (9-Lotter)</th>
+                                                <th>Estate Lots (12-Lotter)</th>
+                                                <th>Legacy Lots (18-Lotter and above)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Front</td>
+                                                <td>1.00m</td>
+                                                <td>1.00m</td>
+                                                <td>1.20m</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Sides</td>
+                                                <td>0.30m</td>
+                                                <td>0.50m</td>
+                                                <td>1.00m</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Back</td>
+                                                <td>None</td>
+                                                <td>None</td>
+                                                <td>None</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-gray-700 mt-5">5.	In case a buyer acquires two or more adjacent Mini Mausoleum, Estate Lots or Legacy Lots and decides to build only one structure, the easement shall apply to the other boundary of the combined adjacent lots.</p>
+                                <p class="text-gray-700">6.	Grass shall be maintained on the easement. Concrete pavement, walkways and the like may not be placed on the easement area except the entrance way to the mausoleum.</p>
+                                <p class="text-gray-700">7.	The mausoleum, its firewalls or accent walls and the roofs should observe the easement. As such, the outermost protrusion of the mausoleum shall be used as the basis for determining/measuring the easement.</p>
+                                <p class="text-gray-700">8.	All materials to be used for the construction of said mausoleum should be of permanent qualities either of hard stone, marble, bronze or granite. Purchasers are prohibited from putting up other improvements and plantings not incorporated.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6 class="m-0 font-weight-bold text-primary"><i class="fa fa-cross"></i> Interment Policy</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-gray-700">1.	Client must notify the company for any interment at least Seventy-Two (72) hours prior to the scheduled interment. Likewise, the necessary interment fee and required payments for the lot/s shall be paid. The Company reserves the right to reschedule, postpone, delay or deny interment depending on capacity to inter or availability of personnel and equipment.</p>
+                            <p class="text-gray-700">2.	Required documents / permits shall be submitted at least Forty-Eight (48) hours before any interment services are rendered.</p>
+                            <p class="text-gray-700">3.	Burial Permit/Tax required by the law shall be on the account and responsibility of the client. In no case shall interment be allowed without the necessary burial permit. (No Burial Permit – No Interment).</p>
+                            <p class="text-gray-700">4.	Lawn lots and Mausoleum lots must be fully paid before interment will be scheduled.</p>
+                            <p class="text-gray-700">5.	Change of interment schedule and cancellation of interment shall be subjected to applicable fees.</p>
+                            <p class="text-gray-700">6.	Interment services shall be rendered solely and exclusively by Forest Lake and/or its authorized contractor.</p>
+                            <p class="text-gray-700">7.	Interment Fee shall include the cost of concrete vault, grave digging, flat marble marker with engraving and basic interment setup.</p>
+                            <p class="text-gray-700">8.	Interment fee shall vary in amount depending on the nature of interment services to be rendered.</p>
+                            <p class="text-gray-700">9.	Additional service and logistics on top of the basic interment setup shall be charged to client.</p>
+                            <p class="text-gray-700">10. All interment shall be permanent; however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by the Company.</p>
+                            <p class="text-gray-700">11. There will be no internment services on January 1, Maundy Thursday, Good Friday, November 2, December 24-26 and December 31.</p>
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-lg-12">
+                            <div class="form-check">
+                                <center>
+                                    <input class="form-check-input" id="AgreeTerms" name="agreeterms" type="checkbox" v-model="HasAgreedToThePolicy" />
+                                    <label class="form-check-label text-primary font-weight-bold mt-checkbox" for="AgreeTerms">I accept and agree</label>
+                                </center>
+                            </div>
+                        </div>
+                    </div>
+                    <center>
+                        <span class="text-red">{{ ErrorModel.IAcceptAndAgreeMessage }}</span>
+                    </center>
+                    <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 scroll-top" v-on:click="NextStep(1)">NEXT <i class="fa fa-arrow-circle-right"></i></a>
+                </div>
+                <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="nav-2-tab">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label class="pull-left font-weight-bold">First Name</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.FirstName" disabled />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="pull-left font-weight-bold">Middle Name</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.MiddleName" disabled />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="pull-left font-weight-bold">Last Name</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.LastName" disabled />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Province</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.Province" disabled />
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">City/Town</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.TownCity" disabled />
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">District</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.District" disabled />
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Barangay</label>
+                                    <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.Barangay" disabled />
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label class="pull-left font-weight-bold">Street</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.Street" disabled />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Email Address</label>
+                                    <input type="email" class="form-control" v-model="CustomerInfo.EmailAddress" disabled />
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Mobile Number</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.MobileNo" disabled />
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Date of Birth</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.DateOfBirth" disabled />
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Occupation</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.Occupation" disabled />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Civil Status</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.CivilStatus" disabled />
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Gender</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.Gender" disabled />
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Nationality</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.Nationality" disabled />
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label class="pull-left font-weight-bold">Mailing Option</label>
+                                    <input type="text" class="form-control" v-model="CustomerInfo.PostalAddressType" disabled />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 ml-1 scroll-top"  v-on:click="NextStep(2)">NEXT <i class="fa fa-arrow-circle-right"></i></a>
+                    <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 scroll-top"  v-on:click="PreviousStep(2)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                </div>
+                <div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="nav-3-tab">
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label class="pull-left font-weight-bold">Lot</label>
+                                    <input type="text" class="form-control" v-model="LotInfo.LotDescription" disabled />
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="pull-left font-weight-bold">Lot Price</label>
+                                    <input type="text" class="form-control text-right" v-model="LotInfo.LotPriceFormatted" disabled />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label class="pull-left font-weight-bold">Payment Terms</label>
+                                    <select class="form-control" v-on:change="GenerateBillingDetails" v-model="CustomerInfo.PaymentTermIdKey" required>
+                                        <option v-for="option in PaymentTerms" v-bind:value="option.Value">
+                                            {{ option.Text }}
+                                        </option>
+                                    </select>
+                                    <span class="text-red">{{ ErrorModel.PaymentTermsErrorMessage }}</span>
+                                </div>
+                            </div>
+                            <div class="row" v-show="BillingDetails.length > 0">
+                                <div class="col-sm-12">
+                                    <label class="pull-left">Payment Schedule</label>
+
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Due Date</th>
+                                                <th>Particulars</th>
+                                                <th>Amount Due</th>
+                                                <th>Interest</th>
+                                                <th>Principal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="item in BillingDetails">
+                                                <td class="text-center">{{ item.DueDate }}</td>
+                                                <td class="text-center">{{ item.TransDescription }}</td>
+                                                <td class="text-right">{{ item.AmortizationString | formatNumber }}</td>
+                                                <td class="text-right">{{ item.Interest | formatNumber }}</td>
+                                                <td class="text-right">{{ item.Principal | formatNumber }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right ml-1 mt-2 scroll-top"  v-on:click="NextStep(3)">NEXT <i class="fa fa-arrow-circle-right"></i></a>
+                    <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 scroll-top"  v-on:click="PreviousStep(3)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                </div>
+                <div class="tab-pane fade" id="step4" role="tabpanel" aria-labelledby="nav-4-tab">
+                    <label class="text-primary font-weight-bold mb-4"><i class="fa fa-info-circle"></i> After checking your Transaction Summary, Click over the payment gateway icon.</label>
+                    <div class="row">
+                        <div class="col-lg-8 mb-3">
+                            <div class="transaction-summary">
+                                <div class="transaction-header">
+                                    <label class="font-weight-bold m-0 mb-2">Transaction Summary</label>
+                                </div>
+                                <div class="p-3">
+                                    <img src="~/Content/Images/logo.png" width="150" />
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <label class="m-0">Lot:</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="m-0">{{ LotInfo.LotDescription }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <label class="m-0">Amount to pay:</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="m-0 pull-right mv-pull-left">₱ {{ TotalToPay }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-6">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="APcheckbox" />
+                                                <label class="form-check-label mt-checkbox" for="APcheckbox">Advance Payment:</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <input type="text" maxlength="16" class="form-control text-right" id="advancePayment" placeholder="Type your advance payment here..." />
+                                            <span class="text-red">{{ ErrorModel.AdvancePaymentErrorMessage }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <hr class="border-dark m-0"/>
+                                        </div>
+                                    </div>
+                                    <div class="row text-nowrap">
+                                        <div class="col-sm-6">
+                                            <h5 class="m-0 font-weight-bold">TOTAL:</h5>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <h5 class="m-0 font-weight-bold pull-right mv-pull-left">₱ {{ GrandTotal }}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card border-bottom-info p-3">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <img src="~/Content/Images/asiapay.png" width="100" />
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <button class="btn btn-info font-weight-bold pull-right mt-3 mb-3" v-on:click="CreateTempLotBooking">
+                                            <i class="fa fa-money-bill-wave"></i> Pay with AsiaPay
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*<button class="btn btn-success font-weight-bolder pull-right mt-2 ml-1" v-on:click="BookLot"><i class="fas fa-check-circle"></i> FINISH</button>*@
+                    <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 scroll-top"  v-on:click="PreviousStep(4)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <form name="payFormCcard" ref="form" action="https://test.pesopay.com/b2cDemo/eng/payment/payForm.jsp" method="post">
+        <input id="merchantId" type="hidden" name="merchantId" />
+        <input id="amount" type="hidden" name="amount" />
+        <input id="orderRef" type="hidden" name="orderRef" />
+        <input id="currCode" type="hidden" name="currCode" />
+        <input id="mpsMode" type="hidden" name="mpsMode" />
+        <input id="successUrl" type="hidden" name="successUrl" />
+        <input id="failUrl" type="hidden" name="failUrl" />
+        <input id="cancelUrl" type="hidden" name="cancelUrl" />
+        <input id="payType" type="hidden" name="payType" />
+        <input id="lang" type="hidden" name="lang" />
+        <input id="payMethod" type="hidden" name="payMethod" />
+        <input id="secureHash" type="hidden" name="secureHash" />
+    </form>
+
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+        var lotIdKey = '@lotIdKey';
+        var pc = '@projectCode';
+        var un = '@WebAuthObject.AuthenticatedUser.UN';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/BookLotViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/BookLotViewModel.js"></script>
+
+        }
+    }
+}

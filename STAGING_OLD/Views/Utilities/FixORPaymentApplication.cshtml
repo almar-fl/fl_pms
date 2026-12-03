@@ -1,0 +1,56 @@
+﻿@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Model.Common
+@{
+    ViewBag.Title = "Fix Payment Application";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+
+@Html.Partial("Private/Tools/ContractEntrySelectionControl", new DialogSelectionModel
+{
+    DialogId = "ContractEntrySelectionDialog",
+    ModelName = "ContractEntrySelectionModel"
+});
+
+<div data-model="MaintenanceModel">
+
+    <div class="well maintenance">
+        <div class="panel-body form-horizontal">
+            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>Clear Payments?</label>
+                            <input type="checkbox" data-bind="checked: IsClearPayments" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <div class="form-group">
+                            <label>Purchase Agreement Number</label>
+                            <input type="text" id="paNo" class="form-control" placeholder="Purchase Agreement Number" data-bind="value: PurchaseAgreementNumber" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <button class="primaryButton" data-bind="click: Fix">Fix</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (WebConfigApplicationSetting.GoLive)
+{
+    <script src="@Url.Content("~/ViewModels/Utilities/FixORViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}
+else
+{
+    <script src="@Url.Content("~/ViewModels/Utilities/FixORViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+}

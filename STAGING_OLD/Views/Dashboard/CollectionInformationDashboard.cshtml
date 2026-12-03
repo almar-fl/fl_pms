@@ -1,0 +1,92 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = "Collection Information Dashboard";
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null)
+{
+
+    @section highStocks
+    {
+        @Scripts.Render("~/bundles/highstock")
+    }
+    
+    <div data-model="CollectionModel">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-1">
+                    <label>Date From:</label>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" id="dateFrom" name="dateFrom" class="text-left datetime_picker"
+                        placeholder="MM/dd/yyyy" data-bind="value: DateFrom, valueUpdate: 'afterkeydown'"
+                        required />
+                </div>
+                <div class="col-lg-1">
+                    <label>Date To:</label>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" id="dateTo" name="dateTo" class="text-left datetime_picker" placeholder="MM/dd/yyyy"
+                        data-bind="value: DateTo, valueUpdate: 'afterkeydown'" required />
+                </div>
+                <div class="col-lg-2">
+                    <button type="button" class="btn btn-primary" data-bind="click: Generate">Generate</button>
+                </div>
+            </div>
+        </div>
+        <div class="row" data-bind="visible: IsDashboardLoaded">
+            <div class="col-lg-12">
+                <div class="col-lg-12">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>OR Amount
+                                </th>
+                                <th>Net Commission
+                                </th>
+                                <th>Actual cash
+                                </th>
+                                <th>SPOT Cash
+                                </th>
+                                <th>Reservation
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: DashboardDetails">
+                            <tr>
+                                <td data-bind="text:ORAmountCollectionToString" style="text-align: right"></td>
+                                <td data-bind="text:NetCommissionCollectionToString" style="text-align: right"></td>
+                                <td data-bind="text:ActualCashCollectionToString" style="text-align: right"></td>
+                                <td data-bind="text:SpotCashCollectionToString" style="text-align: right"></td>
+                                <td data-bind="text:ReservationCollectionToString" style="text-align: right"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                @*<div class="col-lg-7">
+                    <div id="collectionDashboard">
+                    </div>
+                </div>*@
+            </div>
+        </div>
+    </div>
+
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/CollectionInformationDashboardViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Dashboard/CollectionInformationDashboardViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+
+    <script type="text/javascript">
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+66'});
+        });
+
+    </script>
+}

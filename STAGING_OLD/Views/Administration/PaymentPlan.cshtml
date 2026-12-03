@@ -1,0 +1,294 @@
+﻿@using ForestLake.PMS.Web.Model
+@using ForestLake.PMS.Common.Web.Configurations
+@using ForestLake.PMS.Web.Extensions
+@model ForestLake.PMS.Web.Model.PrivateModel
+@{
+    ViewBag.Title = @Html.RenderStringResource("TITLE_BAR_ADMIN_PAYMENT_PLAN");
+    Layout = "~/Views/Shared/PrivateLayout.cshtml";
+}
+@if (ViewBag != null && ViewBag.PageModel != null && ViewBag.PageModel.ElementBindings != null && ViewBag.PageModel.ElementBindings.Count > 0)
+{
+
+    @section dataTables
+    {
+        @Styles.Render("~/Content/dataTables")
+        @Scripts.Render("~/Scripts/dataTables")
+    }
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-xs-12 col-sm-12">
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                    @*<h4 class="pageTitleCE">@ViewBag.Title</h4>*@
+                </div>
+                <div class="col-lg-offset-5 col-md-offset-5 col-sm-offset-5 col-xs-offset-5 col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                    <a class="btn btn-primary pull-right" data-toggle="collapse" href="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</a>
+                    @*<button type="button" class="btn btn-primary"  data-toggle="collapse" data-target="#QueryForm" aria-expanded="false" aria-controls="QueryForm">Filter</button>*@
+                </div>
+            </div>
+            <div class="row collapse" data-model="QueryModel" id="QueryForm">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="panel panel-default">
+                                <div class="panel-body">
+
+                                    <div class="row">
+
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Code">@Html.RenderStringResource("CAPTION_DISCOUNT_PLAN_QUERY_CODE")</label>
+                                                <input type="text" class="form-control" placeholder="Code" name="Code" data-bind="value: Code" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="Description">@Html.RenderStringResource("CAPTION_DISCOUNT_PLAN_QUERY_DESCRIPTION")</label>
+                                                <input type="text" class="form-control" placeholder="Description" name="Description" data-bind="value: Description" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="EffectiveDateFrom">@Html.RenderStringResource("CAPTION_DISCOUNT_PLAN_QUERY_EFF")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" name="EffectiveDateFrom" data-bind="value: EffectiveDateFrom, valueUpdate: 'afterkeydown'" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+
+                                            <div class="form-group">
+
+                                                <label for="EffectiveDateTo">@Html.RenderStringResource("CAPTION_DISCOUNT_PLAN_QUERY_EFT")</label>
+                                                <input type="text" class="form-control datetime_picker" placeholder="MM/dd/yyyy" name="EffectiveDateTo" data-bind="value: EffectiveDateTo" />
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="filter_body">
+                                        <div role="group" aria-label=".......">
+                                            <button class="btn btn-primary" data-toggle="collapse" data-target="#QueryForm" data-bind="click: Search">@Html.RenderStringResource("CAPTION_SALES_MAINTENANCE_CONTRACT_ENTRY_SEARCH_BUTTON")</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("Private/TableTemplate", new TableTemplateModel
+{
+    AddButtonAttributes = "click: Add",
+    ContainerAttributes = "visible: true",
+    DeleteButtonAttributes = "click: Delete",
+    EditButtonAttributes = "click: Edit",
+    HasAddButton = ViewBag.PageModel.ElementBindings.Contains("Create"),
+    HasEditButton = ViewBag.PageModel.ElementBindings.Contains("Update"),
+    HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("Delete"),
+    TableId = "PaymentPlanTable",
+    TemplateId = "PaymentPlanTableTemplate",
+    TableColumns = new
+    {
+        Code = "Code",
+        Description = "Description",
+        //ProjectCode = "Project",
+        IsActive = "Active",
+        EffectiveDateFrom = "Effective From",
+        EffectiveDateToString = "Effective To"
+
+    },
+    CustomRowActions = ViewBag.PageModel.ElementBindings.Contains("ViewPaymentPlanDetail") ? new List<CustomActionModel> 
+        {        
+            new CustomActionModel
+            {
+                Title = "Get Payment Plan Detail",
+                Icon = "detailIcon",
+                DataBindAttributes = "click: GetMaps"
+            }        
+        } : null
+})
+
+    <div data-model="MaintenanceModel" class="dialog" id="paymentPlanMaintenance" style="display: none;">
+        <div class="well maintenance">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div class="span12">
+                        <div class="row-fluid labelInput">
+                            <div class="span3">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_CODE")</label>
+                            </div>
+                            <div class="span9">
+                                <input type="text" class="span12 form-control" maxlength="250" data-bind="value: Code" required />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span3">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_DESCRIPTION")</label>
+                            </div>
+                            <div class="span9">
+                                <input type="text" class="span12 form-control" maxlength="2000" data-bind="value: Description" required />
+                            </div>
+                        </div>
+                        <div class="row labelInput">
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <input type="checkbox" data-bind="checked: IsActive" />
+                                <label>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_IS_ACTIVE")</label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <input type="checkbox" data-bind="checked: IsForOnline" />
+                                <label>For Online?</label>
+                            </div>
+                        </div>
+                        <div class="row labelInput">
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_EFFECTIVE_F")</label>
+                                <input type="text" id="effectiveDateFrom" placeholder="MM/dd/yyyy" class="span12 form-control datetime_picker" data-bind="value: EffectiveDateFrom, valueUpdate: 'afterkeydown'" required />
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_EFFECTIVE_T")</label>
+                                <input type="text" id="effectiveDateTo" placeholder="MM/dd/yyyy" class="span12 form-control datetime_picker" data-bind="value: EffectiveDateTo" />
+                            </div>
+                        </div>
+                        <div class="row-fluid labelInput">
+                            <div class="span2">
+                                <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_PROJECT")</label>
+                            </div>
+                            <div class="span10 checkbox-group" data-bind="html: Projects">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAINTENANCE_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+    </div>
+
+    <div class="dialog" id="paymentPlanDetail" style="display: none;">
+        @Html.Partial("Private/TableTemplate", new TableTemplateModel
+   {
+       AddButtonAttributes = "click: Add",
+       ContainerAttributes = "visible: true",
+       DeleteButtonAttributes = "click: Delete",
+       EditButtonAttributes = "click: Edit",
+       HasAddButton = ViewBag.PageModel.ElementBindings.Contains("CreatePaymentPlanDetail"),
+       HasEditButton = ViewBag.PageModel.ElementBindings.Contains("UpdatePaymentPlanDetail"),
+       HasDeleteButton = ViewBag.PageModel.ElementBindings.Contains("DeletePaymentPlanDetail"),
+       TableId = "PaymentPlanDetailTable",
+       TemplateId = "PaymentPlanDetailTableTemplate",
+       ModelName = "PaymentPlanDetailModel",
+       TableColumns = new
+       {
+           TransactionTypeCode = "Transaction Type",
+           PaymentPlanBaseName = "Base",
+           PercentValue = "Percent",
+           NumberOfInstallment = "Installment",
+           MCFInstallment = "MCF Installment",
+           Interval = "Interval",
+           InterestRate = "InterestRate",
+           RequirementPercentForCommissionRelease = "Req't % for Comm. Release",
+           DisplayOrder = "Display Order"
+       }
+   })
+    </div>
+    <div data-model="MapMaintenanceModel" class="dialog" id="paymentPlanDetailMaintenance" style="display: none;">
+        <div class="well maintenance form-horizontal">
+
+            <div class="form-group">
+                <div class="col-lg-6 col-sm-6 col-xs-6 col-md-6">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTENANCE_TRANS_T")</label>
+                    <select class="form-control" data-bind="options: TransactionTypes, optionsText: 'Text',optionsValue: 'Value', value: TransactionType"></select>
+                </div>
+                <div class="col-lg-6 col-sm-6 col-xs-6 col-md-6">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTENANCE_BASE")</label>
+                    <select class="form-control" data-bind="options: PaymentPlanBases, optionsText: 'Text',optionsValue: 'Value', value: PaymentPlanBase"></select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTENANCE_TRANS_TYPE_DISPLAY_ORDER")</label>
+                    <input type="text" class="span9 form-control" data-bind="value: DisplayOrder, numeric: DisplayOrder" />
+                </div>
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTENANCE_PERCENT")</label>
+                    <input class="form-control" id="percentvalue" data-bind="value: PercentValue, numeric: PercentValue" />
+                </div>
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTENANCE_INS_AMT")</label>
+                    <input class="form-control" type="text" data-bind="value: NumberOfInstallment, numeric: NumberOfInstallment" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTAIN_INTERVAL")</label>
+                    <input class="form-control" type="text" data-bind="value: Interval, numeric: Interval" />
+                </div>
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTAIN_INT_RATE")</label>
+                    <input class="form-control" type="text" data-bind="value: InterestRate, numeric: InterestRate" />
+                </div>
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_MAINTENANCE_R_P_C_R")</label>
+                    <input class="form-control" type="text" data-bind="value: RequirementPercentForCommissionRelease, numeric: RequirementPercentForCommissionRelease" />
+                </div>              
+            </div>
+            <div class="form-group">
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>Discount Percentage</label>
+                    <input class="form-control" type="text" data-bind="value: DiscountPercent, numeric: DiscountPercent" />
+                </div>
+                <div class="col-lg-4 col-sm-4 col-xs-4 col-md-4">
+                    <label><i>*</i>MCF Installment</label>
+                    <input class="form-control" type="text" data-bind="value: MCFInstallment, numeric: MCFInstallment" />
+                </div>
+            </div>
+
+        </div>
+        <div class="buttons">
+            <input type="button" class="primaryButton" value="@Html.RenderStringResource("CAPTION_ADMIN_PAYMENT_PLAN_MAP_SAVE_BUTTON")" data-bind="click: Save" />
+            <input type="button" class="auxillaryButton" value="@Html.RenderStringResource("CAPTION_CANCEL_BUTTON")" data-bind="click: Cancel" />
+        </div>
+
+    </div>
+    if (WebConfigApplicationSetting.GoLive)
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/PaymentPlanViewModel.min.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    else
+    {
+    <script src="@Url.Content("~/ViewModels/Administration/PaymentPlanViewModel.js?v=" + @WebConfigApplicationSetting.ClientScriptVersion)" type="text/javascript"></script>
+    }
+    
+    <script type="text/javascript">
+        $(function () {
+            $('.datetime_picker').datepicker({ changeMonth: true, changeYear: true, yearRange: 'c-65:c+65' });
+
+
+        });
+
+        $('#percentvalue').keyup(function () {
+            if ($(this).val() > 100) {
+                $(this).val('100');
+            }
+        });
+
+
+    </script>
+     
+}

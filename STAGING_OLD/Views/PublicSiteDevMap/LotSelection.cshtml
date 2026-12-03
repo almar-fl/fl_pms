@@ -1,0 +1,141 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Lot Selection";
+    Layout = "~/Views/Shared/_PublicSiteDevMapLayout.cshtml";
+    String sectorID = ViewBag.SectorId;
+    String projectCode = ViewBag.ProjectCode;
+    String landOwner = ViewBag.LandOwner;
+}
+
+<link rel="stylesheet" href="~/Libraries/leaflet/1.5.1/leaflet.responsive.popup.css" />
+
+<div id="lotSelectionModel" class="public-sitedevmap-container center">
+    <div class="card-header">
+        <div class="breadcrumb-holder p-0 bg-transparent">
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <ul class="angled-breadcrumbs ul-none p-0 m-0">
+                        <li class="mobile-view"><a href="@Url.Action("Index", "PublicSiteDevMap")" class="font-weight-bolder">MAP <i class="fa fa-arrow-circle-right"></i></a></li>
+                        <li class="mobile-view"><a v-bind:href="Breadcrumb.SiteSelectionURL" class="pointer font-weight-bolder text-white">{{ Breadcrumb.SelectedParkLocation }} PARKS <i class="fa fa-arrow-circle-right"></i></a></li>
+                        <li class="mobile-view"><a v-bind:href="Breadcrumb.SiteParkURL" class="font-weight-bolder">{{ Breadcrumb.SelectedSitePark }} PARKS <i class="fa fa-arrow-circle-right"></i></a></li>
+                        <li class="mobile-view"><a v-bind:href="Breadcrumb.SelectedSiteURL" class="pointer font-weight-bolder text-white">{{ Breadcrumb.SelectedSite }} <i class="fa fa-arrow-circle-right"></i></a></li>
+                        <li><a href="javascript:void(0);" class="font-weight-bolder">{{ Breadcrumb.SelectedData }}</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <a v-bind:href="Breadcrumb.SelectedSiteURL" class="pull-right btn btn-primary font-weight-bold p-1 w-100"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="accordion" id="accordionExample">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-2">
+                        <h6 class="font-weight-bolder pull-left m-0 mt-2 mb-2 p-0 text-nowrap">
+                            <span><img src="~/Content/Images/available.png" width="17" /></span>
+                            AVAILABLE: <span>{{ TotalAvailable | formatNoDecimal }}</span>
+                        </h6>
+                    </div>
+                    <div class="col-lg-2">
+                        <h6 class="font-weight-bolder pull-left m-0 mt-2 mb-2 p-0">
+                            <span><img src="~/Content/Images/sold.png" width="17" /></span>
+                            SOLD: <span>{{ TotalBooked | formatNoDecimal }}</span>
+                        </h6>
+                    </div>
+                    <div class="col-lg-8">
+                        <button type="button" class="btn btn-primary font-weight-bold pull-right" v-on:click="OpenMapHighlight" data-toggle="modal">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <label class="mobile-view m-0">Open Map Legend</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <label class="text-primary font-weight-bold"><i class="fa fa-info-circle"></i> Click over your desired lot to purchase, then click the Book button.</label>
+
+            @*<img id="mapImage" :src="ImagePath" class="w-100" />*@
+            <div style="z-index:0; position:relative;">
+                <center>
+                    <img id="mapImage" :src="ImagePath" class="sector-map" />
+                </center>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Sector Map Legend Modal -->
+    <div class="modal fade dialog-box-bg" id="mapLegendModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content mv-mt">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bolder" id="exampleModalLabel">Sector Map Legend</h5>
+                    <button type="button" class="close text-danger" data-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-5">
+                            <div class="col-md-12">
+                                <h5 class="font-weight-bolder text-success">Classification</h5>
+                            </div>
+                            <div class="col-md-12">
+                                <h6 class="font-weight-bolder"><img src="~/Content/Images/standard.png" width="20" /> STANDARD</h6>
+                            </div>
+                            <div class="col-md-12">
+                                <h6 class="font-weight-bolder"><img src="~/Content/Images/premium.png" width="20" /> PREMIUM</h6>
+                            </div>
+                            <div class="col-md-12">
+                                <h6 class="font-weight-bolder"><img src="~/Content/Images/special-premium.png" width="20" /> SPECIAL PREMIUM</h6>
+                            </div>
+
+                            <div class="spanner-25"></div>
+
+                            <div class="col-md-12">
+                                <h5 class="font-weight-bolder text-success">Availabilty</h5>
+                            </div>
+                            <div class="col-md-12">
+                                <h6 class="font-weight-bolder"><img src="~/Content/Images/available.png" width="20" /> AVAILABLE: <b>{{ TotalAvailable | formatNoDecimal }}</b></h6>
+                            </div>
+                            <div class="col-md-12">
+                                <h6 class="font-weight-bolder"><img src="~/Content/Images/sold.png" width="20" /> SOLD:  <b>{{ TotalBooked | formatNoDecimal }}</b></h6>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <center class="border-primary"><img :src="PhaseSectorLegendPath" width="300" /></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+    <script src="~/Libraries/leaflet/1.5.1/leaflet.responsive.popup.js" type="text/javascript"></script>
+    <script>
+        var sid = '@sectorID';
+        var pc = '@projectCode';
+        var lo = '@landOwner';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/ViewModels/PublicLotSelectionViewModel.min.js")" type="text/javascript"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/ViewModels/PublicLotSelectionViewModel.js")" type="text/javascript"></script>
+
+        }
+    }
+}
+

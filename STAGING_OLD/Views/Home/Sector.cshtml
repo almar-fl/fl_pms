@@ -1,0 +1,68 @@
+﻿@using ForestLake.SMT.Helpers
+
+@{
+    ViewBag.Title = "Sector";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("~/Views/Shared/_breadcrumb.cshtml")
+
+<div id="mapViewer">
+
+    <div class="box">
+        <div class="box-body">
+            <img src="~/Content/Images/Mapping/green_20.png" />
+            <label>Available:</label>
+            <b>{{ AvailableCount }}</b>
+            <span class="space"></span>
+
+            <img src="~/Content/Images/Mapping/red_20.png" />
+            <label>Sold:</label>
+            <b>{{ BookedCount }}</b>
+            <span class="space"></span>
+
+            <img src="~/Content/Images/Mapping/brown_20.png" />
+            <label>Reserved Online:</label>
+            <b>{{ BookedOnlineCount }}</b>
+            <span class="space"></span>
+
+            <label> <b>TOTAL:</b></label>
+            <b class="fg-red">{{ (AvailableCount + BookedCount + BookedOnlineCount).format(0) }}</b>
+            <span class="space"></span>
+            
+            <center><img id="mapImage" :src="ImagePath" width="100%"/></center>
+        </div>
+    </div>
+
+    <div id="buyerDialog" class="dialog" data-role="dialog" data-width="900">
+        @*<div class="dialog-title dialog-header-style">New or Existing Buyer?</div>*@
+        <div class="dialog-title dialog-header-style">New Buyer?</div>
+        <div class="dialog-content">
+
+            @*<p>
+                Please select whether the buyer is new or existing.
+            </p>*@
+
+        </div>
+        <div class="dialog-actions text-right">
+            <button class="button" v-on:click="Cancel">Cancel</button>
+            <button class="button secondary" v-show="false" v-on:click="BookNow(true)">Existing Buyer</button>
+            <button class="button primary" v-on:click="BookNow(false)">New Buyer</button>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @*<script src="~/ViewModels/SectorViewerViewModel.js"></script>*@
+
+    @if (WebAuthObject.IsProductionStage)
+    {
+        <script src="@Url.Content("~/ViewModels/SectorViewerViewModel.min.js")" type="text/javascript"></script>
+
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/SectorViewerViewModel.js")" type="text/javascript"></script>
+    }
+}

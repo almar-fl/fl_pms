@@ -1,0 +1,60 @@
+﻿@{
+    var action = ViewContext.RouteData.Values["Action"];
+    var projectCode = ViewBag.ProjectCode;
+    var sector = ViewBag.Sector;
+
+}
+
+<div class="row">
+    <div class="cell-6">
+        <ul class="breadcrumbs">
+            <li class="page-item"><a href="@Url.Action("Index", "Home")" class="page-link"><span class="mif-home icon"></span></a></li>
+            @if (action.ToString() == "Phase")
+            {
+                <li class="page-item"><a href="javascript:void(0)" class="page-link">@action</a></li>
+            }
+            else if (action.ToString() == "Sector")
+            {
+                <li class="page-item"><a href="@Url.Action("Phase", "Home", new { @projectCode = projectCode })" class="page-link">Phase</a></li>
+                <li class="page-item"><a href="javascript:void(0)" class="page-link">@action</a></li>
+            }
+            else if (action.ToString() == "AgentKit")
+            {
+                <li class="page-item"><a href="javascript:void(0)" class="page-link">Agent Kit</a></li>
+            }
+            else if (action.ToString() == "SalesKit")
+            {
+                <li class="page-item"><a href="javascript:void(0)" class="page-link">Sales Kit</a></li>
+            }
+            else if (action.ToString() == "OnlineBAF")
+            {
+                <li class="page-item"><a href="@Url.Action("Phase", "Home", new { @projectCode = projectCode })" class="page-link">Phase</a></li>
+                <li class="page-item"><a href="@Url.Action("Sector", "Home", new { @projectCode = projectCode, @sector = sector })" class="page-link">Sector</a></li>
+                <li class="page-item"><a href="javascript:void(0)" class="page-link">Buyer's Application Form</a></li>
+            }
+        </ul>
+    </div>
+    <div class="cell-6 text-right" id="show-map">
+        @if (action.ToString() == "MainMap")
+        {
+            <input type="button" id="showMap" class="button primary" name="showMap" value="Show Map" />
+        }
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var projectCode = '@projectCode';
+
+        $('#showMap').click(function () {
+            ShowMap();
+        })
+
+        function ShowMap() {
+            if (app.stringNotNullorEmpty(projectCode)) {
+                window.location.href = "../Home/Phase?projectCode=" + projectCode;
+            }
+        }
+    });
+
+</script>
